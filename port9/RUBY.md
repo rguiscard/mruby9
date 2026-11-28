@@ -32,18 +32,24 @@ Any negative integer **constant** — including one the compiler folds out of an
 expression — becomes `2**32 - n`. It affects `-2` through `-255`; `-1`, and
 `-256` and below, are fine (different opcodes).
 
-**Values computed from variables are unaffected.** This is the workaround:
+**Values computed from variables are unaffected.** This is the workaround, and
+it is verified on 9front/arm64 — `./hello` prints the comparison:
 
-```ruby
-n = 7
--n              # => -7   correct
-0 - n           # => -7   correct
-a = 7; a - 14   # => -7   correct
+```
+constant  -7         = 4294967289   (want -7)        <- known bug
+runtime   0 - n      = -7           (want -7)
+runtime   n * -1     = -7           (want -7)
+runtime   -n         = -7           (want -7)
+runtime   n - 14     = -7           (want -7)
+runtime   (0-n)%3    = 2            (want 2)
+runtime   divmod     = [-4, 1]      (want [-4, 1])
 ```
 
-`selftest`'s `diag.neg` case verifies exactly this, and `diag.arith` / `diag.mag`
-show the broken constant path. The cause is two kencc bugs, documented in
-`PORTING.md` §4.13; it is not fixable from the port layer.
+So `Integer` arithmetic, `%` and `divmod` are sound; only constants are
+poisoned. `selftest`'s `int.negrt` asserts the runtime half, while
+`int.divmod` keeps the broken case visible, and `diag.arith` / `diag.mag` /
+`diag.neg` show the constant path. The cause is two kencc bugs, documented
+in `PORTING.md` §4.13; it is not fixable from the port layer.
 
 ### `defined?` does not work
 
@@ -304,7 +310,7 @@ needing threads or sockets.
 
 ## 9. Where to look next
 
-* `selftest.c` — 112 executable cases showing the above in use; run `./selftest`.
+* `selftest.c` — 113 executable cases showing the above in use; run `./selftest`.
 * `PORTING.md` §4 — every workaround and its cause, with `cmd/…` references.
 * `PORTING.md` §7.8 — which method lives in which gem.
 * `PORTING.md` §7.9 — why `Dir` is the upstream gem but `IO` is ours.

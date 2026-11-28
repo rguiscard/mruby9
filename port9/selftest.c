@@ -222,6 +222,15 @@ main(void)
 		"[4611686018427387904, 9223372036854775808, -9223372036854775808, 18446744073709551616]");
 	check(mrb, "int.bits",	"(2**100).to_s(2).size",			"101");
 	check(mrb, "int.divmod", "[-7.divmod(2), -7 % 3]",			"[[-4, 1], 2]");
+	/*
+	 * Same arithmetic, but from a runtime value instead of a negative
+	 * constant: this is the half that is NOT broken by the kencc bug, and it
+	 * is what makes the workaround in RUBY.md sound.  Expected values live in
+	 * the comparison string, so no broken literal is involved.
+	 */
+	check(mrb, "int.negrt",
+		"n = 7; [(0 - n), (0 - n).divmod(2), (0 - n) % 3, n - 14]",
+		"[-7, [-4, 1], 2, -7]");
 	check(mrb, "int.roundtrip", "[(2**200).to_s.to_i == 2**200, \"-123456789012345678\".to_i]",
 		"[true, -123456789012345678]");
 	check(mrb, "bigint",	"(2**200).to_s",
@@ -556,7 +565,7 @@ main(void)
 	 * correct port prints [-7, -7, -7, -7].  This is what justifies the
 	 * workaround recommended in RUBY.md.
 	 */
-	check(mrb, "diag.neg",	"[a = 7; 0 - a, a * -1, -a, a - 14]",	0);
+	check(mrb, "diag.neg",	"a = 7; [0 - a, a * -1, -a, a - 14]",	0);
 	check(mrb, "diag.float",	"[(1.0/3).to_s, (0.1 + 0.2).to_s, 1.0e20.to_s]",	0);
 	/* shows the machine clock: a bogus date here explains any Time failure */
 	check(mrb, "diag.time",	"[Time.now.to_i, Time.now.to_s]",	0);

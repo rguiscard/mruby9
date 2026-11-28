@@ -68,9 +68,26 @@ port9/
                           alloca, strndup, mrb_protect
   math9.c                 C99 libm functions Plan 9 lacks
   rodata.c                mrb_ro_data_p() + one-shot layout check
-  selftest.c              112-case regression test (exceptions, gems, io, GC, math, parser)
+  selftest.c              113-case regression test (exceptions, gems, io, GC, math, parser)
 
 Total ≈2,000 lines against 97k lines of generated code.
+
+**What depends on what** (all of it one-way, so the order of the init calls in
+`hello.c`/`selftest.c` is the only thing to get right):
+
+| file | needs | notes |
+|---|---|---|
+| `compat.c` | `mruby` | the errno table is filled from `Errno.__errno_define` at startup, so it needs `mruby-errno` at *runtime* but not at link time |
+| `io9.c` | `compat.c` (`mrb9_sys_fail`) | soft-needs `mruby-time`: `File::Stat#mtime` returns `Time` when the gem is linked and Integer seconds otherwise |
+| `time9.c` | nothing from the port | plain POSIX shims over `Tm`/`nsec()` |
+| `posix9.c` | `compat.c` (`mrb9_seterrno`) | serves `mruby-dir`'s HAL |
+| `math9.c`, `rodata.c` | nothing | independent |
+| `hello.c`, `selftest.c` | all of the above | call `mrb9_errno_init` → `mrb9_io_init` → `mrb9_time_init`, in that order |
+
+Nothing in `time9.c` or `mruby-time`/`mruby-strftime` refers to `IO`, `File`
+or `Dir`: the amalgamation links without `mruby-io`, which is the proof. The
+dependency runs the other way (IO's `File::Stat` wants `Time`), and it is a
+soft one.
 
 ---
 
@@ -496,7 +513,7 @@ object (e.g. `nil.to_i` → `NoMethodError`).
 3. **`mk clean && mk`** — compile errors will point at the shims; use §8.
    Note that `mk` cannot see flag changes, which is why `mkfile` and every
    header in `$HFILES` are prerequisites of the objects.
-4. **`mk selftest && ./selftest`** — expect `112 cases, 1 failed`: the known
+4. **`mk selftest && ./selftest`** — expect `113 cases, 1 failed`: the known
    kencc bug in §4.13. The most
    informative cases are `rescue.multi`/`ensure.break` (catch-handler
    table), `bigint`/`int.edge` (pool path) and `gc`/`gc.strings` (heap-copied
@@ -652,7 +669,7 @@ Deliberate differences from CRuby, all of which the guide should keep honest:
 | `"a"` mode seeks to the end once, not per write | no `O_APPEND`; append-only is a file property (`DMAPPEND`) set at create time |
 | no `IO.select`, `read_nonblock`, `File.symlink`, `File.truncate` | no `select`/`fcntl`/symlinks/`ftruncate` in native libc |
 | `gets("")` does not enter paragraph mode | treated as "no separator", i.e. read to EOF |
-| `File::Stat#mtime`/`#atime` return Integer seconds, not `Time` | `mruby-time` is phase 2; change one line in `file_s_stat` when it lands |
+| `File::Stat#mtime`/`#atime` return `Time` when `mruby-time` is linked, Integer seconds otherwise | `io9.c`'s sugar wraps the raw `Dir` value with `Object.const_defined?(:Time) ? Time.at(@mtime) : @mtime`, so the IO layer has a *soft* dependency on `mruby-time` and degrades instead of breaking |
 | `File::Stat#mode` is Plan 9's (`DMDIR` 0x80000000, `DMAPPEND`, …) | 9P has no POSIX `st_mode`; `directory?`/`file?` use `DMDIR` |
 | `File::Stat#uid`/`#gid` return the owner/group **names** | `Dir.uid`/`Dir.gid` are strings; there are no numeric ids |
 | no `#ctime`, `#nlink` is always 1, `#symlink?` is always false | 9P has none of these |
