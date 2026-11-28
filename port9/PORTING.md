@@ -54,15 +54,16 @@ port9/
     stddef stdint inttypes limits float errno assert string stdlib
     setjmp stdarg unistd sys/types math mruby9 port9
   io9.c                   IO/File layer: Kernel#puts/print/p, $stdout/$stderr,
-                          IO on an fd, File.read/write/exist?/size/delete
+                          IO#gets/each_line/seek/pos/eof?, File::Stat
+                          from Dir, File.read/write/exist?/size/delete
   compat.c                errno (+ 9front errstr mapping), exit, isatty,
                           alloca, strndup, mrb_protect
   math9.c                 C99 libm functions Plan 9 lacks
   rodata.c                mrb_ro_data_p() + one-shot layout check
-  selftest.c              86-case regression test (exceptions, gems, io, GC, math, parser)
+  selftest.c              93-case regression test (exceptions, gems, io, GC, math, parser)
 ```
 
-Total ≈1,700 lines against 97k lines of generated code.
+Total ≈2,000 lines against 97k lines of generated code.
 
 ---
 
@@ -441,7 +442,7 @@ the two bugs is in play.
 3. **`mk clean && mk`** — compile errors will point at the shims; use §8.
    Note that `mk` cannot see flag changes, which is why `mkfile` and every
    header in `$HFILES` are prerequisites of the objects.
-4. **`mk selftest && ./selftest`** — expect `86 cases, 1 failed`: the known
+4. **`mk selftest && ./selftest`** — expect `93 cases, 1 failed`: the known
    kencc bug in §4.13. The most
    informative cases are `rescue.multi`/`ensure.break` (catch-handler
    table), `bigint`/`int.edge` (pool path) and `gc`/`gc.strings` (heap-copied
@@ -516,7 +517,7 @@ blast radius.
 | 1 | `mruby-sprintf`, `mruby-struct`, `mruby-pack`, `mruby-metaprog` | none — done, see below | none |
 | 3 | `mruby-errno` | done — see 7.3 | done |
 | 4a | *(no gem)* `port9/io9.c`: `puts`, `$stdout`, `File.read/write/exist?/size` | `open`/`create`/`read`/`write`/`seek`/`dirstat`/`remove` — all present | done, see 7.2a |
-| 4b | *(no gem)* `io9.c` step 2: `IO#gets`/`each_line`/`seek`/`pos`/`eof?`, `File::Stat` from `dirfstat` | `dirfstat`, `dirread` | medium |
+| 4b | *(no gem)* `io9.c` step 2: `IO#gets`/`each_line`/`seek`/`pos`/`eof?`, `File::Stat` from `dirfstat` | `dirfstat`, `dirread` | done, see 7.2a |
 | 2 | `mruby-sleep`, `mruby-random`, `mruby-time` + `mruby-strftime`, `mruby-exit` | `sleep` (**milliseconds** on 9front!), `srand`/`rand`/`nrand`/`truerand`, `time`/`localtime`/`gmtime`/`tm2sec`/`nsec`, `exits` — all present | small shims, mostly `Tm` ↔ `struct tm`; 32-bit `time_t` |
 | — | `mruby-io`, `mruby-dir`, `hal-posix-*` | see 7.4 | **not used**: native libc cannot satisfy the POSIX HAL |
 | — | `mruby-socket` | **no BSD sockets in native libc at all** | not a port: 9front networking is `/net` + `dial()`/`announce()`. Would be a new gem |
@@ -551,21 +552,32 @@ and `selftest` grew 17 cases (`sprintf.*`, `struct.*`, `pack.*`,
 
 ### 7.2a `io9.c`: the IO layer we wrote instead of `mruby-io`
 
-Step 1 (done) gives `Kernel#puts`/`print`/`p`, `$stdout`/`$stderr`, `IO` on a
-file descriptor, `IO.open`/`File.open` (with block form), and
-`File.read`/`write`/`exist?`/`size`/`file?`/`directory?`/`delete`.  No gem, no
-regeneration, no new libc surface: `open`, `create`, `read`, `write`, `seek`,
-`dirstat`, `remove` are all in native libc.
+Step 1 and 2 are done.  Step 1 gave `Kernel#puts`/`print`/`p`,
+`$stdout`/`$stderr`, `IO` on a file descriptor, `IO.open`/`File.open` (with
+block form), and `File.read`/`write`/`exist?`/`size`/`file?`/`directory?`/
+`delete`.  Step 2 added `IO#gets`/`readline`/`each_line`/`each_byte`/`lines`/
+`seek`/`pos`/`rewind`/`eof?`, `File.readlines`/`foreach`/`mtime`/`atime`/
+`zero?`, and `File::Stat` filled from `Dir`.  No gem, no regeneration, no new
+libc surface: `open`, `create`, `read`, `write`, `seek`, `dirstat`, `remove`
+are all in native libc.
 
 Shape of the code, which is what to keep in mind when extending it:
 
 * The descriptor lives in `@fd` as a Fixnum (`-1` once closed).  No
   `mrb_data_type`, no finaliser: nothing to get wrong at GC time.
-* C provides the primitives (`write`, `read`, `close`, `fileno`, `closed?`,
-  `__open`); the *argument handling* (`puts` flattening arrays and `nil`,
-  `print`, `p`, the block form of `open`) is a Ruby string loaded once with
-  `mrb_load_string`.  The compiler is already linked, so that is one small
-  parse at startup, and it keeps the fiddly semantics in Ruby.
+* **`@buf` holds bytes read but not yet consumed.**  Without it `gets` would
+  do one `read(2)` per byte, which on 9front is a round trip to the file
+  server each time.  `gets` fills 4096 bytes at a time and splits on the
+  separator; `read`/`eof?` consume from the buffer first; `seek` and `pos=`
+  drop it.  **`seek(n, SEEK_CUR)` and `pos` must compensate** for the unread
+  bytes, since the descriptor is ahead of the logical position by
+  `@buf.size`.
+* C provides the primitives; the *argument handling* (`puts` flattening
+  arrays and `nil`, `print`, `p`, the block form of `open`, `each_line`
+  returning an Enumerator, `File.readlines`/`foreach`) is a Ruby string
+  loaded once with `mrb_load_string`.  The compiler is already linked, so
+  that is one small parse at startup, and it keeps the fiddly semantics in
+  Ruby.
 * Every failure goes `mrb9_seterrno()` → `mrb_sys_fail(mrb, path)`, so
   `File.read("/nope")` raises `Errno::ENOENT` with the 9front wording
   ("file does not exist - /nope") rather than "Success".
@@ -573,6 +585,9 @@ Shape of the code, which is what to keep in mind when extending it:
   through `write(2)` like `puts`.  Leaving core's versions in place would mix
   libstdio buffering with unbuffered `write`, and the two would interleave
   wrongly when stdout is redirected.
+* `File::Stat` is a C-created object with ivars set from `Dir`; the accessors
+  and predicates are `attr_reader`/`def` in the sugar, so adding a field means
+  one `mrb_iv_set` in `file_s_stat` and one `attr_reader` in the sugar.
 
 Deliberate differences from CRuby, all of which the guide should keep honest:
 
@@ -581,7 +596,11 @@ Deliberate differences from CRuby, all of which the guide should keep honest:
 | writes are unbuffered; `#flush`/`#sync` are no-ops | 9front `write(2)` is the norm and is unbuffered |
 | `"a"` mode seeks to the end once, not per write | no `O_APPEND`; append-only is a file property (`DMAPPEND`) set at create time |
 | no `IO.select`, `read_nonblock`, `File.symlink`, `File.truncate` | no `select`/`fcntl`/symlinks/`ftruncate` in native libc |
-| `File.mtime` not yet available | wants `mruby-time`; `File::Stat` arrives in step 2 |
+| `gets("")` does not enter paragraph mode | treated as "no separator", i.e. read to EOF |
+| `File::Stat#mtime`/`#atime` return Integer seconds, not `Time` | `mruby-time` is phase 2; change one line in `file_s_stat` when it lands |
+| `File::Stat#mode` is Plan 9's (`DMDIR` 0x80000000, `DMAPPEND`, …) | 9P has no POSIX `st_mode`; `directory?`/`file?` use `DMDIR` |
+| `File::Stat#uid`/`#gid` return the owner/group **names** | `Dir.uid`/`Dir.gid` are strings; there are no numeric ids |
+| no `#ctime`, `#nlink` is always 1, `#symlink?` is always false | 9P has none of these |
 
 ### 7.3 `errno`: 9front has none, but APE has the table
 

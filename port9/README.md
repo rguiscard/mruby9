@@ -211,7 +211,7 @@ Design notes:
 
 ```
 mk selftest
-./selftest        # 86 cases, 1 failed (the kencc bug in PORTING.md 4.13)
+./selftest        # 93 cases, 1 failed (the kencc bug in PORTING.md 4.13)
 ```
 
 Self-checking: each case compares `result.inspect` against an expected string,
@@ -228,7 +228,7 @@ Coverage is aimed at the parts the port had to touch:
 | parser | 1 | a 2000-statement program — the only thing that grows Bison's stack past `YYINITDEPTH` and so exercises `alloca()` |
 | fiber/enumerator/blocks | 13 | VM stack switching, `Enumerator#next`, lazy enumerators, `define_method`, `method_missing`, `&:sym` |
 | gems (phase 1) | 17 | `sprintf`/`format`/`String#%` (incl. `%*d`, `%.3s`, `%{name}`), `Struct` (members, `==`, `to_a`, `to_h`, subclass with a method), `pack`/`unpack` (`C*`, `N`/`V` endianness, `f`/`d`, `a5`, `U`), metaprog (`const_get`/`const_set`, `define_method`, `instance_variable_*`, `class_eval`) |
-| io (`io9.c`) | 6 | `puts`/`print`/`p` with `$stdout` redirected to a real file, `puts` flattening arrays and handling `nil`, `File.write`/`read`/`size`/`exist?`/`file?`/`directory?`/`delete`, `File.open` with a block, the full `open`→`errstr`→`mrb9_seterrno`→`Errno::ENOENT` chain, and `IOError` on a closed stream |
+| io (`io9.c`) | 13 | `puts`/`print`/`p` with `$stdout` redirected to a real file, `puts` flattening arrays and handling `nil`, `File.write`/`read`/`size`/`exist?`/`file?`/`directory?`/`delete`, `File.open` with a block, the full `open`→`errstr`→`mrb9_seterrno`→`Errno::ENOENT` chain, `IOError` on a closed stream; then `gets` at EOF, `readlines`/`each_line` (including the Enumerator path), `seek`/`pos`/`rewind` with the read buffer, `eof?`, append mode, `each_byte`, and `File::Stat` (`size`, `ftype`, `DMDIR` on a directory, `mtime`) |
 
 Each snippet runs under `mrb_protect()`, because an unprotected `raise`
 longjmps to `mrb->jmp == NULL` and `exc_throw()` calls `mrb_print_error()` +
@@ -237,7 +237,7 @@ longjmps to `mrb->jmp == NULL` and `exc_throw()` calls `mrb_print_error()` +
 ## Status
 
 Working on 9front/arm64: `hello` prints `Result: [2, 4, 6]` (from Ruby, via the
-port's `puts`) and `mk selftest` passes 85 of 86 — the single failure is the
+port's `puts`) and `mk selftest` passes 92 of 93 — the single failure is the
 kencc bug in `PORTING.md` §4.13, kept on purpose — covering
 `rescue`/`ensure`/`retry`/`throw`, `Set`, `Rational`, `Complex`, mruby-bigint
 boundaries, every `math9.c` fill-in, fibers, enumerators, three GC stress
@@ -260,7 +260,7 @@ The questions that shaped the port are all answered:
 ## Suggested next steps
 
 Done: `mruby.7` compiles, `hello` links and prints `Result: [2, 4, 6]`, and
-`mk selftest` passes 85 of 86 (the one failure is §4.13).
+`mk selftest` passes 92 of 93 (the one failure is §4.13).
 
 See `PORTING.md` §10 for the full list.  In short:
 

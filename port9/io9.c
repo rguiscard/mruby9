@@ -28,6 +28,8 @@
 
 static struct RClass *io_class;
 static struct RClass *ioerror_class;
+static struct RClass *file_class;
+static struct RClass *stat_class;
 
 /* ---------------------------------------------------------------- helpers */
 
@@ -35,6 +37,36 @@ static mrb_sym
 fd_sym(mrb_state *mrb)
 {
 	return mrb_intern_lit(mrb, "@fd");
+}
+
+/*
+ * @buf holds bytes read from the descriptor but not yet consumed by gets(),
+ * eof?() or read().  Without it gets() would have to read one byte per
+ * syscall, which on 9front means a round trip to the file server each time.
+ */
+static mrb_sym
+buf_sym(mrb_state *mrb)
+{
+	return mrb_intern_lit(mrb, "@buf");
+}
+
+static mrb_value
+io_buf(mrb_state *mrb, mrb_value self)
+{
+	mrb_value b;
+
+	b = mrb_iv_get(mrb, self, buf_sym(mrb));
+	if(!mrb_string_p(b)){
+		b = mrb_str_new_lit(mrb, "");
+		mrb_iv_set(mrb, self, buf_sym(mrb), b);
+	}
+	return b;
+}
+
+static void
+buf_set(mrb_state *mrb, mrb_value self, mrb_value b)
+{
+	mrb_iv_set(mrb, self, buf_sym(mrb), b);
 }
 
 /*
@@ -127,6 +159,7 @@ io_initialize(mrb_state *mrb, mrb_value self)
 
 	mrb_get_args(mrb, "i", &fd);
 	mrb_iv_set(mrb, self, fd_sym(mrb), mrb_fixnum_value(fd));
+	buf_set(mrb, self, mrb_str_new_lit(mrb, ""));
 	return self;
 }
 
@@ -160,20 +193,180 @@ io_write(mrb_state *mrb, mrb_value self)
 static mrb_value
 io_read(mrb_state *mrb, mrb_value self)
 {
-	mrb_value len, s;
-	mrb_int fd;
+	mrb_value len, buf, out;
+	mrb_int fd, want, have, take;
 
 	len = mrb_nil_value();
 	mrb_get_args(mrb, "|o", &len);
 	fd = io_fd(mrb, self);
 	if(fd < 0)
 		raise_closed(mrb);
-	if(mrb_nil_p(len))
-		return read_all(mrb, fd, -1);
-	s = read_all(mrb, fd, mrb_as_int(mrb, len));
-	if(RSTRING_LEN(s) == 0)
+	buf = io_buf(mrb, self);
+	have = RSTRING_LEN(buf);
+
+	if(mrb_nil_p(len)){
+		out = mrb_str_new(mrb, RSTRING_PTR(buf), have);
+		buf_set(mrb, self, mrb_str_new_lit(mrb, ""));
+		mrb_str_cat_str(mrb, out, read_all(mrb, fd, -1));
+		return out;
+	}
+	want = mrb_as_int(mrb, len);
+	if(want < 0)
+		mrb_raise(mrb, E_ARGUMENT_ERROR, "negative length");
+	take = have < want ? have : want;
+	out = mrb_str_new(mrb, RSTRING_PTR(buf), take);
+	buf_set(mrb, self, mrb_str_substr(mrb, buf, take, have - take));
+	if(take < want)
+		mrb_str_cat_str(mrb, out, read_all(mrb, fd, want - take));
+	if(RSTRING_LEN(out) == 0)
 		return mrb_nil_value();		/* EOF, like Ruby */
-	return s;
+	return out;
+}
+
+/*
+ * Returns the index just past the separator, or -1.  An empty separator is
+ * treated as "no separator", i.e. read to EOF; Ruby's paragraph mode
+ * (gets("")) is not implemented.
+ */
+static mrb_int
+find_sep(char *s, mrb_int n, char *sep, mrb_int slen)
+{
+	mrb_int i;
+
+	if(slen <= 0)
+		return -1;
+	for(i = 0; i + slen <= n; i++)
+		if(memcmp(s + i, sep, slen) == 0)
+			return i + slen;
+	return -1;
+}
+
+static mrb_value
+io_gets(mrb_state *mrb, mrb_value self)
+{
+	mrb_value sep, buf, line, rest;
+	mrb_int fd, n, idx, slen;
+	char tmp[4096];
+	long r;
+
+	sep = mrb_nil_value();
+	mrb_get_args(mrb, "|o", &sep);
+	if(mrb_nil_p(sep))
+		sep = mrb_str_new_lit(mrb, "\n");
+	sep = mrb_obj_as_string(mrb, sep);
+	fd = io_fd(mrb, self);
+	if(fd < 0)
+		raise_closed(mrb);
+
+	for(;;){
+		buf = io_buf(mrb, self);
+		n = RSTRING_LEN(buf);
+		slen = RSTRING_LEN(sep);
+		idx = find_sep(RSTRING_PTR(buf), n, RSTRING_PTR(sep), slen);
+		if(idx >= 0){
+			/* line first: buf is still the ivar, so it cannot be collected */
+			line = mrb_str_substr(mrb, buf, 0, idx);
+			rest = mrb_str_substr(mrb, buf, idx, n - idx);
+			buf_set(mrb, self, rest);
+			return line;
+		}
+		r = read(fd, tmp, sizeof tmp);
+		if(r < 0){
+			mrb9_seterrno();
+			mrb_sys_fail(mrb, "gets");
+		}
+		if(r == 0){
+			if(n == 0)
+				return mrb_nil_value();	/* EOF */
+			line = buf;
+			buf_set(mrb, self, mrb_str_new_lit(mrb, ""));
+			return line;
+		}
+		mrb_str_cat(mrb, buf, tmp, r);
+	}
+}
+
+static mrb_value
+io_eof_p(mrb_state *mrb, mrb_value self)
+{
+	mrb_value buf;
+	mrb_int fd;
+	char c;
+	long r;
+
+	fd = io_fd(mrb, self);
+	if(fd < 0)
+		raise_closed(mrb);
+	buf = io_buf(mrb, self);
+	if(RSTRING_LEN(buf) > 0)
+		return mrb_false_value();
+	r = read(fd, &c, 1);
+	if(r < 0){
+		mrb9_seterrno();
+		mrb_sys_fail(mrb, "eof?");
+	}
+	if(r == 0)
+		return mrb_true_value();
+	mrb_str_cat(mrb, buf, &c, 1);		/* keep it for gets()/read() */
+	return mrb_false_value();
+}
+
+static mrb_value
+io_seek(mrb_state *mrb, mrb_value self)
+{
+	mrb_value buf;
+	mrb_int off, whence, fd;
+
+	whence = SEEK_SET;
+	mrb_get_args(mrb, "i|i", &off, &whence);
+	fd = io_fd(mrb, self);
+	if(fd < 0)
+		raise_closed(mrb);
+	buf = io_buf(mrb, self);
+	if(whence == SEEK_CUR)
+		off -= RSTRING_LEN(buf);	/* fd is ahead by the unread bytes */
+	if(seek(fd, off, whence) < 0){
+		mrb9_seterrno();
+		mrb_sys_fail(mrb, "seek");
+	}
+	buf_set(mrb, self, mrb_str_new_lit(mrb, ""));
+	return mrb_fixnum_value(0);
+}
+
+static mrb_value
+io_pos(mrb_state *mrb, mrb_value self)
+{
+	mrb_value buf;
+	mrb_int fd;
+	vlong cur;
+
+	fd = io_fd(mrb, self);
+	if(fd < 0)
+		raise_closed(mrb);
+	cur = seek(fd, 0, SEEK_CUR);
+	if(cur < 0){
+		mrb9_seterrno();
+		mrb_sys_fail(mrb, "pos");
+	}
+	buf = io_buf(mrb, self);
+	return mrb_fixnum_value(cur - RSTRING_LEN(buf));
+}
+
+static mrb_value
+io_pos_set(mrb_state *mrb, mrb_value self)
+{
+	mrb_int n, fd;
+
+	mrb_get_args(mrb, "i", &n);
+	fd = io_fd(mrb, self);
+	if(fd < 0)
+		raise_closed(mrb);
+	if(seek(fd, n, SEEK_SET) < 0){
+		mrb9_seterrno();
+		mrb_sys_fail(mrb, "pos=");
+	}
+	buf_set(mrb, self, mrb_str_new_lit(mrb, ""));
+	return mrb_fixnum_value(n);
 }
 
 static mrb_value
@@ -386,6 +579,42 @@ file_s_delete(mrb_state *mrb, mrb_value cls)
 	return mrb_nil_value();
 }
 
+/*
+ * File.stat -- what 9P actually provides.  Dir has no ctime, its uid/gid are
+ * strings rather than numbers, and its mode is Plan 9's (DMDIR et al), not
+ * POSIX st_mode.  The Ruby side turns these ivars into File::Stat methods;
+ * see PORTING.md 7.5 for the field mapping and the honest gaps.
+ */
+static mrb_value
+file_s_stat(mrb_state *mrb, mrb_value cls)
+{
+	mrb_value path, st;
+	Dir *d;
+	char *p;
+
+	mrb_get_args(mrb, "S", &path);
+	p = mrb_str_to_cstr(mrb, path);
+	d = dirstat(p);
+	if(d == NULL){
+		mrb9_seterrno();
+		mrb_sys_fail(mrb, p);
+	}
+	st = mrb_obj_new(mrb, stat_class, 0, NULL);
+	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@size"), mrb_fixnum_value(d->length));
+	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@mode"), mrb_fixnum_value(d->mode));
+	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@mtime"), mrb_fixnum_value(d->mtime));
+	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@atime"), mrb_fixnum_value(d->atime));
+	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@ino"), mrb_fixnum_value(d->qid.path));
+	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@dev"), mrb_fixnum_value(d->dev));
+	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@uid"), mrb_str_new_cstr(mrb, d->uid));
+	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@gid"), mrb_str_new_cstr(mrb, d->gid));
+	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@ftype"),
+		(d->mode & DMDIR) ? mrb_str_new_lit(mrb, "dir")
+		                  : mrb_str_new_lit(mrb, "file"));
+	free(d);
+	return st;
+}
+
 /* ------------------------------------------------------------ Ruby sugar */
 
 /*
@@ -422,6 +651,41 @@ static const char io_sugar[] =
 "    self\n"
 "  end\n"
 "\n"
+"  def readline(*args)\n"
+"    l = gets(*args)\n"
+"    raise EOFError, \"end of file reached\" if l.nil?\n"
+"    l\n"
+"  end\n"
+"\n"
+"  def each_line(sep = \"\\n\")\n"
+"    return to_enum(:each_line, sep) unless block_given?\n"
+"    while (l = gets(sep))\n"
+"      yield l\n"
+"    end\n"
+"    self\n"
+"  end\n"
+"  alias each each_line\n"
+"\n"
+"  def lines(*args)\n"
+"    a = []\n"
+"    each_line(*args) { |l| a << l }\n"
+"    a\n"
+"  end\n"
+"  alias readlines lines\n"
+"\n"
+"  def each_byte\n"
+"    return to_enum(:each_byte) unless block_given?\n"
+"    while (s = read(4096))\n"
+"      s.each_byte { |b| yield b }\n"
+"    end\n"
+"    self\n"
+"  end\n"
+"\n"
+"  def rewind\n"
+"    seek(0)\n"
+"  end\n"
+"  alias tell pos\n"
+"\n"
 "  # 9front writes are unbuffered, so these are honest no-ops\n"
 "  def sync; true; end\n"
 "  def sync=(v); v; end\n"
@@ -441,6 +705,30 @@ static const char io_sugar[] =
 "class File\n"
 "  def self.open(path, mode = \"r\", &blk)\n"
 "    IO.open(path, mode, &blk)\n"
+"  end\n"
+"\n"
+"  def self.readlines(path, *args)\n"
+"    IO.open(path, \"r\") { |f| f.readlines(*args) }\n"
+"  end\n"
+"\n"
+"  def self.foreach(path, *args, &blk)\n"
+"    IO.open(path, \"r\") { |f| f.each_line(*args, &blk) }\n"
+"  end\n"
+"\n"
+"  def self.mtime(path); stat(path).mtime; end\n"
+"  def self.atime(path); stat(path).atime; end\n"
+"  def self.zero?(path); stat(path).size == 0; end\n"
+"\n"
+"  class Stat\n"
+"    attr_reader :size, :mode, :mtime, :atime, :ino, :dev, :uid, :gid\n"
+"\n"
+"    # Plan 9 mode bits (DMDIR et al), not POSIX st_mode -- see PORTING.md 7.5\n"
+"    def file?;      @ftype == \"file\"; end\n"
+"    def directory?; @ftype == \"dir\";  end\n"
+"    def symlink?;   false;             end\n"
+"    def ftype;      @ftype;            end\n"
+"    def nlink;      1;                 end\n"
+"    def zero?;      @size == 0;        end\n"
 "  end\n"
 "end\n"
 "\n"
@@ -467,7 +755,6 @@ void
 mrb9_io_init(mrb_state *mrb)
 {
 	mrb_value argv[1];
-	struct RClass *file_class;
 
 	ioerror_class = mrb_define_class(mrb, "IOError", E_STANDARD_ERROR);
 	mrb_define_class(mrb, "EOFError", ioerror_class);
@@ -479,9 +766,19 @@ mrb9_io_init(mrb_state *mrb)
 	mrb_define_method(mrb, io_class, "closed?", io_closed_p, MRB_ARGS_NONE());
 	mrb_define_method(mrb, io_class, "write", io_write, MRB_ARGS_REQ(1));
 	mrb_define_method(mrb, io_class, "read", io_read, MRB_ARGS_OPT(1));
+	mrb_define_method(mrb, io_class, "gets", io_gets, MRB_ARGS_OPT(1));
+	mrb_define_method(mrb, io_class, "eof?", io_eof_p, MRB_ARGS_NONE());
+	mrb_define_method(mrb, io_class, "seek", io_seek, MRB_ARGS_ARG(1,1));
+	mrb_define_method(mrb, io_class, "pos", io_pos, MRB_ARGS_NONE());
+	mrb_define_method(mrb, io_class, "pos=", io_pos_set, MRB_ARGS_REQ(1));
 	mrb_define_method(mrb, io_class, "close", io_close, MRB_ARGS_NONE());
 	mrb_define_class_method(mrb, io_class, "__open", io_s_open,
 		MRB_ARGS_REQ(1) | MRB_ARGS_OPT(1));
+
+	/* same values as Plan 9's seek(2); exposed for Ruby code that names them */
+	mrb_define_const(mrb, io_class, "SEEK_SET", mrb_fixnum_value(SEEK_SET));
+	mrb_define_const(mrb, io_class, "SEEK_CUR", mrb_fixnum_value(SEEK_CUR));
+	mrb_define_const(mrb, io_class, "SEEK_END", mrb_fixnum_value(SEEK_END));
 
 	file_class = mrb_define_class(mrb, "File", io_class);
 	mrb_define_class_method(mrb, file_class, "read", file_s_read, MRB_ARGS_REQ(1));
@@ -493,6 +790,9 @@ mrb9_io_init(mrb_state *mrb)
 	mrb_define_class_method(mrb, file_class, "directory?", file_s_directory_p, MRB_ARGS_REQ(1));
 	mrb_define_class_method(mrb, file_class, "delete", file_s_delete, MRB_ARGS_REQ(1));
 	mrb_define_class_method(mrb, file_class, "unlink", file_s_delete, MRB_ARGS_REQ(1));
+	mrb_define_class_method(mrb, file_class, "stat", file_s_stat, MRB_ARGS_REQ(1));
+
+	stat_class = mrb_define_class_under(mrb, file_class, "Stat", mrb->object_class);
 
 	/*
 	 * The sugar must run before $stdout is needed.  If it fails to compile

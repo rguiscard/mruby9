@@ -323,6 +323,57 @@ main(void)
 		" File.delete(\"/tmp/port9.io5\"); r",
 		"[true, -1, \"IOError\"]");
 
+	section("io step 2 (gets, seek, stat)");
+	check(mrb, "io.gets",
+		"File.write(\"/tmp/port9.s1\", \"l1\\nl2\\nl3\\n\");"
+		" f = IO.open(\"/tmp/port9.s1\");"
+		" r = [f.gets, f.gets, f.gets, f.gets];"
+		" f.close; File.delete(\"/tmp/port9.s1\"); r",
+		"[\"l1\\n\", \"l2\\n\", \"l3\\n\", nil]");
+	check(mrb, "io.each_line",
+		"File.write(\"/tmp/port9.s2\", \"a\\nb\\nc\\n\");"
+		" r = File.readlines(\"/tmp/port9.s2\");"
+		" n = IO.open(\"/tmp/port9.s2\") { |f| f.each_line.to_a.size };"
+		" File.delete(\"/tmp/port9.s2\"); [r, n]",
+		"[[\"a\\n\", \"b\\n\", \"c\\n\"], 3]");
+	check(mrb, "io.seek",
+		"File.write(\"/tmp/port9.s3\", \"abcdef\");"
+		" r = IO.open(\"/tmp/port9.s3\") { |f|"
+		"   f.seek(2); p1 = f.pos; s = f.read(2); p2 = f.pos;"
+		"   f.rewind; p3 = f.pos; [p1, s, p2, p3, f.read] };"
+		" File.delete(\"/tmp/port9.s3\"); r",
+		"[2, \"cd\", 4, 0, \"abcdef\"]");
+	check(mrb, "io.eof",
+		"File.write(\"/tmp/port9.s4\", \"xy\");"
+		" r = IO.open(\"/tmp/port9.s4\") { |f|"
+		"   [f.eof?, f.read(2), f.eof?, f.read, f.eof?] };"
+		" File.delete(\"/tmp/port9.s4\"); r",
+		"[false, \"xy\", true, \"\", true]");
+	check(mrb, "io.append",
+		"File.write(\"/tmp/port9.s6\", \"one\");"
+		" f = IO.open(\"/tmp/port9.s6\", \"a\"); f.write(\"two\"); f.close;"
+		" r = File.read(\"/tmp/port9.s6\"); File.delete(\"/tmp/port9.s6\"); r",
+		"\"onetwo\"");
+	check(mrb, "io.each_byte",
+		"File.write(\"/tmp/port9.s7\", \"abc\"); a = [];"
+		" IO.open(\"/tmp/port9.s7\") { |f| f.each_byte { |b| a << b } };"
+		" File.delete(\"/tmp/port9.s7\"); a",
+		"[97, 98, 99]");
+	/*
+	 * File::Stat from Dir: size/mode/mtime/atime/qid.path/dev, and the honest
+	 * gaps (no ctime, uid/gid are names, mode is Plan 9's).  DMDIR is
+	 * 0x80000000.
+	 */
+	check(mrb, "io.stat",
+		"File.write(\"/tmp/port9.s5\", \"12345\");"
+		" st = File.stat(\"/tmp/port9.s5\"); dt = File.stat(\"/tmp\");"
+		" r = [st.size, st.file?, st.directory?, st.ftype, st.zero?,"
+		"      (dt.mode & 0x80000000) != 0, dt.directory?,"
+		"      File.mtime(\"/tmp/port9.s5\") > 1000000000,"
+		"      st.uid.class.to_s];"
+		" File.delete(\"/tmp/port9.s5\"); r",
+		"[5, true, false, \"file\", false, true, true, true, \"String\"]");
+
 	section("gc");
 	check(mrb, "gc.cycle",	"a = []; 100.times { a = [a, {k: a}] }; GC.start; a.size", "2");
 	check(mrb, "gc.strings", "s = []; 3000.times { |i| s << \"s#{i}\" }; GC.start; s[-1]",
