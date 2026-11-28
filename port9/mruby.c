@@ -362,6 +362,7 @@ static const uint16_t presym_length_table[] = {
   3,	/* <=> */
   3,	/* === */
   3,	/* DIG */
+  3,	/* EIO */
   3,	/* MAX */
   3,	/* MIN */
   3,	/* NAN */
@@ -434,6 +435,8 @@ static const uint16_t presym_length_table[] = {
   4,	/* @obj */
   4,	/* @pos */
   4,	/* @tag */
+  4,	/* EADV */
+  4,	/* EDOM */
   4,	/* FREE */
   4,	/* Hash */
   4,	/* Lazy */
@@ -540,6 +543,26 @@ static const uint16_t presym_length_table[] = {
   5,	/* Array */
   5,	/* Chain */
   5,	/* Class */
+  5,	/* E2BIG */
+  5,	/* EAUTH */
+  5,	/* EBADE */
+  5,	/* EBADF */
+  5,	/* EBADR */
+  5,	/* EBUSY */
+  5,	/* ECOMM */
+  5,	/* EFBIG */
+  5,	/* EIDRM */
+  5,	/* EINTR */
+  5,	/* ELOOP */
+  5,	/* ENOSR */
+  5,	/* ENXIO */
+  5,	/* EPERM */
+  5,	/* EPIPE */
+  5,	/* EROFS */
+  5,	/* ESRCH */
+  5,	/* ETIME */
+  5,	/* EXDEV */
+  5,	/* Errno */
   5,	/* Fiber */
   5,	/* Float */
   5,	/* RADIX */
@@ -574,6 +597,7 @@ static const uint16_t presym_length_table[] = {
   5,	/* curry */
   5,	/* cycle */
   5,	/* enums */
+  5,	/* errno */
   5,	/* even? */
   5,	/* expm1 */
   5,	/* fetch */
@@ -629,6 +653,50 @@ static const uint16_t presym_length_table[] = {
   5,	/* zero? */
   6,	/* @enums */
   6,	/* @value */
+  6,	/* EACCES */
+  6,	/* EAGAIN */
+  6,	/* EBADFD */
+  6,	/* EBFONT */
+  6,	/* ECHILD */
+  6,	/* ECHRNG */
+  6,	/* EDQUOT */
+  6,	/* EEXIST */
+  6,	/* EFAULT */
+  6,	/* EFTYPE */
+  6,	/* EILSEQ */
+  6,	/* EINVAL */
+  6,	/* EIPSEC */
+  6,	/* EISDIR */
+  6,	/* EISNAM */
+  6,	/* EL2HLT */
+  6,	/* EL3HLT */
+  6,	/* EL3RST */
+  6,	/* ELNRNG */
+  6,	/* EMFILE */
+  6,	/* EMLINK */
+  6,	/* ENFILE */
+  6,	/* ENOANO */
+  6,	/* ENOCSI */
+  6,	/* ENODEV */
+  6,	/* ENOENT */
+  6,	/* ENOKEY */
+  6,	/* ENOLCK */
+  6,	/* ENOMEM */
+  6,	/* ENOMSG */
+  6,	/* ENONET */
+  6,	/* ENOPKG */
+  6,	/* ENOSPC */
+  6,	/* ENOSTR */
+  6,	/* ENOSYS */
+  6,	/* ENOTTY */
+  6,	/* EPROTO */
+  6,	/* EQFULL */
+  6,	/* ERANGE */
+  6,	/* ESPIPE */
+  6,	/* ESRMNT */
+  6,	/* ESTALE */
+  6,	/* EUSERS */
+  6,	/* EXFULL */
   6,	/* Fixnum */
   6,	/* Kernel */
   6,	/* Module */
@@ -709,10 +777,41 @@ static const uint16_t presym_length_table[] = {
   6,	/* value? */
   6,	/* values */
   7,	/* Complex */
+  7,	/* EBADMSG */
+  7,	/* EBADRPC */
+  7,	/* EBADRQC */
+  7,	/* EBADSLT */
+  7,	/* EDEADLK */
+  7,	/* EDEVERR */
+  7,	/* EDOOFUS */
+  7,	/* EDOTDOT */
+  7,	/* EISCONN */
+  7,	/* ELIBACC */
+  7,	/* ELIBBAD */
+  7,	/* ELIBMAX */
+  7,	/* ELIBSCN */
+  7,	/* ENAVAIL */
+  7,	/* ENOATTR */
+  7,	/* ENOBUFS */
+  7,	/* ENODATA */
+  7,	/* ENOEXEC */
+  7,	/* ENOLINK */
+  7,	/* ENOTBLK */
+  7,	/* ENOTDIR */
+  7,	/* ENOTNAM */
+  7,	/* ENOTSUP */
   7,	/* EPSILON */
+  7,	/* EPWROFF */
+  7,	/* EREMCHG */
+  7,	/* EREMOTE */
+  7,	/* ERFKILL */
+  7,	/* ETXTBSY */
+  7,	/* EUCLEAN */
+  7,	/* EUNATCH */
   7,	/* Integer */
   7,	/* MAX_EXP */
   7,	/* MIN_EXP */
+  7,	/* NOERROR */
   7,	/* Numeric */
   7,	/* T_ARRAY */
   7,	/* T_BREAK */
@@ -791,6 +890,20 @@ static const uint16_t presym_length_table[] = {
   7,	/* unshift */
   7,	/* upcase! */
   7,	/* yielder */
+  8,	/* EALREADY */
+  8,	/* EBADARCH */
+  8,	/* EBADEXEC */
+  8,	/* ECAPMODE */
+  8,	/* EL2NSYNC */
+  8,	/* ELIBEXEC */
+  8,	/* EMSGSIZE */
+  8,	/* ENETDOWN */
+  8,	/* ENOTCONN */
+  8,	/* ENOTSOCK */
+  8,	/* ENOTUNIQ */
+  8,	/* EPROCLIM */
+  8,	/* ERESTART */
+  8,	/* ESTRPIPE */
   8,	/* INFINITY */
   8,	/* KeyError */
   8,	/* MANT_DIG */
@@ -846,6 +959,20 @@ static const uint16_t presym_length_table[] = {
   8,	/* transfer */
   8,	/* truncate */
   9,	/* @stop_exc */
+  9,	/* EBADMACHO */
+  9,	/* ECANCELED */
+  9,	/* EDEADLOCK */
+  9,	/* EHOSTDOWN */
+  9,	/* EMULTIHOP */
+  9,	/* ENEEDAUTH */
+  9,	/* ENETRESET */
+  9,	/* ENOMEDIUM */
+  9,	/* ENOPOLICY */
+  9,	/* ENOTEMPTY */
+  9,	/* EOVERFLOW */
+  9,	/* EREMOTEIO */
+  9,	/* ESHUTDOWN */
+  9,	/* ETIMEDOUT */
   9,	/* Exception */
   9,	/* Generator */
   9,	/* NameError */
@@ -904,6 +1031,13 @@ static const uint16_t presym_length_table[] = {
   10,	/* @feedvalue */
   10,	/* @lookahead */
   10,	/* Comparable */
+  10,	/* EADDRINUSE */
+  10,	/* ECONNRESET */
+  10,	/* EINTEGRITY */
+  10,	/* EOPNOTSUPP */
+  10,	/* EOWNERDEAD */
+  10,	/* EPROTOTYPE */
+  10,	/* ESHLIBVERS */
   10,	/* Enumerable */
   10,	/* Enumerator */
   10,	/* FalseClass */
@@ -954,6 +1088,14 @@ static const uint16_t presym_length_table[] = {
   10,	/* yield_self */
   11,	/* BasicObject */
   11,	/* DomainError */
+  11,	/* EINPROGRESS */
+  11,	/* EKEYEXPIRED */
+  11,	/* EKEYREVOKED */
+  11,	/* EMEDIUMTYPE */
+  11,	/* ENETUNREACH */
+  11,	/* ENOPROTOOPT */
+  11,	/* ENOTCAPABLE */
+  11,	/* EWOULDBLOCK */
   11,	/* FrozenError */
   11,	/* ObjectSpace */
   11,	/* RUBY_ENGINE */
@@ -985,12 +1127,25 @@ static const uint16_t presym_length_table[] = {
   11,	/* start_with? */
   11,	/* step_ratio= */
   11,	/* with_object */
+  12,	/* EAFNOSUPPORT */
+  12,	/* ECONNABORTED */
+  12,	/* ECONNREFUSED */
+  12,	/* EDESTADDRREQ */
+  12,	/* EHOSTUNREACH */
+  12,	/* EKEYREJECTED */
+  12,	/* ENAMETOOLONG */
+  12,	/* EPFNOSUPPORT */
+  12,	/* EPROCUNAVAIL */
+  12,	/* EPROGUNAVAIL */
+  12,	/* ERPCMISMATCH */
+  12,	/* ETOOMANYREFS */
   12,	/* RUBY_VERSION */
   12,	/* RuntimeError */
   12,	/* __ENCODING__ */
   12,	/* __attached__ */
   12,	/* __codepoints */
   12,	/* __difference */
+  12,	/* __errno_list */
   12,	/* __pat_values */
   12,	/* alias_method */
   12,	/* block_given? */
@@ -1009,6 +1164,8 @@ static const uint16_t presym_length_table[] = {
   12,	/* reverse_each */
   12,	/* undef_method */
   13,	/* ArgumentError */
+  13,	/* EADDRNOTAVAIL */
+  13,	/* EPROGMISMATCH */
   13,	/* MRUBY_VERSION */
   13,	/* NoMemoryError */
   13,	/* NoMethodError */
@@ -1033,6 +1190,7 @@ static const uint16_t presym_length_table[] = {
   14,	/* LocalJumpError */
   14,	/* __do_with_enum */
   14,	/* __empty_range? */
+  14,	/* __errno_define */
   14,	/* __intersection */
   14,	/* __product_next */
   14,	/* __upto_endless */
@@ -1048,6 +1206,9 @@ static const uint16_t presym_length_table[] = {
   14,	/* proper_subset? */
   14,	/* public_methods */
   14,	/* transform_keys */
+  15,	/* ENOTRECOVERABLE */
+  15,	/* EPROTONOSUPPORT */
+  15,	/* ESOCKTNOSUPPORT */
   15,	/* MRUBY_COPYRIGHT */
   15,	/* SystemCallError */
   15,	/* append_as_bytes */
@@ -1066,6 +1227,7 @@ static const uint16_t presym_length_table[] = {
   16,	/* FloatDomainError */
   16,	/* MRUBY_RELEASE_NO */
   16,	/* SystemStackError */
+  16,	/* __errno_defined? */
   16,	/* __fill_parse_arg */
   16,	/* deconstruct_keys */
   16,	/* each_with_object */
@@ -1182,6 +1344,7 @@ static const char * const presym_name_table[] = {
   "<=>",
   "===",
   "DIG",
+  "EIO",
   "MAX",
   "MIN",
   "NAN",
@@ -1254,6 +1417,8 @@ static const char * const presym_name_table[] = {
   "@obj",
   "@pos",
   "@tag",
+  "EADV",
+  "EDOM",
   "FREE",
   "Hash",
   "Lazy",
@@ -1360,6 +1525,26 @@ static const char * const presym_name_table[] = {
   "Array",
   "Chain",
   "Class",
+  "E2BIG",
+  "EAUTH",
+  "EBADE",
+  "EBADF",
+  "EBADR",
+  "EBUSY",
+  "ECOMM",
+  "EFBIG",
+  "EIDRM",
+  "EINTR",
+  "ELOOP",
+  "ENOSR",
+  "ENXIO",
+  "EPERM",
+  "EPIPE",
+  "EROFS",
+  "ESRCH",
+  "ETIME",
+  "EXDEV",
+  "Errno",
   "Fiber",
   "Float",
   "RADIX",
@@ -1394,6 +1579,7 @@ static const char * const presym_name_table[] = {
   "curry",
   "cycle",
   "enums",
+  "errno",
   "even?",
   "expm1",
   "fetch",
@@ -1449,6 +1635,50 @@ static const char * const presym_name_table[] = {
   "zero?",
   "@enums",
   "@value",
+  "EACCES",
+  "EAGAIN",
+  "EBADFD",
+  "EBFONT",
+  "ECHILD",
+  "ECHRNG",
+  "EDQUOT",
+  "EEXIST",
+  "EFAULT",
+  "EFTYPE",
+  "EILSEQ",
+  "EINVAL",
+  "EIPSEC",
+  "EISDIR",
+  "EISNAM",
+  "EL2HLT",
+  "EL3HLT",
+  "EL3RST",
+  "ELNRNG",
+  "EMFILE",
+  "EMLINK",
+  "ENFILE",
+  "ENOANO",
+  "ENOCSI",
+  "ENODEV",
+  "ENOENT",
+  "ENOKEY",
+  "ENOLCK",
+  "ENOMEM",
+  "ENOMSG",
+  "ENONET",
+  "ENOPKG",
+  "ENOSPC",
+  "ENOSTR",
+  "ENOSYS",
+  "ENOTTY",
+  "EPROTO",
+  "EQFULL",
+  "ERANGE",
+  "ESPIPE",
+  "ESRMNT",
+  "ESTALE",
+  "EUSERS",
+  "EXFULL",
   "Fixnum",
   "Kernel",
   "Module",
@@ -1529,10 +1759,41 @@ static const char * const presym_name_table[] = {
   "value?",
   "values",
   "Complex",
+  "EBADMSG",
+  "EBADRPC",
+  "EBADRQC",
+  "EBADSLT",
+  "EDEADLK",
+  "EDEVERR",
+  "EDOOFUS",
+  "EDOTDOT",
+  "EISCONN",
+  "ELIBACC",
+  "ELIBBAD",
+  "ELIBMAX",
+  "ELIBSCN",
+  "ENAVAIL",
+  "ENOATTR",
+  "ENOBUFS",
+  "ENODATA",
+  "ENOEXEC",
+  "ENOLINK",
+  "ENOTBLK",
+  "ENOTDIR",
+  "ENOTNAM",
+  "ENOTSUP",
   "EPSILON",
+  "EPWROFF",
+  "EREMCHG",
+  "EREMOTE",
+  "ERFKILL",
+  "ETXTBSY",
+  "EUCLEAN",
+  "EUNATCH",
   "Integer",
   "MAX_EXP",
   "MIN_EXP",
+  "NOERROR",
   "Numeric",
   "T_ARRAY",
   "T_BREAK",
@@ -1611,6 +1872,20 @@ static const char * const presym_name_table[] = {
   "unshift",
   "upcase!",
   "yielder",
+  "EALREADY",
+  "EBADARCH",
+  "EBADEXEC",
+  "ECAPMODE",
+  "EL2NSYNC",
+  "ELIBEXEC",
+  "EMSGSIZE",
+  "ENETDOWN",
+  "ENOTCONN",
+  "ENOTSOCK",
+  "ENOTUNIQ",
+  "EPROCLIM",
+  "ERESTART",
+  "ESTRPIPE",
   "INFINITY",
   "KeyError",
   "MANT_DIG",
@@ -1666,6 +1941,20 @@ static const char * const presym_name_table[] = {
   "transfer",
   "truncate",
   "@stop_exc",
+  "EBADMACHO",
+  "ECANCELED",
+  "EDEADLOCK",
+  "EHOSTDOWN",
+  "EMULTIHOP",
+  "ENEEDAUTH",
+  "ENETRESET",
+  "ENOMEDIUM",
+  "ENOPOLICY",
+  "ENOTEMPTY",
+  "EOVERFLOW",
+  "EREMOTEIO",
+  "ESHUTDOWN",
+  "ETIMEDOUT",
   "Exception",
   "Generator",
   "NameError",
@@ -1724,6 +2013,13 @@ static const char * const presym_name_table[] = {
   "@feedvalue",
   "@lookahead",
   "Comparable",
+  "EADDRINUSE",
+  "ECONNRESET",
+  "EINTEGRITY",
+  "EOPNOTSUPP",
+  "EOWNERDEAD",
+  "EPROTOTYPE",
+  "ESHLIBVERS",
   "Enumerable",
   "Enumerator",
   "FalseClass",
@@ -1774,6 +2070,14 @@ static const char * const presym_name_table[] = {
   "yield_self",
   "BasicObject",
   "DomainError",
+  "EINPROGRESS",
+  "EKEYEXPIRED",
+  "EKEYREVOKED",
+  "EMEDIUMTYPE",
+  "ENETUNREACH",
+  "ENOPROTOOPT",
+  "ENOTCAPABLE",
+  "EWOULDBLOCK",
   "FrozenError",
   "ObjectSpace",
   "RUBY_ENGINE",
@@ -1805,12 +2109,25 @@ static const char * const presym_name_table[] = {
   "start_with?",
   "step_ratio=",
   "with_object",
+  "EAFNOSUPPORT",
+  "ECONNABORTED",
+  "ECONNREFUSED",
+  "EDESTADDRREQ",
+  "EHOSTUNREACH",
+  "EKEYREJECTED",
+  "ENAMETOOLONG",
+  "EPFNOSUPPORT",
+  "EPROCUNAVAIL",
+  "EPROGUNAVAIL",
+  "ERPCMISMATCH",
+  "ETOOMANYREFS",
   "RUBY_VERSION",
   "RuntimeError",
   "__ENCODING__",
   "__attached__",
   "__codepoints",
   "__difference",
+  "__errno_list",
   "__pat_values",
   "alias_method",
   "block_given?",
@@ -1829,6 +2146,8 @@ static const char * const presym_name_table[] = {
   "reverse_each",
   "undef_method",
   "ArgumentError",
+  "EADDRNOTAVAIL",
+  "EPROGMISMATCH",
   "MRUBY_VERSION",
   "NoMemoryError",
   "NoMethodError",
@@ -1853,6 +2172,7 @@ static const char * const presym_name_table[] = {
   "LocalJumpError",
   "__do_with_enum",
   "__empty_range?",
+  "__errno_define",
   "__intersection",
   "__product_next",
   "__upto_endless",
@@ -1868,6 +2188,9 @@ static const char * const presym_name_table[] = {
   "proper_subset?",
   "public_methods",
   "transform_keys",
+  "ENOTRECOVERABLE",
+  "EPROTONOSUPPORT",
+  "ESOCKTNOSUPPORT",
   "MRUBY_COPYRIGHT",
   "SystemCallError",
   "append_as_bytes",
@@ -1886,6 +2209,7 @@ static const char * const presym_name_table[] = {
   "FloatDomainError",
   "MRUBY_RELEASE_NO",
   "SystemStackError",
+  "__errno_defined?",
   "__fill_parse_arg",
   "deconstruct_keys",
   "each_with_object",
@@ -94929,6 +95253,2056 @@ void GENERATED_TMP_mrb_mruby_metaprog_gem_final(mrb_state *mrb) {
 #undef peek
 #endif
 
+/* ======== mruby-errno: src/errno.c ======== */
+// #include <mruby.h> - in amalgam header
+// #include <mruby/array.h> - in amalgam header
+// #include <mruby/class.h> - in amalgam header
+// #include <mruby/error.h> - in amalgam header
+// #include <mruby/hash.h> - in amalgam header
+// #include <mruby/numeric.h> - in amalgam header
+// #include <mruby/string.h> - in amalgam header
+// #include <mruby/variable.h> - in amalgam header
+// #include <mruby/internal.h> - in amalgam header
+#include <errno.h>
+#include <string.h>
+
+static const struct {
+#define itsdefined(name, sym)   { sym, name },
+  mrb_sym sym;
+  int eno;
+} e2c[] = {
+#define itsnotdefined(name, sym)
+/* Inlined: known_errors_def.cstub */
+#ifdef EPERM
+  itsdefined(EPERM, MRB_SYM(EPERM))
+#else
+  itsnotdefined(EPERM, MRB_SYM(EPERM))
+#endif
+#ifdef ENOENT
+  itsdefined(ENOENT, MRB_SYM(ENOENT))
+#else
+  itsnotdefined(ENOENT, MRB_SYM(ENOENT))
+#endif
+#ifdef ESRCH
+  itsdefined(ESRCH, MRB_SYM(ESRCH))
+#else
+  itsnotdefined(ESRCH, MRB_SYM(ESRCH))
+#endif
+#ifdef EINTR
+  itsdefined(EINTR, MRB_SYM(EINTR))
+#else
+  itsnotdefined(EINTR, MRB_SYM(EINTR))
+#endif
+#ifdef EIO
+  itsdefined(EIO, MRB_SYM(EIO))
+#else
+  itsnotdefined(EIO, MRB_SYM(EIO))
+#endif
+#ifdef ENXIO
+  itsdefined(ENXIO, MRB_SYM(ENXIO))
+#else
+  itsnotdefined(ENXIO, MRB_SYM(ENXIO))
+#endif
+#ifdef E2BIG
+  itsdefined(E2BIG, MRB_SYM(E2BIG))
+#else
+  itsnotdefined(E2BIG, MRB_SYM(E2BIG))
+#endif
+#ifdef ENOEXEC
+  itsdefined(ENOEXEC, MRB_SYM(ENOEXEC))
+#else
+  itsnotdefined(ENOEXEC, MRB_SYM(ENOEXEC))
+#endif
+#ifdef EBADF
+  itsdefined(EBADF, MRB_SYM(EBADF))
+#else
+  itsnotdefined(EBADF, MRB_SYM(EBADF))
+#endif
+#ifdef ECHILD
+  itsdefined(ECHILD, MRB_SYM(ECHILD))
+#else
+  itsnotdefined(ECHILD, MRB_SYM(ECHILD))
+#endif
+#ifdef EAGAIN
+  itsdefined(EAGAIN, MRB_SYM(EAGAIN))
+#else
+  itsnotdefined(EAGAIN, MRB_SYM(EAGAIN))
+#endif
+#ifdef ENOMEM
+  itsdefined(ENOMEM, MRB_SYM(ENOMEM))
+#else
+  itsnotdefined(ENOMEM, MRB_SYM(ENOMEM))
+#endif
+#ifdef EACCES
+  itsdefined(EACCES, MRB_SYM(EACCES))
+#else
+  itsnotdefined(EACCES, MRB_SYM(EACCES))
+#endif
+#ifdef EFAULT
+  itsdefined(EFAULT, MRB_SYM(EFAULT))
+#else
+  itsnotdefined(EFAULT, MRB_SYM(EFAULT))
+#endif
+#ifdef ENOTBLK
+  itsdefined(ENOTBLK, MRB_SYM(ENOTBLK))
+#else
+  itsnotdefined(ENOTBLK, MRB_SYM(ENOTBLK))
+#endif
+#ifdef EBUSY
+  itsdefined(EBUSY, MRB_SYM(EBUSY))
+#else
+  itsnotdefined(EBUSY, MRB_SYM(EBUSY))
+#endif
+#ifdef EEXIST
+  itsdefined(EEXIST, MRB_SYM(EEXIST))
+#else
+  itsnotdefined(EEXIST, MRB_SYM(EEXIST))
+#endif
+#ifdef EXDEV
+  itsdefined(EXDEV, MRB_SYM(EXDEV))
+#else
+  itsnotdefined(EXDEV, MRB_SYM(EXDEV))
+#endif
+#ifdef ENODEV
+  itsdefined(ENODEV, MRB_SYM(ENODEV))
+#else
+  itsnotdefined(ENODEV, MRB_SYM(ENODEV))
+#endif
+#ifdef ENOTDIR
+  itsdefined(ENOTDIR, MRB_SYM(ENOTDIR))
+#else
+  itsnotdefined(ENOTDIR, MRB_SYM(ENOTDIR))
+#endif
+#ifdef EISDIR
+  itsdefined(EISDIR, MRB_SYM(EISDIR))
+#else
+  itsnotdefined(EISDIR, MRB_SYM(EISDIR))
+#endif
+#ifdef EINVAL
+  itsdefined(EINVAL, MRB_SYM(EINVAL))
+#else
+  itsnotdefined(EINVAL, MRB_SYM(EINVAL))
+#endif
+#ifdef ENFILE
+  itsdefined(ENFILE, MRB_SYM(ENFILE))
+#else
+  itsnotdefined(ENFILE, MRB_SYM(ENFILE))
+#endif
+#ifdef EMFILE
+  itsdefined(EMFILE, MRB_SYM(EMFILE))
+#else
+  itsnotdefined(EMFILE, MRB_SYM(EMFILE))
+#endif
+#ifdef ENOTTY
+  itsdefined(ENOTTY, MRB_SYM(ENOTTY))
+#else
+  itsnotdefined(ENOTTY, MRB_SYM(ENOTTY))
+#endif
+#ifdef ETXTBSY
+  itsdefined(ETXTBSY, MRB_SYM(ETXTBSY))
+#else
+  itsnotdefined(ETXTBSY, MRB_SYM(ETXTBSY))
+#endif
+#ifdef EFBIG
+  itsdefined(EFBIG, MRB_SYM(EFBIG))
+#else
+  itsnotdefined(EFBIG, MRB_SYM(EFBIG))
+#endif
+#ifdef ENOSPC
+  itsdefined(ENOSPC, MRB_SYM(ENOSPC))
+#else
+  itsnotdefined(ENOSPC, MRB_SYM(ENOSPC))
+#endif
+#ifdef ESPIPE
+  itsdefined(ESPIPE, MRB_SYM(ESPIPE))
+#else
+  itsnotdefined(ESPIPE, MRB_SYM(ESPIPE))
+#endif
+#ifdef EROFS
+  itsdefined(EROFS, MRB_SYM(EROFS))
+#else
+  itsnotdefined(EROFS, MRB_SYM(EROFS))
+#endif
+#ifdef EMLINK
+  itsdefined(EMLINK, MRB_SYM(EMLINK))
+#else
+  itsnotdefined(EMLINK, MRB_SYM(EMLINK))
+#endif
+#ifdef EPIPE
+  itsdefined(EPIPE, MRB_SYM(EPIPE))
+#else
+  itsnotdefined(EPIPE, MRB_SYM(EPIPE))
+#endif
+#ifdef EDOM
+  itsdefined(EDOM, MRB_SYM(EDOM))
+#else
+  itsnotdefined(EDOM, MRB_SYM(EDOM))
+#endif
+#ifdef ERANGE
+  itsdefined(ERANGE, MRB_SYM(ERANGE))
+#else
+  itsnotdefined(ERANGE, MRB_SYM(ERANGE))
+#endif
+#ifdef EDEADLK
+  itsdefined(EDEADLK, MRB_SYM(EDEADLK))
+#else
+  itsnotdefined(EDEADLK, MRB_SYM(EDEADLK))
+#endif
+#ifdef ENAMETOOLONG
+  itsdefined(ENAMETOOLONG, MRB_SYM(ENAMETOOLONG))
+#else
+  itsnotdefined(ENAMETOOLONG, MRB_SYM(ENAMETOOLONG))
+#endif
+#ifdef ENOLCK
+  itsdefined(ENOLCK, MRB_SYM(ENOLCK))
+#else
+  itsnotdefined(ENOLCK, MRB_SYM(ENOLCK))
+#endif
+#ifdef ENOSYS
+  itsdefined(ENOSYS, MRB_SYM(ENOSYS))
+#else
+  itsnotdefined(ENOSYS, MRB_SYM(ENOSYS))
+#endif
+#ifdef ENOTEMPTY
+  itsdefined(ENOTEMPTY, MRB_SYM(ENOTEMPTY))
+#else
+  itsnotdefined(ENOTEMPTY, MRB_SYM(ENOTEMPTY))
+#endif
+#ifdef ELOOP
+  itsdefined(ELOOP, MRB_SYM(ELOOP))
+#else
+  itsnotdefined(ELOOP, MRB_SYM(ELOOP))
+#endif
+#ifdef EWOULDBLOCK
+  itsdefined(EWOULDBLOCK, MRB_SYM(EWOULDBLOCK))
+#else
+  itsnotdefined(EWOULDBLOCK, MRB_SYM(EWOULDBLOCK))
+#endif
+#ifdef ENOMSG
+  itsdefined(ENOMSG, MRB_SYM(ENOMSG))
+#else
+  itsnotdefined(ENOMSG, MRB_SYM(ENOMSG))
+#endif
+#ifdef EIDRM
+  itsdefined(EIDRM, MRB_SYM(EIDRM))
+#else
+  itsnotdefined(EIDRM, MRB_SYM(EIDRM))
+#endif
+#ifdef ECHRNG
+  itsdefined(ECHRNG, MRB_SYM(ECHRNG))
+#else
+  itsnotdefined(ECHRNG, MRB_SYM(ECHRNG))
+#endif
+#ifdef EL2NSYNC
+  itsdefined(EL2NSYNC, MRB_SYM(EL2NSYNC))
+#else
+  itsnotdefined(EL2NSYNC, MRB_SYM(EL2NSYNC))
+#endif
+#ifdef EL3HLT
+  itsdefined(EL3HLT, MRB_SYM(EL3HLT))
+#else
+  itsnotdefined(EL3HLT, MRB_SYM(EL3HLT))
+#endif
+#ifdef EL3RST
+  itsdefined(EL3RST, MRB_SYM(EL3RST))
+#else
+  itsnotdefined(EL3RST, MRB_SYM(EL3RST))
+#endif
+#ifdef ELNRNG
+  itsdefined(ELNRNG, MRB_SYM(ELNRNG))
+#else
+  itsnotdefined(ELNRNG, MRB_SYM(ELNRNG))
+#endif
+#ifdef EUNATCH
+  itsdefined(EUNATCH, MRB_SYM(EUNATCH))
+#else
+  itsnotdefined(EUNATCH, MRB_SYM(EUNATCH))
+#endif
+#ifdef ENOCSI
+  itsdefined(ENOCSI, MRB_SYM(ENOCSI))
+#else
+  itsnotdefined(ENOCSI, MRB_SYM(ENOCSI))
+#endif
+#ifdef EL2HLT
+  itsdefined(EL2HLT, MRB_SYM(EL2HLT))
+#else
+  itsnotdefined(EL2HLT, MRB_SYM(EL2HLT))
+#endif
+#ifdef EBADE
+  itsdefined(EBADE, MRB_SYM(EBADE))
+#else
+  itsnotdefined(EBADE, MRB_SYM(EBADE))
+#endif
+#ifdef EBADR
+  itsdefined(EBADR, MRB_SYM(EBADR))
+#else
+  itsnotdefined(EBADR, MRB_SYM(EBADR))
+#endif
+#ifdef EXFULL
+  itsdefined(EXFULL, MRB_SYM(EXFULL))
+#else
+  itsnotdefined(EXFULL, MRB_SYM(EXFULL))
+#endif
+#ifdef ENOANO
+  itsdefined(ENOANO, MRB_SYM(ENOANO))
+#else
+  itsnotdefined(ENOANO, MRB_SYM(ENOANO))
+#endif
+#ifdef EBADRQC
+  itsdefined(EBADRQC, MRB_SYM(EBADRQC))
+#else
+  itsnotdefined(EBADRQC, MRB_SYM(EBADRQC))
+#endif
+#ifdef EBADSLT
+  itsdefined(EBADSLT, MRB_SYM(EBADSLT))
+#else
+  itsnotdefined(EBADSLT, MRB_SYM(EBADSLT))
+#endif
+#ifdef EDEADLOCK
+  itsdefined(EDEADLOCK, MRB_SYM(EDEADLOCK))
+#else
+  itsnotdefined(EDEADLOCK, MRB_SYM(EDEADLOCK))
+#endif
+#ifdef EBFONT
+  itsdefined(EBFONT, MRB_SYM(EBFONT))
+#else
+  itsnotdefined(EBFONT, MRB_SYM(EBFONT))
+#endif
+#ifdef ENOSTR
+  itsdefined(ENOSTR, MRB_SYM(ENOSTR))
+#else
+  itsnotdefined(ENOSTR, MRB_SYM(ENOSTR))
+#endif
+#ifdef ENODATA
+  itsdefined(ENODATA, MRB_SYM(ENODATA))
+#else
+  itsnotdefined(ENODATA, MRB_SYM(ENODATA))
+#endif
+#ifdef ETIME
+  itsdefined(ETIME, MRB_SYM(ETIME))
+#else
+  itsnotdefined(ETIME, MRB_SYM(ETIME))
+#endif
+#ifdef ENOSR
+  itsdefined(ENOSR, MRB_SYM(ENOSR))
+#else
+  itsnotdefined(ENOSR, MRB_SYM(ENOSR))
+#endif
+#ifdef ENONET
+  itsdefined(ENONET, MRB_SYM(ENONET))
+#else
+  itsnotdefined(ENONET, MRB_SYM(ENONET))
+#endif
+#ifdef ENOPKG
+  itsdefined(ENOPKG, MRB_SYM(ENOPKG))
+#else
+  itsnotdefined(ENOPKG, MRB_SYM(ENOPKG))
+#endif
+#ifdef EREMOTE
+  itsdefined(EREMOTE, MRB_SYM(EREMOTE))
+#else
+  itsnotdefined(EREMOTE, MRB_SYM(EREMOTE))
+#endif
+#ifdef ENOLINK
+  itsdefined(ENOLINK, MRB_SYM(ENOLINK))
+#else
+  itsnotdefined(ENOLINK, MRB_SYM(ENOLINK))
+#endif
+#ifdef EADV
+  itsdefined(EADV, MRB_SYM(EADV))
+#else
+  itsnotdefined(EADV, MRB_SYM(EADV))
+#endif
+#ifdef ESRMNT
+  itsdefined(ESRMNT, MRB_SYM(ESRMNT))
+#else
+  itsnotdefined(ESRMNT, MRB_SYM(ESRMNT))
+#endif
+#ifdef ECOMM
+  itsdefined(ECOMM, MRB_SYM(ECOMM))
+#else
+  itsnotdefined(ECOMM, MRB_SYM(ECOMM))
+#endif
+#ifdef EPROTO
+  itsdefined(EPROTO, MRB_SYM(EPROTO))
+#else
+  itsnotdefined(EPROTO, MRB_SYM(EPROTO))
+#endif
+#ifdef ENOTCAPABLE
+  itsdefined(ENOTCAPABLE, MRB_SYM(ENOTCAPABLE))
+#else
+  itsnotdefined(ENOTCAPABLE, MRB_SYM(ENOTCAPABLE))
+#endif
+#ifdef ECAPMODE
+  itsdefined(ECAPMODE, MRB_SYM(ECAPMODE))
+#else
+  itsnotdefined(ECAPMODE, MRB_SYM(ECAPMODE))
+#endif
+#ifdef EMULTIHOP
+  itsdefined(EMULTIHOP, MRB_SYM(EMULTIHOP))
+#else
+  itsnotdefined(EMULTIHOP, MRB_SYM(EMULTIHOP))
+#endif
+#ifdef EDOTDOT
+  itsdefined(EDOTDOT, MRB_SYM(EDOTDOT))
+#else
+  itsnotdefined(EDOTDOT, MRB_SYM(EDOTDOT))
+#endif
+#ifdef EBADMSG
+  itsdefined(EBADMSG, MRB_SYM(EBADMSG))
+#else
+  itsnotdefined(EBADMSG, MRB_SYM(EBADMSG))
+#endif
+#ifdef EPWROFF
+  itsdefined(EPWROFF, MRB_SYM(EPWROFF))
+#else
+  itsnotdefined(EPWROFF, MRB_SYM(EPWROFF))
+#endif
+#ifdef EDEVERR
+  itsdefined(EDEVERR, MRB_SYM(EDEVERR))
+#else
+  itsnotdefined(EDEVERR, MRB_SYM(EDEVERR))
+#endif
+#ifdef EOVERFLOW
+  itsdefined(EOVERFLOW, MRB_SYM(EOVERFLOW))
+#else
+  itsnotdefined(EOVERFLOW, MRB_SYM(EOVERFLOW))
+#endif
+#ifdef EBADEXEC
+  itsdefined(EBADEXEC, MRB_SYM(EBADEXEC))
+#else
+  itsnotdefined(EBADEXEC, MRB_SYM(EBADEXEC))
+#endif
+#ifdef EBADARCH
+  itsdefined(EBADARCH, MRB_SYM(EBADARCH))
+#else
+  itsnotdefined(EBADARCH, MRB_SYM(EBADARCH))
+#endif
+#ifdef EBADMACHO
+  itsdefined(EBADMACHO, MRB_SYM(EBADMACHO))
+#else
+  itsnotdefined(EBADMACHO, MRB_SYM(EBADMACHO))
+#endif
+#ifdef ESHLIBVERS
+  itsdefined(ESHLIBVERS, MRB_SYM(ESHLIBVERS))
+#else
+  itsnotdefined(ESHLIBVERS, MRB_SYM(ESHLIBVERS))
+#endif
+#ifdef ENOTUNIQ
+  itsdefined(ENOTUNIQ, MRB_SYM(ENOTUNIQ))
+#else
+  itsnotdefined(ENOTUNIQ, MRB_SYM(ENOTUNIQ))
+#endif
+#ifdef EBADFD
+  itsdefined(EBADFD, MRB_SYM(EBADFD))
+#else
+  itsnotdefined(EBADFD, MRB_SYM(EBADFD))
+#endif
+#ifdef EREMCHG
+  itsdefined(EREMCHG, MRB_SYM(EREMCHG))
+#else
+  itsnotdefined(EREMCHG, MRB_SYM(EREMCHG))
+#endif
+#ifdef ELIBACC
+  itsdefined(ELIBACC, MRB_SYM(ELIBACC))
+#else
+  itsnotdefined(ELIBACC, MRB_SYM(ELIBACC))
+#endif
+#ifdef ELIBBAD
+  itsdefined(ELIBBAD, MRB_SYM(ELIBBAD))
+#else
+  itsnotdefined(ELIBBAD, MRB_SYM(ELIBBAD))
+#endif
+#ifdef ELIBSCN
+  itsdefined(ELIBSCN, MRB_SYM(ELIBSCN))
+#else
+  itsnotdefined(ELIBSCN, MRB_SYM(ELIBSCN))
+#endif
+#ifdef ELIBMAX
+  itsdefined(ELIBMAX, MRB_SYM(ELIBMAX))
+#else
+  itsnotdefined(ELIBMAX, MRB_SYM(ELIBMAX))
+#endif
+#ifdef ELIBEXEC
+  itsdefined(ELIBEXEC, MRB_SYM(ELIBEXEC))
+#else
+  itsnotdefined(ELIBEXEC, MRB_SYM(ELIBEXEC))
+#endif
+#ifdef EILSEQ
+  itsdefined(EILSEQ, MRB_SYM(EILSEQ))
+#else
+  itsnotdefined(EILSEQ, MRB_SYM(EILSEQ))
+#endif
+#ifdef ERESTART
+  itsdefined(ERESTART, MRB_SYM(ERESTART))
+#else
+  itsnotdefined(ERESTART, MRB_SYM(ERESTART))
+#endif
+#ifdef ESTRPIPE
+  itsdefined(ESTRPIPE, MRB_SYM(ESTRPIPE))
+#else
+  itsnotdefined(ESTRPIPE, MRB_SYM(ESTRPIPE))
+#endif
+#ifdef EUSERS
+  itsdefined(EUSERS, MRB_SYM(EUSERS))
+#else
+  itsnotdefined(EUSERS, MRB_SYM(EUSERS))
+#endif
+#ifdef ENOTSOCK
+  itsdefined(ENOTSOCK, MRB_SYM(ENOTSOCK))
+#else
+  itsnotdefined(ENOTSOCK, MRB_SYM(ENOTSOCK))
+#endif
+#ifdef EDESTADDRREQ
+  itsdefined(EDESTADDRREQ, MRB_SYM(EDESTADDRREQ))
+#else
+  itsnotdefined(EDESTADDRREQ, MRB_SYM(EDESTADDRREQ))
+#endif
+#ifdef EMSGSIZE
+  itsdefined(EMSGSIZE, MRB_SYM(EMSGSIZE))
+#else
+  itsnotdefined(EMSGSIZE, MRB_SYM(EMSGSIZE))
+#endif
+#ifdef EPROTOTYPE
+  itsdefined(EPROTOTYPE, MRB_SYM(EPROTOTYPE))
+#else
+  itsnotdefined(EPROTOTYPE, MRB_SYM(EPROTOTYPE))
+#endif
+#ifdef ENOPROTOOPT
+  itsdefined(ENOPROTOOPT, MRB_SYM(ENOPROTOOPT))
+#else
+  itsnotdefined(ENOPROTOOPT, MRB_SYM(ENOPROTOOPT))
+#endif
+#ifdef EPROTONOSUPPORT
+  itsdefined(EPROTONOSUPPORT, MRB_SYM(EPROTONOSUPPORT))
+#else
+  itsnotdefined(EPROTONOSUPPORT, MRB_SYM(EPROTONOSUPPORT))
+#endif
+#ifdef ESOCKTNOSUPPORT
+  itsdefined(ESOCKTNOSUPPORT, MRB_SYM(ESOCKTNOSUPPORT))
+#else
+  itsnotdefined(ESOCKTNOSUPPORT, MRB_SYM(ESOCKTNOSUPPORT))
+#endif
+#ifdef EOPNOTSUPP
+  itsdefined(EOPNOTSUPP, MRB_SYM(EOPNOTSUPP))
+#else
+  itsnotdefined(EOPNOTSUPP, MRB_SYM(EOPNOTSUPP))
+#endif
+#ifdef EPFNOSUPPORT
+  itsdefined(EPFNOSUPPORT, MRB_SYM(EPFNOSUPPORT))
+#else
+  itsnotdefined(EPFNOSUPPORT, MRB_SYM(EPFNOSUPPORT))
+#endif
+#ifdef EAFNOSUPPORT
+  itsdefined(EAFNOSUPPORT, MRB_SYM(EAFNOSUPPORT))
+#else
+  itsnotdefined(EAFNOSUPPORT, MRB_SYM(EAFNOSUPPORT))
+#endif
+#ifdef EADDRINUSE
+  itsdefined(EADDRINUSE, MRB_SYM(EADDRINUSE))
+#else
+  itsnotdefined(EADDRINUSE, MRB_SYM(EADDRINUSE))
+#endif
+#ifdef EADDRNOTAVAIL
+  itsdefined(EADDRNOTAVAIL, MRB_SYM(EADDRNOTAVAIL))
+#else
+  itsnotdefined(EADDRNOTAVAIL, MRB_SYM(EADDRNOTAVAIL))
+#endif
+#ifdef ENETDOWN
+  itsdefined(ENETDOWN, MRB_SYM(ENETDOWN))
+#else
+  itsnotdefined(ENETDOWN, MRB_SYM(ENETDOWN))
+#endif
+#ifdef ENETUNREACH
+  itsdefined(ENETUNREACH, MRB_SYM(ENETUNREACH))
+#else
+  itsnotdefined(ENETUNREACH, MRB_SYM(ENETUNREACH))
+#endif
+#ifdef ENETRESET
+  itsdefined(ENETRESET, MRB_SYM(ENETRESET))
+#else
+  itsnotdefined(ENETRESET, MRB_SYM(ENETRESET))
+#endif
+#ifdef ECONNABORTED
+  itsdefined(ECONNABORTED, MRB_SYM(ECONNABORTED))
+#else
+  itsnotdefined(ECONNABORTED, MRB_SYM(ECONNABORTED))
+#endif
+#ifdef ECONNRESET
+  itsdefined(ECONNRESET, MRB_SYM(ECONNRESET))
+#else
+  itsnotdefined(ECONNRESET, MRB_SYM(ECONNRESET))
+#endif
+#ifdef ENOBUFS
+  itsdefined(ENOBUFS, MRB_SYM(ENOBUFS))
+#else
+  itsnotdefined(ENOBUFS, MRB_SYM(ENOBUFS))
+#endif
+#ifdef EISCONN
+  itsdefined(EISCONN, MRB_SYM(EISCONN))
+#else
+  itsnotdefined(EISCONN, MRB_SYM(EISCONN))
+#endif
+#ifdef ENOTCONN
+  itsdefined(ENOTCONN, MRB_SYM(ENOTCONN))
+#else
+  itsnotdefined(ENOTCONN, MRB_SYM(ENOTCONN))
+#endif
+#ifdef ESHUTDOWN
+  itsdefined(ESHUTDOWN, MRB_SYM(ESHUTDOWN))
+#else
+  itsnotdefined(ESHUTDOWN, MRB_SYM(ESHUTDOWN))
+#endif
+#ifdef ETOOMANYREFS
+  itsdefined(ETOOMANYREFS, MRB_SYM(ETOOMANYREFS))
+#else
+  itsnotdefined(ETOOMANYREFS, MRB_SYM(ETOOMANYREFS))
+#endif
+#ifdef ETIMEDOUT
+  itsdefined(ETIMEDOUT, MRB_SYM(ETIMEDOUT))
+#else
+  itsnotdefined(ETIMEDOUT, MRB_SYM(ETIMEDOUT))
+#endif
+#ifdef ECONNREFUSED
+  itsdefined(ECONNREFUSED, MRB_SYM(ECONNREFUSED))
+#else
+  itsnotdefined(ECONNREFUSED, MRB_SYM(ECONNREFUSED))
+#endif
+#ifdef EHOSTDOWN
+  itsdefined(EHOSTDOWN, MRB_SYM(EHOSTDOWN))
+#else
+  itsnotdefined(EHOSTDOWN, MRB_SYM(EHOSTDOWN))
+#endif
+#ifdef EHOSTUNREACH
+  itsdefined(EHOSTUNREACH, MRB_SYM(EHOSTUNREACH))
+#else
+  itsnotdefined(EHOSTUNREACH, MRB_SYM(EHOSTUNREACH))
+#endif
+#ifdef EALREADY
+  itsdefined(EALREADY, MRB_SYM(EALREADY))
+#else
+  itsnotdefined(EALREADY, MRB_SYM(EALREADY))
+#endif
+#ifdef EINPROGRESS
+  itsdefined(EINPROGRESS, MRB_SYM(EINPROGRESS))
+#else
+  itsnotdefined(EINPROGRESS, MRB_SYM(EINPROGRESS))
+#endif
+#ifdef ESTALE
+  itsdefined(ESTALE, MRB_SYM(ESTALE))
+#else
+  itsnotdefined(ESTALE, MRB_SYM(ESTALE))
+#endif
+#ifdef EUCLEAN
+  itsdefined(EUCLEAN, MRB_SYM(EUCLEAN))
+#else
+  itsnotdefined(EUCLEAN, MRB_SYM(EUCLEAN))
+#endif
+#ifdef ENOTNAM
+  itsdefined(ENOTNAM, MRB_SYM(ENOTNAM))
+#else
+  itsnotdefined(ENOTNAM, MRB_SYM(ENOTNAM))
+#endif
+#ifdef ENAVAIL
+  itsdefined(ENAVAIL, MRB_SYM(ENAVAIL))
+#else
+  itsnotdefined(ENAVAIL, MRB_SYM(ENAVAIL))
+#endif
+#ifdef EISNAM
+  itsdefined(EISNAM, MRB_SYM(EISNAM))
+#else
+  itsnotdefined(EISNAM, MRB_SYM(EISNAM))
+#endif
+#ifdef EREMOTEIO
+  itsdefined(EREMOTEIO, MRB_SYM(EREMOTEIO))
+#else
+  itsnotdefined(EREMOTEIO, MRB_SYM(EREMOTEIO))
+#endif
+#ifdef EDQUOT
+  itsdefined(EDQUOT, MRB_SYM(EDQUOT))
+#else
+  itsnotdefined(EDQUOT, MRB_SYM(EDQUOT))
+#endif
+#ifdef ECANCELED
+  itsdefined(ECANCELED, MRB_SYM(ECANCELED))
+#else
+  itsnotdefined(ECANCELED, MRB_SYM(ECANCELED))
+#endif
+#ifdef EKEYEXPIRED
+  itsdefined(EKEYEXPIRED, MRB_SYM(EKEYEXPIRED))
+#else
+  itsnotdefined(EKEYEXPIRED, MRB_SYM(EKEYEXPIRED))
+#endif
+#ifdef EKEYREJECTED
+  itsdefined(EKEYREJECTED, MRB_SYM(EKEYREJECTED))
+#else
+  itsnotdefined(EKEYREJECTED, MRB_SYM(EKEYREJECTED))
+#endif
+#ifdef EKEYREVOKED
+  itsdefined(EKEYREVOKED, MRB_SYM(EKEYREVOKED))
+#else
+  itsnotdefined(EKEYREVOKED, MRB_SYM(EKEYREVOKED))
+#endif
+#ifdef EMEDIUMTYPE
+  itsdefined(EMEDIUMTYPE, MRB_SYM(EMEDIUMTYPE))
+#else
+  itsnotdefined(EMEDIUMTYPE, MRB_SYM(EMEDIUMTYPE))
+#endif
+#ifdef ENOKEY
+  itsdefined(ENOKEY, MRB_SYM(ENOKEY))
+#else
+  itsnotdefined(ENOKEY, MRB_SYM(ENOKEY))
+#endif
+#ifdef ENOMEDIUM
+  itsdefined(ENOMEDIUM, MRB_SYM(ENOMEDIUM))
+#else
+  itsnotdefined(ENOMEDIUM, MRB_SYM(ENOMEDIUM))
+#endif
+#ifdef ENOTRECOVERABLE
+  itsdefined(ENOTRECOVERABLE, MRB_SYM(ENOTRECOVERABLE))
+#else
+  itsnotdefined(ENOTRECOVERABLE, MRB_SYM(ENOTRECOVERABLE))
+#endif
+#ifdef EOWNERDEAD
+  itsdefined(EOWNERDEAD, MRB_SYM(EOWNERDEAD))
+#else
+  itsnotdefined(EOWNERDEAD, MRB_SYM(EOWNERDEAD))
+#endif
+#ifdef EINTEGRITY
+  itsdefined(EINTEGRITY, MRB_SYM(EINTEGRITY))
+#else
+  itsnotdefined(EINTEGRITY, MRB_SYM(EINTEGRITY))
+#endif
+#ifdef ERFKILL
+  itsdefined(ERFKILL, MRB_SYM(ERFKILL))
+#else
+  itsnotdefined(ERFKILL, MRB_SYM(ERFKILL))
+#endif
+#ifdef EAUTH
+  itsdefined(EAUTH, MRB_SYM(EAUTH))
+#else
+  itsnotdefined(EAUTH, MRB_SYM(EAUTH))
+#endif
+#ifdef EBADRPC
+  itsdefined(EBADRPC, MRB_SYM(EBADRPC))
+#else
+  itsnotdefined(EBADRPC, MRB_SYM(EBADRPC))
+#endif
+#ifdef EDOOFUS
+  itsdefined(EDOOFUS, MRB_SYM(EDOOFUS))
+#else
+  itsnotdefined(EDOOFUS, MRB_SYM(EDOOFUS))
+#endif
+#ifdef EFTYPE
+  itsdefined(EFTYPE, MRB_SYM(EFTYPE))
+#else
+  itsnotdefined(EFTYPE, MRB_SYM(EFTYPE))
+#endif
+#ifdef ENEEDAUTH
+  itsdefined(ENEEDAUTH, MRB_SYM(ENEEDAUTH))
+#else
+  itsnotdefined(ENEEDAUTH, MRB_SYM(ENEEDAUTH))
+#endif
+#ifdef ENOATTR
+  itsdefined(ENOATTR, MRB_SYM(ENOATTR))
+#else
+  itsnotdefined(ENOATTR, MRB_SYM(ENOATTR))
+#endif
+#ifdef ENOTSUP
+  itsdefined(ENOTSUP, MRB_SYM(ENOTSUP))
+#else
+  itsnotdefined(ENOTSUP, MRB_SYM(ENOTSUP))
+#endif
+#ifdef EPROCLIM
+  itsdefined(EPROCLIM, MRB_SYM(EPROCLIM))
+#else
+  itsnotdefined(EPROCLIM, MRB_SYM(EPROCLIM))
+#endif
+#ifdef EPROCUNAVAIL
+  itsdefined(EPROCUNAVAIL, MRB_SYM(EPROCUNAVAIL))
+#else
+  itsnotdefined(EPROCUNAVAIL, MRB_SYM(EPROCUNAVAIL))
+#endif
+#ifdef EPROGMISMATCH
+  itsdefined(EPROGMISMATCH, MRB_SYM(EPROGMISMATCH))
+#else
+  itsnotdefined(EPROGMISMATCH, MRB_SYM(EPROGMISMATCH))
+#endif
+#ifdef EPROGUNAVAIL
+  itsdefined(EPROGUNAVAIL, MRB_SYM(EPROGUNAVAIL))
+#else
+  itsnotdefined(EPROGUNAVAIL, MRB_SYM(EPROGUNAVAIL))
+#endif
+#ifdef ERPCMISMATCH
+  itsdefined(ERPCMISMATCH, MRB_SYM(ERPCMISMATCH))
+#else
+  itsnotdefined(ERPCMISMATCH, MRB_SYM(ERPCMISMATCH))
+#endif
+#ifdef EIPSEC
+  itsdefined(EIPSEC, MRB_SYM(EIPSEC))
+#else
+  itsnotdefined(EIPSEC, MRB_SYM(EIPSEC))
+#endif
+#ifdef ENOPOLICY
+  itsdefined(ENOPOLICY, MRB_SYM(ENOPOLICY))
+#else
+  itsnotdefined(ENOPOLICY, MRB_SYM(ENOPOLICY))
+#endif
+#ifdef EQFULL
+  itsdefined(EQFULL, MRB_SYM(EQFULL))
+#else
+  itsnotdefined(EQFULL, MRB_SYM(EQFULL))
+#endif
+
+#undef itsdefined
+#undef itsnotdefined
+};
+
+static const struct {
+#define itsnotdefined(name, sym)   { sym },
+  mrb_sym sym;
+} noe2c[] = {
+#define itsdefined(name, sym)
+/* Inlined: known_errors_def.cstub */
+#ifdef EPERM
+  itsdefined(EPERM, MRB_SYM(EPERM))
+#else
+  itsnotdefined(EPERM, MRB_SYM(EPERM))
+#endif
+#ifdef ENOENT
+  itsdefined(ENOENT, MRB_SYM(ENOENT))
+#else
+  itsnotdefined(ENOENT, MRB_SYM(ENOENT))
+#endif
+#ifdef ESRCH
+  itsdefined(ESRCH, MRB_SYM(ESRCH))
+#else
+  itsnotdefined(ESRCH, MRB_SYM(ESRCH))
+#endif
+#ifdef EINTR
+  itsdefined(EINTR, MRB_SYM(EINTR))
+#else
+  itsnotdefined(EINTR, MRB_SYM(EINTR))
+#endif
+#ifdef EIO
+  itsdefined(EIO, MRB_SYM(EIO))
+#else
+  itsnotdefined(EIO, MRB_SYM(EIO))
+#endif
+#ifdef ENXIO
+  itsdefined(ENXIO, MRB_SYM(ENXIO))
+#else
+  itsnotdefined(ENXIO, MRB_SYM(ENXIO))
+#endif
+#ifdef E2BIG
+  itsdefined(E2BIG, MRB_SYM(E2BIG))
+#else
+  itsnotdefined(E2BIG, MRB_SYM(E2BIG))
+#endif
+#ifdef ENOEXEC
+  itsdefined(ENOEXEC, MRB_SYM(ENOEXEC))
+#else
+  itsnotdefined(ENOEXEC, MRB_SYM(ENOEXEC))
+#endif
+#ifdef EBADF
+  itsdefined(EBADF, MRB_SYM(EBADF))
+#else
+  itsnotdefined(EBADF, MRB_SYM(EBADF))
+#endif
+#ifdef ECHILD
+  itsdefined(ECHILD, MRB_SYM(ECHILD))
+#else
+  itsnotdefined(ECHILD, MRB_SYM(ECHILD))
+#endif
+#ifdef EAGAIN
+  itsdefined(EAGAIN, MRB_SYM(EAGAIN))
+#else
+  itsnotdefined(EAGAIN, MRB_SYM(EAGAIN))
+#endif
+#ifdef ENOMEM
+  itsdefined(ENOMEM, MRB_SYM(ENOMEM))
+#else
+  itsnotdefined(ENOMEM, MRB_SYM(ENOMEM))
+#endif
+#ifdef EACCES
+  itsdefined(EACCES, MRB_SYM(EACCES))
+#else
+  itsnotdefined(EACCES, MRB_SYM(EACCES))
+#endif
+#ifdef EFAULT
+  itsdefined(EFAULT, MRB_SYM(EFAULT))
+#else
+  itsnotdefined(EFAULT, MRB_SYM(EFAULT))
+#endif
+#ifdef ENOTBLK
+  itsdefined(ENOTBLK, MRB_SYM(ENOTBLK))
+#else
+  itsnotdefined(ENOTBLK, MRB_SYM(ENOTBLK))
+#endif
+#ifdef EBUSY
+  itsdefined(EBUSY, MRB_SYM(EBUSY))
+#else
+  itsnotdefined(EBUSY, MRB_SYM(EBUSY))
+#endif
+#ifdef EEXIST
+  itsdefined(EEXIST, MRB_SYM(EEXIST))
+#else
+  itsnotdefined(EEXIST, MRB_SYM(EEXIST))
+#endif
+#ifdef EXDEV
+  itsdefined(EXDEV, MRB_SYM(EXDEV))
+#else
+  itsnotdefined(EXDEV, MRB_SYM(EXDEV))
+#endif
+#ifdef ENODEV
+  itsdefined(ENODEV, MRB_SYM(ENODEV))
+#else
+  itsnotdefined(ENODEV, MRB_SYM(ENODEV))
+#endif
+#ifdef ENOTDIR
+  itsdefined(ENOTDIR, MRB_SYM(ENOTDIR))
+#else
+  itsnotdefined(ENOTDIR, MRB_SYM(ENOTDIR))
+#endif
+#ifdef EISDIR
+  itsdefined(EISDIR, MRB_SYM(EISDIR))
+#else
+  itsnotdefined(EISDIR, MRB_SYM(EISDIR))
+#endif
+#ifdef EINVAL
+  itsdefined(EINVAL, MRB_SYM(EINVAL))
+#else
+  itsnotdefined(EINVAL, MRB_SYM(EINVAL))
+#endif
+#ifdef ENFILE
+  itsdefined(ENFILE, MRB_SYM(ENFILE))
+#else
+  itsnotdefined(ENFILE, MRB_SYM(ENFILE))
+#endif
+#ifdef EMFILE
+  itsdefined(EMFILE, MRB_SYM(EMFILE))
+#else
+  itsnotdefined(EMFILE, MRB_SYM(EMFILE))
+#endif
+#ifdef ENOTTY
+  itsdefined(ENOTTY, MRB_SYM(ENOTTY))
+#else
+  itsnotdefined(ENOTTY, MRB_SYM(ENOTTY))
+#endif
+#ifdef ETXTBSY
+  itsdefined(ETXTBSY, MRB_SYM(ETXTBSY))
+#else
+  itsnotdefined(ETXTBSY, MRB_SYM(ETXTBSY))
+#endif
+#ifdef EFBIG
+  itsdefined(EFBIG, MRB_SYM(EFBIG))
+#else
+  itsnotdefined(EFBIG, MRB_SYM(EFBIG))
+#endif
+#ifdef ENOSPC
+  itsdefined(ENOSPC, MRB_SYM(ENOSPC))
+#else
+  itsnotdefined(ENOSPC, MRB_SYM(ENOSPC))
+#endif
+#ifdef ESPIPE
+  itsdefined(ESPIPE, MRB_SYM(ESPIPE))
+#else
+  itsnotdefined(ESPIPE, MRB_SYM(ESPIPE))
+#endif
+#ifdef EROFS
+  itsdefined(EROFS, MRB_SYM(EROFS))
+#else
+  itsnotdefined(EROFS, MRB_SYM(EROFS))
+#endif
+#ifdef EMLINK
+  itsdefined(EMLINK, MRB_SYM(EMLINK))
+#else
+  itsnotdefined(EMLINK, MRB_SYM(EMLINK))
+#endif
+#ifdef EPIPE
+  itsdefined(EPIPE, MRB_SYM(EPIPE))
+#else
+  itsnotdefined(EPIPE, MRB_SYM(EPIPE))
+#endif
+#ifdef EDOM
+  itsdefined(EDOM, MRB_SYM(EDOM))
+#else
+  itsnotdefined(EDOM, MRB_SYM(EDOM))
+#endif
+#ifdef ERANGE
+  itsdefined(ERANGE, MRB_SYM(ERANGE))
+#else
+  itsnotdefined(ERANGE, MRB_SYM(ERANGE))
+#endif
+#ifdef EDEADLK
+  itsdefined(EDEADLK, MRB_SYM(EDEADLK))
+#else
+  itsnotdefined(EDEADLK, MRB_SYM(EDEADLK))
+#endif
+#ifdef ENAMETOOLONG
+  itsdefined(ENAMETOOLONG, MRB_SYM(ENAMETOOLONG))
+#else
+  itsnotdefined(ENAMETOOLONG, MRB_SYM(ENAMETOOLONG))
+#endif
+#ifdef ENOLCK
+  itsdefined(ENOLCK, MRB_SYM(ENOLCK))
+#else
+  itsnotdefined(ENOLCK, MRB_SYM(ENOLCK))
+#endif
+#ifdef ENOSYS
+  itsdefined(ENOSYS, MRB_SYM(ENOSYS))
+#else
+  itsnotdefined(ENOSYS, MRB_SYM(ENOSYS))
+#endif
+#ifdef ENOTEMPTY
+  itsdefined(ENOTEMPTY, MRB_SYM(ENOTEMPTY))
+#else
+  itsnotdefined(ENOTEMPTY, MRB_SYM(ENOTEMPTY))
+#endif
+#ifdef ELOOP
+  itsdefined(ELOOP, MRB_SYM(ELOOP))
+#else
+  itsnotdefined(ELOOP, MRB_SYM(ELOOP))
+#endif
+#ifdef EWOULDBLOCK
+  itsdefined(EWOULDBLOCK, MRB_SYM(EWOULDBLOCK))
+#else
+  itsnotdefined(EWOULDBLOCK, MRB_SYM(EWOULDBLOCK))
+#endif
+#ifdef ENOMSG
+  itsdefined(ENOMSG, MRB_SYM(ENOMSG))
+#else
+  itsnotdefined(ENOMSG, MRB_SYM(ENOMSG))
+#endif
+#ifdef EIDRM
+  itsdefined(EIDRM, MRB_SYM(EIDRM))
+#else
+  itsnotdefined(EIDRM, MRB_SYM(EIDRM))
+#endif
+#ifdef ECHRNG
+  itsdefined(ECHRNG, MRB_SYM(ECHRNG))
+#else
+  itsnotdefined(ECHRNG, MRB_SYM(ECHRNG))
+#endif
+#ifdef EL2NSYNC
+  itsdefined(EL2NSYNC, MRB_SYM(EL2NSYNC))
+#else
+  itsnotdefined(EL2NSYNC, MRB_SYM(EL2NSYNC))
+#endif
+#ifdef EL3HLT
+  itsdefined(EL3HLT, MRB_SYM(EL3HLT))
+#else
+  itsnotdefined(EL3HLT, MRB_SYM(EL3HLT))
+#endif
+#ifdef EL3RST
+  itsdefined(EL3RST, MRB_SYM(EL3RST))
+#else
+  itsnotdefined(EL3RST, MRB_SYM(EL3RST))
+#endif
+#ifdef ELNRNG
+  itsdefined(ELNRNG, MRB_SYM(ELNRNG))
+#else
+  itsnotdefined(ELNRNG, MRB_SYM(ELNRNG))
+#endif
+#ifdef EUNATCH
+  itsdefined(EUNATCH, MRB_SYM(EUNATCH))
+#else
+  itsnotdefined(EUNATCH, MRB_SYM(EUNATCH))
+#endif
+#ifdef ENOCSI
+  itsdefined(ENOCSI, MRB_SYM(ENOCSI))
+#else
+  itsnotdefined(ENOCSI, MRB_SYM(ENOCSI))
+#endif
+#ifdef EL2HLT
+  itsdefined(EL2HLT, MRB_SYM(EL2HLT))
+#else
+  itsnotdefined(EL2HLT, MRB_SYM(EL2HLT))
+#endif
+#ifdef EBADE
+  itsdefined(EBADE, MRB_SYM(EBADE))
+#else
+  itsnotdefined(EBADE, MRB_SYM(EBADE))
+#endif
+#ifdef EBADR
+  itsdefined(EBADR, MRB_SYM(EBADR))
+#else
+  itsnotdefined(EBADR, MRB_SYM(EBADR))
+#endif
+#ifdef EXFULL
+  itsdefined(EXFULL, MRB_SYM(EXFULL))
+#else
+  itsnotdefined(EXFULL, MRB_SYM(EXFULL))
+#endif
+#ifdef ENOANO
+  itsdefined(ENOANO, MRB_SYM(ENOANO))
+#else
+  itsnotdefined(ENOANO, MRB_SYM(ENOANO))
+#endif
+#ifdef EBADRQC
+  itsdefined(EBADRQC, MRB_SYM(EBADRQC))
+#else
+  itsnotdefined(EBADRQC, MRB_SYM(EBADRQC))
+#endif
+#ifdef EBADSLT
+  itsdefined(EBADSLT, MRB_SYM(EBADSLT))
+#else
+  itsnotdefined(EBADSLT, MRB_SYM(EBADSLT))
+#endif
+#ifdef EDEADLOCK
+  itsdefined(EDEADLOCK, MRB_SYM(EDEADLOCK))
+#else
+  itsnotdefined(EDEADLOCK, MRB_SYM(EDEADLOCK))
+#endif
+#ifdef EBFONT
+  itsdefined(EBFONT, MRB_SYM(EBFONT))
+#else
+  itsnotdefined(EBFONT, MRB_SYM(EBFONT))
+#endif
+#ifdef ENOSTR
+  itsdefined(ENOSTR, MRB_SYM(ENOSTR))
+#else
+  itsnotdefined(ENOSTR, MRB_SYM(ENOSTR))
+#endif
+#ifdef ENODATA
+  itsdefined(ENODATA, MRB_SYM(ENODATA))
+#else
+  itsnotdefined(ENODATA, MRB_SYM(ENODATA))
+#endif
+#ifdef ETIME
+  itsdefined(ETIME, MRB_SYM(ETIME))
+#else
+  itsnotdefined(ETIME, MRB_SYM(ETIME))
+#endif
+#ifdef ENOSR
+  itsdefined(ENOSR, MRB_SYM(ENOSR))
+#else
+  itsnotdefined(ENOSR, MRB_SYM(ENOSR))
+#endif
+#ifdef ENONET
+  itsdefined(ENONET, MRB_SYM(ENONET))
+#else
+  itsnotdefined(ENONET, MRB_SYM(ENONET))
+#endif
+#ifdef ENOPKG
+  itsdefined(ENOPKG, MRB_SYM(ENOPKG))
+#else
+  itsnotdefined(ENOPKG, MRB_SYM(ENOPKG))
+#endif
+#ifdef EREMOTE
+  itsdefined(EREMOTE, MRB_SYM(EREMOTE))
+#else
+  itsnotdefined(EREMOTE, MRB_SYM(EREMOTE))
+#endif
+#ifdef ENOLINK
+  itsdefined(ENOLINK, MRB_SYM(ENOLINK))
+#else
+  itsnotdefined(ENOLINK, MRB_SYM(ENOLINK))
+#endif
+#ifdef EADV
+  itsdefined(EADV, MRB_SYM(EADV))
+#else
+  itsnotdefined(EADV, MRB_SYM(EADV))
+#endif
+#ifdef ESRMNT
+  itsdefined(ESRMNT, MRB_SYM(ESRMNT))
+#else
+  itsnotdefined(ESRMNT, MRB_SYM(ESRMNT))
+#endif
+#ifdef ECOMM
+  itsdefined(ECOMM, MRB_SYM(ECOMM))
+#else
+  itsnotdefined(ECOMM, MRB_SYM(ECOMM))
+#endif
+#ifdef EPROTO
+  itsdefined(EPROTO, MRB_SYM(EPROTO))
+#else
+  itsnotdefined(EPROTO, MRB_SYM(EPROTO))
+#endif
+#ifdef ENOTCAPABLE
+  itsdefined(ENOTCAPABLE, MRB_SYM(ENOTCAPABLE))
+#else
+  itsnotdefined(ENOTCAPABLE, MRB_SYM(ENOTCAPABLE))
+#endif
+#ifdef ECAPMODE
+  itsdefined(ECAPMODE, MRB_SYM(ECAPMODE))
+#else
+  itsnotdefined(ECAPMODE, MRB_SYM(ECAPMODE))
+#endif
+#ifdef EMULTIHOP
+  itsdefined(EMULTIHOP, MRB_SYM(EMULTIHOP))
+#else
+  itsnotdefined(EMULTIHOP, MRB_SYM(EMULTIHOP))
+#endif
+#ifdef EDOTDOT
+  itsdefined(EDOTDOT, MRB_SYM(EDOTDOT))
+#else
+  itsnotdefined(EDOTDOT, MRB_SYM(EDOTDOT))
+#endif
+#ifdef EBADMSG
+  itsdefined(EBADMSG, MRB_SYM(EBADMSG))
+#else
+  itsnotdefined(EBADMSG, MRB_SYM(EBADMSG))
+#endif
+#ifdef EPWROFF
+  itsdefined(EPWROFF, MRB_SYM(EPWROFF))
+#else
+  itsnotdefined(EPWROFF, MRB_SYM(EPWROFF))
+#endif
+#ifdef EDEVERR
+  itsdefined(EDEVERR, MRB_SYM(EDEVERR))
+#else
+  itsnotdefined(EDEVERR, MRB_SYM(EDEVERR))
+#endif
+#ifdef EOVERFLOW
+  itsdefined(EOVERFLOW, MRB_SYM(EOVERFLOW))
+#else
+  itsnotdefined(EOVERFLOW, MRB_SYM(EOVERFLOW))
+#endif
+#ifdef EBADEXEC
+  itsdefined(EBADEXEC, MRB_SYM(EBADEXEC))
+#else
+  itsnotdefined(EBADEXEC, MRB_SYM(EBADEXEC))
+#endif
+#ifdef EBADARCH
+  itsdefined(EBADARCH, MRB_SYM(EBADARCH))
+#else
+  itsnotdefined(EBADARCH, MRB_SYM(EBADARCH))
+#endif
+#ifdef EBADMACHO
+  itsdefined(EBADMACHO, MRB_SYM(EBADMACHO))
+#else
+  itsnotdefined(EBADMACHO, MRB_SYM(EBADMACHO))
+#endif
+#ifdef ESHLIBVERS
+  itsdefined(ESHLIBVERS, MRB_SYM(ESHLIBVERS))
+#else
+  itsnotdefined(ESHLIBVERS, MRB_SYM(ESHLIBVERS))
+#endif
+#ifdef ENOTUNIQ
+  itsdefined(ENOTUNIQ, MRB_SYM(ENOTUNIQ))
+#else
+  itsnotdefined(ENOTUNIQ, MRB_SYM(ENOTUNIQ))
+#endif
+#ifdef EBADFD
+  itsdefined(EBADFD, MRB_SYM(EBADFD))
+#else
+  itsnotdefined(EBADFD, MRB_SYM(EBADFD))
+#endif
+#ifdef EREMCHG
+  itsdefined(EREMCHG, MRB_SYM(EREMCHG))
+#else
+  itsnotdefined(EREMCHG, MRB_SYM(EREMCHG))
+#endif
+#ifdef ELIBACC
+  itsdefined(ELIBACC, MRB_SYM(ELIBACC))
+#else
+  itsnotdefined(ELIBACC, MRB_SYM(ELIBACC))
+#endif
+#ifdef ELIBBAD
+  itsdefined(ELIBBAD, MRB_SYM(ELIBBAD))
+#else
+  itsnotdefined(ELIBBAD, MRB_SYM(ELIBBAD))
+#endif
+#ifdef ELIBSCN
+  itsdefined(ELIBSCN, MRB_SYM(ELIBSCN))
+#else
+  itsnotdefined(ELIBSCN, MRB_SYM(ELIBSCN))
+#endif
+#ifdef ELIBMAX
+  itsdefined(ELIBMAX, MRB_SYM(ELIBMAX))
+#else
+  itsnotdefined(ELIBMAX, MRB_SYM(ELIBMAX))
+#endif
+#ifdef ELIBEXEC
+  itsdefined(ELIBEXEC, MRB_SYM(ELIBEXEC))
+#else
+  itsnotdefined(ELIBEXEC, MRB_SYM(ELIBEXEC))
+#endif
+#ifdef EILSEQ
+  itsdefined(EILSEQ, MRB_SYM(EILSEQ))
+#else
+  itsnotdefined(EILSEQ, MRB_SYM(EILSEQ))
+#endif
+#ifdef ERESTART
+  itsdefined(ERESTART, MRB_SYM(ERESTART))
+#else
+  itsnotdefined(ERESTART, MRB_SYM(ERESTART))
+#endif
+#ifdef ESTRPIPE
+  itsdefined(ESTRPIPE, MRB_SYM(ESTRPIPE))
+#else
+  itsnotdefined(ESTRPIPE, MRB_SYM(ESTRPIPE))
+#endif
+#ifdef EUSERS
+  itsdefined(EUSERS, MRB_SYM(EUSERS))
+#else
+  itsnotdefined(EUSERS, MRB_SYM(EUSERS))
+#endif
+#ifdef ENOTSOCK
+  itsdefined(ENOTSOCK, MRB_SYM(ENOTSOCK))
+#else
+  itsnotdefined(ENOTSOCK, MRB_SYM(ENOTSOCK))
+#endif
+#ifdef EDESTADDRREQ
+  itsdefined(EDESTADDRREQ, MRB_SYM(EDESTADDRREQ))
+#else
+  itsnotdefined(EDESTADDRREQ, MRB_SYM(EDESTADDRREQ))
+#endif
+#ifdef EMSGSIZE
+  itsdefined(EMSGSIZE, MRB_SYM(EMSGSIZE))
+#else
+  itsnotdefined(EMSGSIZE, MRB_SYM(EMSGSIZE))
+#endif
+#ifdef EPROTOTYPE
+  itsdefined(EPROTOTYPE, MRB_SYM(EPROTOTYPE))
+#else
+  itsnotdefined(EPROTOTYPE, MRB_SYM(EPROTOTYPE))
+#endif
+#ifdef ENOPROTOOPT
+  itsdefined(ENOPROTOOPT, MRB_SYM(ENOPROTOOPT))
+#else
+  itsnotdefined(ENOPROTOOPT, MRB_SYM(ENOPROTOOPT))
+#endif
+#ifdef EPROTONOSUPPORT
+  itsdefined(EPROTONOSUPPORT, MRB_SYM(EPROTONOSUPPORT))
+#else
+  itsnotdefined(EPROTONOSUPPORT, MRB_SYM(EPROTONOSUPPORT))
+#endif
+#ifdef ESOCKTNOSUPPORT
+  itsdefined(ESOCKTNOSUPPORT, MRB_SYM(ESOCKTNOSUPPORT))
+#else
+  itsnotdefined(ESOCKTNOSUPPORT, MRB_SYM(ESOCKTNOSUPPORT))
+#endif
+#ifdef EOPNOTSUPP
+  itsdefined(EOPNOTSUPP, MRB_SYM(EOPNOTSUPP))
+#else
+  itsnotdefined(EOPNOTSUPP, MRB_SYM(EOPNOTSUPP))
+#endif
+#ifdef EPFNOSUPPORT
+  itsdefined(EPFNOSUPPORT, MRB_SYM(EPFNOSUPPORT))
+#else
+  itsnotdefined(EPFNOSUPPORT, MRB_SYM(EPFNOSUPPORT))
+#endif
+#ifdef EAFNOSUPPORT
+  itsdefined(EAFNOSUPPORT, MRB_SYM(EAFNOSUPPORT))
+#else
+  itsnotdefined(EAFNOSUPPORT, MRB_SYM(EAFNOSUPPORT))
+#endif
+#ifdef EADDRINUSE
+  itsdefined(EADDRINUSE, MRB_SYM(EADDRINUSE))
+#else
+  itsnotdefined(EADDRINUSE, MRB_SYM(EADDRINUSE))
+#endif
+#ifdef EADDRNOTAVAIL
+  itsdefined(EADDRNOTAVAIL, MRB_SYM(EADDRNOTAVAIL))
+#else
+  itsnotdefined(EADDRNOTAVAIL, MRB_SYM(EADDRNOTAVAIL))
+#endif
+#ifdef ENETDOWN
+  itsdefined(ENETDOWN, MRB_SYM(ENETDOWN))
+#else
+  itsnotdefined(ENETDOWN, MRB_SYM(ENETDOWN))
+#endif
+#ifdef ENETUNREACH
+  itsdefined(ENETUNREACH, MRB_SYM(ENETUNREACH))
+#else
+  itsnotdefined(ENETUNREACH, MRB_SYM(ENETUNREACH))
+#endif
+#ifdef ENETRESET
+  itsdefined(ENETRESET, MRB_SYM(ENETRESET))
+#else
+  itsnotdefined(ENETRESET, MRB_SYM(ENETRESET))
+#endif
+#ifdef ECONNABORTED
+  itsdefined(ECONNABORTED, MRB_SYM(ECONNABORTED))
+#else
+  itsnotdefined(ECONNABORTED, MRB_SYM(ECONNABORTED))
+#endif
+#ifdef ECONNRESET
+  itsdefined(ECONNRESET, MRB_SYM(ECONNRESET))
+#else
+  itsnotdefined(ECONNRESET, MRB_SYM(ECONNRESET))
+#endif
+#ifdef ENOBUFS
+  itsdefined(ENOBUFS, MRB_SYM(ENOBUFS))
+#else
+  itsnotdefined(ENOBUFS, MRB_SYM(ENOBUFS))
+#endif
+#ifdef EISCONN
+  itsdefined(EISCONN, MRB_SYM(EISCONN))
+#else
+  itsnotdefined(EISCONN, MRB_SYM(EISCONN))
+#endif
+#ifdef ENOTCONN
+  itsdefined(ENOTCONN, MRB_SYM(ENOTCONN))
+#else
+  itsnotdefined(ENOTCONN, MRB_SYM(ENOTCONN))
+#endif
+#ifdef ESHUTDOWN
+  itsdefined(ESHUTDOWN, MRB_SYM(ESHUTDOWN))
+#else
+  itsnotdefined(ESHUTDOWN, MRB_SYM(ESHUTDOWN))
+#endif
+#ifdef ETOOMANYREFS
+  itsdefined(ETOOMANYREFS, MRB_SYM(ETOOMANYREFS))
+#else
+  itsnotdefined(ETOOMANYREFS, MRB_SYM(ETOOMANYREFS))
+#endif
+#ifdef ETIMEDOUT
+  itsdefined(ETIMEDOUT, MRB_SYM(ETIMEDOUT))
+#else
+  itsnotdefined(ETIMEDOUT, MRB_SYM(ETIMEDOUT))
+#endif
+#ifdef ECONNREFUSED
+  itsdefined(ECONNREFUSED, MRB_SYM(ECONNREFUSED))
+#else
+  itsnotdefined(ECONNREFUSED, MRB_SYM(ECONNREFUSED))
+#endif
+#ifdef EHOSTDOWN
+  itsdefined(EHOSTDOWN, MRB_SYM(EHOSTDOWN))
+#else
+  itsnotdefined(EHOSTDOWN, MRB_SYM(EHOSTDOWN))
+#endif
+#ifdef EHOSTUNREACH
+  itsdefined(EHOSTUNREACH, MRB_SYM(EHOSTUNREACH))
+#else
+  itsnotdefined(EHOSTUNREACH, MRB_SYM(EHOSTUNREACH))
+#endif
+#ifdef EALREADY
+  itsdefined(EALREADY, MRB_SYM(EALREADY))
+#else
+  itsnotdefined(EALREADY, MRB_SYM(EALREADY))
+#endif
+#ifdef EINPROGRESS
+  itsdefined(EINPROGRESS, MRB_SYM(EINPROGRESS))
+#else
+  itsnotdefined(EINPROGRESS, MRB_SYM(EINPROGRESS))
+#endif
+#ifdef ESTALE
+  itsdefined(ESTALE, MRB_SYM(ESTALE))
+#else
+  itsnotdefined(ESTALE, MRB_SYM(ESTALE))
+#endif
+#ifdef EUCLEAN
+  itsdefined(EUCLEAN, MRB_SYM(EUCLEAN))
+#else
+  itsnotdefined(EUCLEAN, MRB_SYM(EUCLEAN))
+#endif
+#ifdef ENOTNAM
+  itsdefined(ENOTNAM, MRB_SYM(ENOTNAM))
+#else
+  itsnotdefined(ENOTNAM, MRB_SYM(ENOTNAM))
+#endif
+#ifdef ENAVAIL
+  itsdefined(ENAVAIL, MRB_SYM(ENAVAIL))
+#else
+  itsnotdefined(ENAVAIL, MRB_SYM(ENAVAIL))
+#endif
+#ifdef EISNAM
+  itsdefined(EISNAM, MRB_SYM(EISNAM))
+#else
+  itsnotdefined(EISNAM, MRB_SYM(EISNAM))
+#endif
+#ifdef EREMOTEIO
+  itsdefined(EREMOTEIO, MRB_SYM(EREMOTEIO))
+#else
+  itsnotdefined(EREMOTEIO, MRB_SYM(EREMOTEIO))
+#endif
+#ifdef EDQUOT
+  itsdefined(EDQUOT, MRB_SYM(EDQUOT))
+#else
+  itsnotdefined(EDQUOT, MRB_SYM(EDQUOT))
+#endif
+#ifdef ECANCELED
+  itsdefined(ECANCELED, MRB_SYM(ECANCELED))
+#else
+  itsnotdefined(ECANCELED, MRB_SYM(ECANCELED))
+#endif
+#ifdef EKEYEXPIRED
+  itsdefined(EKEYEXPIRED, MRB_SYM(EKEYEXPIRED))
+#else
+  itsnotdefined(EKEYEXPIRED, MRB_SYM(EKEYEXPIRED))
+#endif
+#ifdef EKEYREJECTED
+  itsdefined(EKEYREJECTED, MRB_SYM(EKEYREJECTED))
+#else
+  itsnotdefined(EKEYREJECTED, MRB_SYM(EKEYREJECTED))
+#endif
+#ifdef EKEYREVOKED
+  itsdefined(EKEYREVOKED, MRB_SYM(EKEYREVOKED))
+#else
+  itsnotdefined(EKEYREVOKED, MRB_SYM(EKEYREVOKED))
+#endif
+#ifdef EMEDIUMTYPE
+  itsdefined(EMEDIUMTYPE, MRB_SYM(EMEDIUMTYPE))
+#else
+  itsnotdefined(EMEDIUMTYPE, MRB_SYM(EMEDIUMTYPE))
+#endif
+#ifdef ENOKEY
+  itsdefined(ENOKEY, MRB_SYM(ENOKEY))
+#else
+  itsnotdefined(ENOKEY, MRB_SYM(ENOKEY))
+#endif
+#ifdef ENOMEDIUM
+  itsdefined(ENOMEDIUM, MRB_SYM(ENOMEDIUM))
+#else
+  itsnotdefined(ENOMEDIUM, MRB_SYM(ENOMEDIUM))
+#endif
+#ifdef ENOTRECOVERABLE
+  itsdefined(ENOTRECOVERABLE, MRB_SYM(ENOTRECOVERABLE))
+#else
+  itsnotdefined(ENOTRECOVERABLE, MRB_SYM(ENOTRECOVERABLE))
+#endif
+#ifdef EOWNERDEAD
+  itsdefined(EOWNERDEAD, MRB_SYM(EOWNERDEAD))
+#else
+  itsnotdefined(EOWNERDEAD, MRB_SYM(EOWNERDEAD))
+#endif
+#ifdef EINTEGRITY
+  itsdefined(EINTEGRITY, MRB_SYM(EINTEGRITY))
+#else
+  itsnotdefined(EINTEGRITY, MRB_SYM(EINTEGRITY))
+#endif
+#ifdef ERFKILL
+  itsdefined(ERFKILL, MRB_SYM(ERFKILL))
+#else
+  itsnotdefined(ERFKILL, MRB_SYM(ERFKILL))
+#endif
+#ifdef EAUTH
+  itsdefined(EAUTH, MRB_SYM(EAUTH))
+#else
+  itsnotdefined(EAUTH, MRB_SYM(EAUTH))
+#endif
+#ifdef EBADRPC
+  itsdefined(EBADRPC, MRB_SYM(EBADRPC))
+#else
+  itsnotdefined(EBADRPC, MRB_SYM(EBADRPC))
+#endif
+#ifdef EDOOFUS
+  itsdefined(EDOOFUS, MRB_SYM(EDOOFUS))
+#else
+  itsnotdefined(EDOOFUS, MRB_SYM(EDOOFUS))
+#endif
+#ifdef EFTYPE
+  itsdefined(EFTYPE, MRB_SYM(EFTYPE))
+#else
+  itsnotdefined(EFTYPE, MRB_SYM(EFTYPE))
+#endif
+#ifdef ENEEDAUTH
+  itsdefined(ENEEDAUTH, MRB_SYM(ENEEDAUTH))
+#else
+  itsnotdefined(ENEEDAUTH, MRB_SYM(ENEEDAUTH))
+#endif
+#ifdef ENOATTR
+  itsdefined(ENOATTR, MRB_SYM(ENOATTR))
+#else
+  itsnotdefined(ENOATTR, MRB_SYM(ENOATTR))
+#endif
+#ifdef ENOTSUP
+  itsdefined(ENOTSUP, MRB_SYM(ENOTSUP))
+#else
+  itsnotdefined(ENOTSUP, MRB_SYM(ENOTSUP))
+#endif
+#ifdef EPROCLIM
+  itsdefined(EPROCLIM, MRB_SYM(EPROCLIM))
+#else
+  itsnotdefined(EPROCLIM, MRB_SYM(EPROCLIM))
+#endif
+#ifdef EPROCUNAVAIL
+  itsdefined(EPROCUNAVAIL, MRB_SYM(EPROCUNAVAIL))
+#else
+  itsnotdefined(EPROCUNAVAIL, MRB_SYM(EPROCUNAVAIL))
+#endif
+#ifdef EPROGMISMATCH
+  itsdefined(EPROGMISMATCH, MRB_SYM(EPROGMISMATCH))
+#else
+  itsnotdefined(EPROGMISMATCH, MRB_SYM(EPROGMISMATCH))
+#endif
+#ifdef EPROGUNAVAIL
+  itsdefined(EPROGUNAVAIL, MRB_SYM(EPROGUNAVAIL))
+#else
+  itsnotdefined(EPROGUNAVAIL, MRB_SYM(EPROGUNAVAIL))
+#endif
+#ifdef ERPCMISMATCH
+  itsdefined(ERPCMISMATCH, MRB_SYM(ERPCMISMATCH))
+#else
+  itsnotdefined(ERPCMISMATCH, MRB_SYM(ERPCMISMATCH))
+#endif
+#ifdef EIPSEC
+  itsdefined(EIPSEC, MRB_SYM(EIPSEC))
+#else
+  itsnotdefined(EIPSEC, MRB_SYM(EIPSEC))
+#endif
+#ifdef ENOPOLICY
+  itsdefined(ENOPOLICY, MRB_SYM(ENOPOLICY))
+#else
+  itsnotdefined(ENOPOLICY, MRB_SYM(ENOPOLICY))
+#endif
+#ifdef EQFULL
+  itsdefined(EQFULL, MRB_SYM(EQFULL))
+#else
+  itsnotdefined(EQFULL, MRB_SYM(EQFULL))
+#endif
+
+#undef itsdefined
+#undef itsnotdefined
+};
+
+#define ENTRY_SYM(e)    (e).sym
+
+#define E2C_LEN         (sizeof(e2c) / sizeof(e2c[0]))
+#define NOE2C_LEN       (sizeof(noe2c) / sizeof(noe2c[0]))
+
+static struct RClass*
+mrb_errno_define_exxx(mrb_state *mrb, mrb_sym name, int eno)
+{
+  struct RClass *errno_module = mrb_module_get_id(mrb, MRB_SYM(Errno));
+
+  if (mrb_const_defined_at(mrb, mrb_obj_value(errno_module), name)) {
+    mrb_value v = mrb_const_get(mrb, mrb_obj_value(errno_module), name);
+
+    if (mrb_class_p(v)) {
+      return mrb_class_ptr(v);
+    }
+  }
+
+  struct RClass *sce_class = mrb_exc_get_id(mrb, MRB_SYM(SystemCallError));
+  struct RClass *e = mrb_define_class_under_id(mrb, errno_module, name, sce_class);
+  mrb_define_const_id(mrb, e, MRB_SYM(Errno), mrb_fixnum_value(eno));
+
+  return e;
+}
+
+typedef mrb_sym sym_ref;
+#define sym_ref_init(mrb, id) (id)
+#define errno_name_matched_p(errentry, ref) ((errentry).sym == *(ref))
+
+static mrb_bool
+ary_included_in_head(mrb_state *mrb, mrb_value ary, mrb_value obj, mrb_ssize head)
+{
+  const mrb_value *p = RARRAY_PTR(ary);
+
+  for (; head > 0; head--, p++) {
+    if (mrb_obj_eq(mrb, obj, *p)) {
+      return TRUE;
+    }
+  }
+
+  return FALSE;
+}
+
+/*
+ * Internal method used by the Errno module to check if a specific
+ * error constant exists on this platform.
+ */
+static mrb_value
+mrb_errno_defined_p(mrb_state *mrb, mrb_value self)
+{
+  mrb_sym name;
+  mrb_get_args(mrb, "n", &name);
+  const sym_ref ref = sym_ref_init(mrb, name);
+
+  for (size_t i = 0; i < E2C_LEN; i++) {
+    if (errno_name_matched_p(e2c[i], &ref)) {
+      return mrb_true_value();
+    }
+  }
+
+  for (size_t i = 0; i < NOE2C_LEN; i++) {
+    if (errno_name_matched_p(noe2c[i], &ref)) {
+      return mrb_true_value();
+    }
+  }
+
+  return mrb_false_value();
+}
+
+/*
+ * Internal method used by the Errno module to define errno classes
+ * for error constants that exist on this platform.
+ */
+static mrb_value
+mrb_errno_define(mrb_state *mrb, mrb_value self)
+{
+  mrb_sym name;
+  mrb_get_args(mrb, "n", &name);
+  const sym_ref ref = sym_ref_init(mrb, name);
+
+  for (size_t i = 0; i < E2C_LEN; i++) {
+    if (errno_name_matched_p(e2c[i], &ref)) {
+      return mrb_obj_value(mrb_errno_define_exxx(mrb, name, e2c[i].eno));
+    }
+  }
+
+  for (size_t i = 0; i < NOE2C_LEN; i++) {
+    if (errno_name_matched_p(noe2c[i], &ref)) {
+      struct RClass *errno_module = mrb_module_get_id(mrb, MRB_SYM(Errno));
+      return mrb_obj_value(mrb_class_get_under_id(mrb, errno_module, MRB_SYM(NOERROR)));
+    }
+  }
+
+  return mrb_nil_value();
+}
+
+/*
+ * Internal method used by the Errno module to populate an array
+ * with all errno symbols available on this platform.
+ */
+static mrb_value
+mrb_errno_list(mrb_state *mrb, mrb_value self)
+{
+  mrb_value list;
+  mrb_get_args(mrb, "A", &list);
+
+  mrb_ary_modify(mrb, mrb_ary_ptr(list));
+  mrb_ssize head = RARRAY_LEN(list);
+
+  for (size_t i = 0; i < E2C_LEN; i++) {
+    mrb_value id = mrb_symbol_value(ENTRY_SYM(e2c[i]));
+    if (!ary_included_in_head(mrb, list, id, head)) {
+      mrb_ary_push(mrb, list, id);
+    }
+  }
+
+  for (size_t i = 0; i < NOE2C_LEN; i++) {
+    mrb_value id = mrb_symbol_value(ENTRY_SYM(noe2c[i]));
+    if (!ary_included_in_head(mrb, list, id, head)) {
+      mrb_ary_push(mrb, list, id);
+    }
+  }
+
+  return list;
+}
+
+static void
+mrb_sce_init(mrb_state *mrb, mrb_value self, mrb_value m, mrb_value no)
+{
+  mrb_value str;
+  char buf[20];
+
+  if (!mrb_nil_p(no)) {
+    size_t i;
+    int n = (int)mrb_as_int(mrb, no);
+
+    for (i=0; i < E2C_LEN; i++) {
+      if (e2c[i].eno == n) {
+        mrb_basic_ptr(self)->c = mrb_errno_define_exxx(mrb, ENTRY_SYM(e2c[i]), e2c[i].eno);
+        str = mrb_str_new_cstr(mrb, strerror(n));
+        break;
+      }
+    }
+    if (i == E2C_LEN) {
+      mrb_iv_set(mrb, self, MRB_SYM(errno), mrb_fixnum_value(n));
+      str = mrb_str_new_cstr(mrb, "Unknown error: ");
+      char *bp = mrb_int_to_cstr(buf, sizeof(buf), n, 10);
+      mrb_str_cat2(mrb, str, bp);
+    }
+  }
+  else {
+    str = mrb_str_new_cstr(mrb, "unknown error");
+  }
+  if (!mrb_nil_p(m)) {
+    mrb_str_cat2(mrb, str, " - ");
+    mrb_str_append(mrb, str, m);
+  }
+  mrb_exc_mesg_set(mrb, mrb_exc_ptr(self), str);
+}
+
+/*
+ * call-seq:
+ *   errno_class.new(message = nil) -> errno_exception
+ *
+ * Creates a new instance of a specific errno exception class.
+ * The optional message parameter provides additional context.
+ *
+ *   Errno::ENOENT.new                    #=> #<Errno::ENOENT: No such file or directory>
+ *   Errno::ENOENT.new("custom message")  #=> #<Errno::ENOENT: No such file or directory - custom message>
+ */
+static mrb_value
+mrb_exxx_init(mrb_state *mrb, mrb_value self)
+{
+  mrb_value m = mrb_nil_value();
+
+  mrb_get_args(mrb, "|S", &m);
+  mrb_sce_init(mrb, self, m, mrb_nil_value());
+  return self;
+}
+
+/*
+ * call-seq:
+ *   SystemCallError.new(message)           -> system_call_error
+ *   SystemCallError.new(errno)             -> system_call_error
+ *   SystemCallError.new(message, errno)    -> system_call_error
+ *
+ * Creates a new SystemCallError exception. Can be called with:
+ * - A message string only
+ * - An errno number only
+ * - Both a message string and errno number
+ *
+ *   SystemCallError.new("custom error")     #=> #<SystemCallError: custom error>
+ *   SystemCallError.new(2)                  #=> #<SystemCallError: No such file or directory>
+ *   SystemCallError.new("failed", 2)        #=> #<SystemCallError: No such file or directory - failed>
+ */
+static mrb_value
+mrb_sce_init_m(mrb_state *mrb, mrb_value self)
+{
+  if (mrb_class(mrb, self) != mrb_exc_get_id(mrb, MRB_SYM(SystemCallError))) {
+    return mrb_exxx_init(mrb, self);
+  }
+
+  mrb_value m, n;
+
+  if (mrb_get_args(mrb, "o|o", &m, &n) == 1) {
+    if (mrb_fixnum_p(m)) {
+      n = m;
+      m = mrb_nil_value();
+    }
+    else {
+      n = mrb_nil_value();
+    }
+  }
+  mrb_sce_init(mrb, self, m, n);
+  return self;
+}
+
+/*
+ * call-seq:
+ *   system_call_error.errno -> integer or nil
+ *
+ * Returns the errno number associated with this SystemCallError.
+ * Returns nil if no errno was set.
+ *
+ *   begin
+ *     File.open("/nonexistent")
+ *   rescue SystemCallError => e
+ *     e.errno  #=> 2 (ENOENT)
+ *   end
+ */
+static mrb_value
+mrb_sce_errno(mrb_state *mrb, mrb_value self)
+{
+  struct RClass *c;
+  mrb_sym sym;
+
+  c = mrb_class(mrb, self);
+  sym = MRB_SYM(Errno);
+  if (mrb_const_defined_at(mrb, mrb_obj_value(c), sym)) {
+    return mrb_const_get(mrb, mrb_obj_value(c), sym);
+  }
+  else {
+    sym = MRB_SYM(errno);
+    return mrb_attr_get(mrb, self, sym);
+  }
+}
+
+/*
+ * call-seq:
+ *   SystemCallError._sys_fail(errno, message = nil)
+ *
+ * Internal method that raises a SystemCallError with the given errno
+ * and optional message. This method does not return as it raises an exception.
+ *
+ *   SystemCallError._sys_fail(2)              # raises Errno::ENOENT
+ *   SystemCallError._sys_fail(2, "failed")    # raises Errno::ENOENT with message
+ */
+static mrb_value
+mrb_sce_sys_fail(mrb_state *mrb, mrb_value cls)
+{
+  mrb_value msg, no;
+
+  mrb->c->ci->mid = 0;
+  struct RClass *sce = mrb_class_ptr(cls);
+  mrb_int argc = mrb_get_args(mrb, "o|S", &no, &msg);
+
+  struct RBasic* e = mrb_obj_alloc(mrb, MRB_TT_EXCEPTION, sce);
+  mrb_value exc = mrb_obj_value(e);
+  if (argc == 1) {
+    msg = mrb_nil_value();
+  }
+  mrb_sce_init(mrb, exc, msg, no);
+  mrb_exc_raise(mrb, exc);
+  return mrb_nil_value();  /* NOTREACHED */
+}
+
+void
+mrb_mruby_errno_gem_init(mrb_state *mrb)
+{
+  struct RClass *sce = mrb_define_class_id(mrb, MRB_SYM(SystemCallError), E_STANDARD_ERROR);
+  mrb_define_class_method_id(mrb, sce, MRB_SYM(_sys_fail), mrb_sce_sys_fail, MRB_ARGS_REQ(1));
+  mrb_define_method_id(mrb, sce, MRB_SYM(errno), mrb_sce_errno, MRB_ARGS_NONE());
+  mrb_define_method_id(mrb, sce, MRB_SYM(initialize), mrb_sce_init_m, MRB_ARGS_OPT(2));
+
+  struct RClass *eno = mrb_define_module_id(mrb, MRB_SYM(Errno));
+  mrb_define_class_method_id(mrb, eno, MRB_SYM_Q(__errno_defined), mrb_errno_defined_p, MRB_ARGS_REQ(1));
+  mrb_define_class_method_id(mrb, eno, MRB_SYM(__errno_define), mrb_errno_define, MRB_ARGS_REQ(1));
+  mrb_define_class_method_id(mrb, eno, MRB_SYM(__errno_list), mrb_errno_list, MRB_ARGS_REQ(1));
+
+  struct RClass *e = mrb_define_class_under_id(mrb, eno, MRB_SYM(NOERROR), sce);
+  mrb_define_const_id(mrb, e, MRB_SYM(Errno), mrb_fixnum_value(0));
+  //mrb_define_method_id(mrb, e, MRB_SYM(eqq), mrb_exxx_cmp, MRB_ARGS_REQ(1));
+
+  // Pre-allocation for Errno::ENOMEM only
+  mrb_errno_define_exxx(mrb, MRB_SYM(ENOMEM), ENOMEM);
+}
+
+void
+mrb_mruby_errno_gem_final(mrb_state *mrb)
+{
+}
+
+/* ======== mruby-errno: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+#include <stdlib.h>
+// #include <mruby.h> - in amalgam header
+// #include <mruby/irep.h> - in amalgam header
+// #include <mruby/debug.h> - in amalgam header
+// #include <mruby/proc.h> - in amalgam header
+
+#define mrb_BRACED(...) {__VA_ARGS__}
+#define mrb_DEFINE_SYMS_VAR(name, len, syms, qualifier) \
+  static qualifier mrb_sym name[len] = mrb_BRACED syms
+
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_errno_proc_syms_2, 1, (MRB_SYM_Q(__errno_defined), ), const);
+static const mrb_code gem_mrblib_mruby_errno_proc_iseq_2[24] = {
+0x39,0x04,0x00,0x00,0x01,0x04,0x01,0x2f,0x03,0x00,0x01,0x27,0x03,0x00,0x07,0x38,0x04,0x08,0x00,0x37,
+0x03,0x0f,0x3d,0x03,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_errno_proc_lv_2, 2, (MRB_SYM(name), 0,), const);
+static const mrb_irep gem_mrblib_mruby_errno_proc_irep_2 = {
+  3,7,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_errno_proc_iseq_2,
+  NULL,gem_mrblib_mruby_errno_proc_syms_2,NULL,
+  gem_mrblib_mruby_errno_proc_lv_2,
+  NULL,					/* debug_info */
+  24,0,1,0,0
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_errno_proc_syms_3, 1, (MRB_SYM(__errno_define), ), const);
+static const mrb_code gem_mrblib_mruby_errno_proc_iseq_3[24] = {
+0x39,0x04,0x00,0x00,0x01,0x04,0x01,0x2f,0x03,0x00,0x01,0x27,0x03,0x00,0x07,0x38,0x04,0x08,0x00,0x37,
+0x03,0x0f,0x3d,0x03,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_errno_proc_lv_3, 2, (MRB_SYM(name), 0,), const);
+static const mrb_irep gem_mrblib_mruby_errno_proc_irep_3 = {
+  3,7,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_errno_proc_iseq_3,
+  NULL,gem_mrblib_mruby_errno_proc_syms_3,NULL,
+  gem_mrblib_mruby_errno_proc_lv_3,
+  NULL,					/* debug_info */
+  24,0,1,0,0
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_errno_proc_syms_4, 1, (MRB_SYM(__errno_list), ), const);
+static const mrb_code gem_mrblib_mruby_errno_proc_iseq_4[16] = {
+0x39,0x00,0x00,0x00,0x01,0x04,0x01,0x37,0x03,0x00,0x2f,0x02,0x00,0x01,0x3d,0x02,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_errno_proc_lv_4, 1, (0,), const);
+static const mrb_irep gem_mrblib_mruby_errno_proc_irep_4 = {
+  2,5,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_errno_proc_iseq_4,
+  NULL,gem_mrblib_mruby_errno_proc_syms_4,NULL,
+  gem_mrblib_mruby_errno_proc_lv_4,
+  NULL,					/* debug_info */
+  16,0,1,0,0
+};
+static const mrb_irep *gem_mrblib_mruby_errno_proc_reps_1[3] = {
+  &gem_mrblib_mruby_errno_proc_irep_2,
+  &gem_mrblib_mruby_errno_proc_irep_3,
+  &gem_mrblib_mruby_errno_proc_irep_4,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_errno_proc_syms_1, 4, (MRB_SYM_Q(const_defined), MRB_SYM(Errno), MRB_SYM(const_missing), MRB_SYM(constants), ), const);
+static const mrb_code gem_mrblib_mruby_errno_proc_iseq_1[23] = {
+0x1d,0x01,0x01,0x6c,0x01,0x00,0x00,0x1d,0x01,0x01,0x6c,0x01,0x02,0x01,0x1d,0x01,0x01,0x6c,0x01,0x03,
+0x02,0x3d,0x01,};
+static const mrb_irep gem_mrblib_mruby_errno_proc_irep_1 = {
+  1,2,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_errno_proc_iseq_1,
+  NULL,gem_mrblib_mruby_errno_proc_syms_1,gem_mrblib_mruby_errno_proc_reps_1,
+  NULL,					/* lv */
+  NULL,					/* debug_info */
+  23,0,4,3,0
+};
+static const mrb_irep *gem_mrblib_mruby_errno_proc_reps_0[1] = {
+  &gem_mrblib_mruby_errno_proc_irep_1,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_errno_proc_syms_0, 1, (MRB_SYM(Errno), ), const);
+static const mrb_code gem_mrblib_mruby_errno_proc_iseq_0[11] = {
+0x11,0x01,0x68,0x01,0x00,0x69,0x01,0x00,0x3d,0x01,0x76,};
+static const mrb_irep gem_mrblib_mruby_errno_proc_irep_0 = {
+  1,2,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_errno_proc_iseq_0,
+  NULL,gem_mrblib_mruby_errno_proc_syms_0,gem_mrblib_mruby_errno_proc_reps_0,
+  NULL,					/* lv */
+  NULL,					/* debug_info */
+  11,0,1,1,0
+};
+static
+const struct RProc gem_mrblib_mruby_errno_proc[] = {{
+NULL,MRB_TT_PROC,MRB_GC_RED,MRB_OBJ_IS_FROZEN,0,{&gem_mrblib_mruby_errno_proc_irep_0},NULL,{NULL},
+}};
+static void
+gem_mrblib_mruby_errno_proc_init_syms(mrb_state *mrb)
+{
+}
+void mrb_mruby_errno_gem_init(mrb_state *mrb);
+void mrb_mruby_errno_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_errno_gem_init(mrb_state *mrb) {
+  gem_mrblib_mruby_errno_proc_init_syms(mrb);
+  mrb_mruby_errno_gem_init(mrb);
+  mrb_load_proc(mrb, gem_mrblib_mruby_errno_proc);
+}
+
+void GENERATED_TMP_mrb_mruby_errno_gem_final(mrb_state *mrb) {
+  mrb_mruby_errno_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-errno to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
 /* ======== gem_init.c ======== */
 /*
  * This file contains a list of all
@@ -95000,6 +97374,8 @@ void GENERATED_TMP_mrb_mruby_pack_gem_init(mrb_state*);
 void GENERATED_TMP_mrb_mruby_pack_gem_final(mrb_state*);
 void GENERATED_TMP_mrb_mruby_metaprog_gem_init(mrb_state*);
 void GENERATED_TMP_mrb_mruby_metaprog_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_errno_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_errno_gem_final(mrb_state*);
 
 static const struct {
   void (*init)(mrb_state*);
@@ -95032,6 +97408,7 @@ static const struct {
   { GENERATED_TMP_mrb_mruby_struct_gem_init, GENERATED_TMP_mrb_mruby_struct_gem_final },
   { GENERATED_TMP_mrb_mruby_pack_gem_init, GENERATED_TMP_mrb_mruby_pack_gem_final },
   { GENERATED_TMP_mrb_mruby_metaprog_gem_init, GENERATED_TMP_mrb_mruby_metaprog_gem_final },
+  { GENERATED_TMP_mrb_mruby_errno_gem_init, GENERATED_TMP_mrb_mruby_errno_gem_final },
 };
 
 #define NUM_GEMS ((int)(sizeof(gem_funcs) / sizeof(gem_funcs[0])))

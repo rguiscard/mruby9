@@ -25,6 +25,7 @@
 #include <u.h>
 #include <libc.h>
 #include "mruby.h"
+#include "port9.h"
 
 static char *cur;
 static int ncase, nfail;
@@ -129,6 +130,8 @@ main(void)
 		print("mrb_open failed\n");
 		return 1;
 	}
+	/* no-op unless mruby-errno is linked; see port9/include/port9.h */
+	mrb9_errno_init(mrb);
 
 	section("basics");
 	check(mrb, "map",	"[1,2,3].map { |x| x * 2 }",		"[2, 4, 6]");
@@ -182,12 +185,14 @@ main(void)
 	check(mrb, "float.max",	"Float::MAX > 1.0e308",				"true");
 	check(mrb, "float.round", "[-2.5.round, 2.5.round]",			"[-3, 3]");
 	/*
-	 * String#to_f goes through libc strtod(), so this is the port-relevant
-	 * direction.  (Float#to_s uses mruby's own mrb_format_float() with 15
-	 * significant digits, which does not round-trip by design; that is
-	 * amalgam code, identical on every platform -- see diag.float.)
+	 * String#to_f uses mruby's own mrb_read_float() (src/readfloat.c), not libc
+	 * strtod() -- the new amalgamation makes no strtod/strtoll call at all.
+	 * So this is not a libc test; it pins mruby's parser behaviour, which is
+	 * worth knowing because it is off by one ulp for some inputs:
+	 * "0.3".to_f is computed as 3.0 * 1e-1, i.e. 0.30000000000000004, not the
+	 * nearest double to 0.3.  Same on every platform (diag.fparse shows it).
 	 */
-	check(mrb, "float.strtod",
+	check(mrb, "float.parse",
 		"[\"0.3333333333333333\".to_f == 1.0/3,"
 		" \"0.30000000000000004\".to_f == 0.1 + 0.2,"
 		" \"1e10\".to_f == 1.0e10,"
@@ -296,6 +301,25 @@ main(void)
 	check(mrb, "diag.fix",	"[2**40, (2**40) + 1, -(2**40), (1 << 40)]",	0);
 	check(mrb, "diag.cmp",	"[-7 < 0, -7 == -7, (-7).abs, -7.to_s]",	0);
 	check(mrb, "diag.float",	"[(1.0/3).to_s, (0.1 + 0.2).to_s, 1.0e20.to_s]",	0);
+	/*
+	 * mruby-errno probe: shows whether the gem is linked and which numbers it
+	 * baked in (they come from the generator host's errno.h, not from
+	 * 9front).  Informational on purpose -- it prints "raised: ..." until the
+	 * gem is added.
+	 */
+	check(mrb, "diag.errno",	"[Errno::ENOENT::Errno, Errno::EACCES::Errno, Errno::EIO::Errno]",	0);
+	/*
+	 * mruby's own string->float parser is off by one ulp for some inputs:
+	 * "0.3" is computed as 3.0 * 1e-1 = 0.30000000000000004, which is also
+	 * what 0.1 + 0.2 gives, so those two compare equal while the correctly
+	 * rounded "0.3" would not.  Platform-independent; shown here so nobody
+	 * blames the port.  A correct platform prints
+	 *     [true, true, true, false, false]
+	 * and the 4th/5th entries being false is the honest answer.
+	 */
+	check(mrb, "diag.fparse",
+		"[\"0.1\".to_f == 0.1, \"0.2\".to_f == 0.2, \"0.3\".to_f == 0.3,"
+		" 0.1 + 0.2 == 0.3, 0.1 + 0.2 == \"0.3\".to_f]",	0);
 
 	mrb_close(mrb);
 	print("\n%d cases, %d failed\n", ncase, nfail);

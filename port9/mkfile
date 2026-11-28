@@ -89,9 +89,9 @@ MRB9CFLAGS=-DMRB9_BIGINT_FWD
 # mk has no idea that CFLAGS changed, which is how a stale -T build survived.
 HFILES=include/assert.h include/ctype.h include/errno.h include/float.h\
 	include/inttypes.h include/libc.h include/limits.h include/math.h\
-	include/mruby9.h include/setjmp.h include/stdarg.h include/stddef.h\
-	include/stdint.h include/stdio.h include/stdlib.h include/string.h\
-	include/u.h include/unistd.h include/sys/types.h
+	include/mruby9.h include/port9.h include/setjmp.h include/stdarg.h\
+	include/stddef.h include/stdint.h include/stdio.h include/stdlib.h\
+	include/string.h include/u.h include/unistd.h include/sys/types.h
 
 # Autolib pragmas do reach the loader; naming the libraries here as well is
 # belt-and-braces (7l's addlib() de-duplicates by path).

@@ -123,6 +123,17 @@ if grep -qE '^mrb_protect\(mrb_state' "$C"; then
 else
 	ok "mrb_protect still undefined; compat.c supplies it"
 fi
+# strerror() is not in native libc.  mruby-errno formats exception messages
+# with it, and without a prototype kencc assumes `int' -> prototype mismatch.
+if grep -qE '(^|[^A-Za-z0-9_])strerror\(' "$C"; then
+	if grep -q 'strerror' "$DIR/include/string.h"; then
+		ok "strerror() used and include/string.h declares it (compat.c defines it)"
+	else
+		chk "mruby calls strerror() but include/string.h does not declare it"
+	fi
+else
+	info "strerror() not used by the current gem set"
+fi
 if grep -q 'goto \*optable' "$C"; then
 	if grep -q '!defined __GNUC__ && !defined __clang__' "$C"; then
 		ok "computed goto still auto-disabled for non-GCC (switch dispatch)"

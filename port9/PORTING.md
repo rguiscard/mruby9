@@ -52,11 +52,12 @@ port9/
     libc.h                guarded wrapper: <u.h> then /sys/include/libc.h
     stdio.h ctype.h       wrappers + the few missing declarations
     stddef stdint inttypes limits float errno assert string stdlib
-    setjmp stdarg unistd sys/types math mruby9
-  compat.c                errno, exit, isatty, alloca, strndup, mrb_protect
+    setjmp stdarg unistd sys/types math mruby9 port9
+  compat.c                errno (+ 9front errstr mapping), exit, isatty,
+                          alloca, strndup, mrb_protect
   math9.c                 C99 libm functions Plan 9 lacks
   rodata.c                mrb_ro_data_p() + one-shot layout check
-  selftest.c              78-case regression test (exceptions, gems, GC, math, parser)
+  selftest.c              80-case regression test (exceptions, gems, GC, math, parser)
 ```
 
 Total ≈1,250 lines against 90k lines of generated code.
@@ -401,6 +402,25 @@ void main(void) { f(-7); }        /* prints 4294967289 */
 visible until one of the above lands; `diag.lit`/`diag.mag` pinpoint which of
 the two bugs is in play.
 
+### 4.14 `strerror()` does not exist (mruby-errno)
+
+* Symptom, at compile time:
+  ```
+  argument prototype mismatch "INT" for "IND CONST CHAR": mrb_str_new_cstr
+  ```
+  reported at a line inside the mruby-errno block.  The `#line` directives make
+  kencc print a logical line from `mruby-compiler/core/keywords`, which is
+  misleading -- search the block for `strerror` instead.
+* Cause: native libc has no `strerror`; errors are strings from `errstr()`.
+  `mrb_sce_init` does `mrb_str_new_cstr(mrb, strerror(n))`, and with no
+  prototype kencc assumes the callee returns `int`.
+* Fix: `compat.c` defines `strerror(int)`, `include/string.h` declares it.  It
+  returns the live 9front string when `n == errno` (more useful than the POSIX
+  approximation), else the POSIX text from the `errmap[]` table, else
+  `"error N"`.
+* Re-check: any new gem that formats system errors will want `strerror`.  If a
+  future amalgam supplies its own, remove ours (duplicate symbol at link).
+
 ---
 
 ## 5. Release upgrade procedure
@@ -414,7 +434,7 @@ the two bugs is in play.
 3. **`mk clean && mk`** — compile errors will point at the shims; use §8.
    Note that `mk` cannot see flag changes, which is why `mkfile` and every
    header in `$HFILES` are prerequisites of the objects.
-4. **`mk selftest && ./selftest`** — expect `78 cases, 1 failed`: the known
+4. **`mk selftest && ./selftest`** — expect `80 cases, 1 failed`: the known
    kencc bug in §4.13. The most
    informative cases are `rescue.multi`/`ensure.break` (catch-handler
    table), `bigint`/`int.edge` (pool path) and `gc`/`gc.strings` (heap-copied
@@ -563,18 +583,55 @@ directory` (EISDIR), `not a directory` (ENOTDIR), `fd out of range` (EBADF),
 not empty` (ENOTEMPTY), `file system full` (ENOSPC), `file system read only`
 (EROFS), `interrupted` (EINTR), `i/o on hungup channel` (ESHUTDOWN).
 
-**Cross-compilation hazard:** the *numbers* in `mruby-errno` are baked in at
-generation time from the **generator host's** `errno.h` (macOS here), not from
-9front's. They agree for the common cases (`ENOENT`=2, `EACCES`=13, `EISDIR`=21)
-and disagree for others (`ETIMEDOUT` is 60 on macOS, 110 on Linux;
-`ENOTEMPTY` 66 vs 39). So `port9/include/errno.h` must use the **generator
-host's** values, and `selftest` should assert a few of them
-(`Errno::ENOENT::Errno == 2`, `Errno::ETIMEDOUT::Errno == 60`) so a change of
-generator host fails loudly instead of silently mislabelling errors.
+**Where the numbers come from — not the generator host.** I expected
+`mruby-errno` to bake in macOS values, but its C source decides at *compile*
+time on 9front:
 
-Keep the existing behaviour for `readint`/`readfloat` (they set `errno = 0`
-and check `ERANGE`); Plan 9's `strtod` does not report overflow that way, so
-those checks stay inert.
+```c
+/* mruby.c:95266 */
+#include <errno.h>		/* -> port9/include/errno.h */
+static const struct { mrb_sym sym; int eno; } e2c[] = {
+#define itsdefined(name, sym)   { sym, name },
+#ifdef EPERM
+  itsdefined(EPERM, MRB_SYM(EPERM))
+...
+```
+
+and the classes are created lazily from that table
+(`mrb_errno_define_exxx(mrb, name, e2c[i].eno)`), so
+`port9/include/errno.h` decides **both** which `Errno::E*` classes exist and
+what `Errno::E*::Errno` returns.  Adding a name there is what makes the class
+appear; the values themselves are internal to the build (ours follow Linux, for
+consistency with the entries that were already there — 9front's APE header
+uses a different set entirely: `EPLAN9` 1002, `ENOENT` 20, …).
+
+Two consequences worth knowing:
+
+* `mrb9_errno_init()` must not look the constants up directly: at startup only
+  `Errno::ENOMEM` exists.  It calls `Errno.__errno_define(name)` — the gem's
+  own lazy accessor — and reads `Errno` from the class it returns.  For a name
+  the platform lacks, that returns `Errno::NOERROR` (number 0), which the
+  table treats as unmapped.
+* The port needs **`strerror()`**, which native libc does not have.  `mrb_sce_init`
+  builds the exception message with `mrb_str_new_cstr(mrb, strerror(n))`
+  (`mruby.c:96991`); with no prototype kencc assumes `int` and the build dies
+  with `argument prototype mismatch "INT" for "IND CONST CHAR"`.
+  `compat.c` supplies it: the live 9front string when the number matches
+  `errno` ("file does not exist" beats "No such file or directory" here),
+  otherwise the POSIX text from the table.
+
+**Nothing else uses `errno`.** The amalgamation parses numbers with its own
+`mrb_read_int()`/`mrb_read_float()` and makes no libc `strtod`/`strtoll` call
+at all, so the old "ERANGE is never detected" caveat applies to nothing; the
+`ERANGE` check in `readfloat.c` is inside `#if 0`. `mrb_sys_fail()` is the only
+reader, which is exactly what `mrb9_seterrno()` feeds.
+
+**Status:** the table and the two functions are in `compat.c`
+(`mrb9_errno_init`, `mrb9_seterrno`, `mrb9_errmsg`, declared in
+`include/port9.h`); they are inert until a gem or shim calls them. Fragments
+follow the kernel's strings, generated from `/sys/src/9/port/error.h` by
+`9/port/mkerrstr` — note that the kernel says "file already exists", so APE's
+"file exists" fragment never matches and `"already exists"` is used instead.
 
 ### 7.4 The POSIX surface `mruby-io` wants (verified against 9front source)
 
@@ -743,8 +800,12 @@ catch table, `bigint` the pool workaround, `gc` the heap-copied literals.
 2. **`mrb_ro_data_p()` via `etext`/`edata`** (`-DMRB9_ETEXT_RODATA`): lets
    literals and interned symbols point at static storage instead of being
    copied into the heap. Startup-time win only.
-3. **`errno`** — a `strtod`/`strtoll` wrapper in `compat.c` could set `ERANGE`
-   from the result (`isinf` / clamping), restoring `RangeError` on overflow.
+3. **`errno` coverage** — `mrb9_seterrno()` knows the file-system strings
+   (from `9/port/error.h`). `/net` and `/proc` have their own phrasings, so add
+   fragments when something starts using them. Note that
+   `Float("1e400")` returns `Infinity` without a `RangeError`: mruby's own
+   parser has its overflow check inside `#if 0`, so that is upstream
+   behaviour, not something the port can restore.
 4. **`alloca`** — bump arena instead of `malloc`, or regenerate with
    `YYSTACK_USE_ALLOCA 0`.
 5. **`.mrb` interop** — needs `sizeof(struct mrb_irep_catch_handler) == 13`,

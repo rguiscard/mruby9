@@ -193,18 +193,23 @@ Design notes:
    (`cmd/7c/txt.c:745`, `cmd/7l/asmout.c:487`) and zero-extends. `-1` and
    `-256`… are fine (different opcodes). See `PORTING.md` §4.13 for the repro
    and the two fixes; `selftest`'s `diag.mag` shows the pattern directly.
-9. **`Float#to_s` prints 15 significant digits and does not round-trip.**
-   `mrb_float_to_str` (`mruby.c:21918`) calls mruby's own
-   `mrb_format_float(…, 'g', 15, …)` — no libc involved — so
-   `(1.0/3).to_s.to_f != 1.0/3` on any platform, not just this one. The
-   port-relevant direction, `String#to_f` → libc `strtod`, is covered by
-   `float.strtod`; `diag.float` prints the actual `to_s` output.
+9. **The whole float↔string path is mruby's own code, and it is not exact.**
+   `Float#to_s` uses `mrb_format_float(…, 'g', 15, …)` (`mruby.c:21918`), 15
+   significant digits with no round-trip retry, so `(1.0/3).to_s.to_f !=
+   1.0/3`. In the other direction `String#to_f` uses mruby's own
+   `mrb_read_float` (`mruby.c:2523`) — the amalgamation makes **no** libc
+   `strtod`/`strtoll` call at all. That parser accumulates digits as integers
+   and then does `frac_part * mrb_pow10(-frac_digits)`, so `"0.3".to_f` is
+   `3.0 * 1e-1` = `0.30000000000000004`, one ulp above the correctly rounded
+   value. Consequences: `0.1 + 0.2 == "0.3".to_f` is `true` here while
+   `0.1 + 0.2 == 0.3` is `false`. All of this is identical on every platform,
+   so none of it is a port artifact — `diag.float`/`diag.fparse` show it.
 
 ## Regression test
 
 ```
 mk selftest
-./selftest        # 78 cases, 1 failed (the kencc bug in PORTING.md 4.13)
+./selftest        # 80 cases, 1 failed (the kencc bug in PORTING.md 4.13)
 ```
 
 Self-checking: each case compares `result.inspect` against an expected string,
@@ -229,7 +234,7 @@ longjmps to `mrb->jmp == NULL` and `exc_throw()` calls `mrb_print_error()` +
 ## Status
 
 Working on 9front/arm64: `hello` prints `Result: [2, 4, 6]` and
-`mk selftest` passes 77 of 78 — the single failure is the kencc bug in
+`mk selftest` passes 79 of 80 — the single failure is the kencc bug in
 `PORTING.md` §4.13, kept on purpose — covering `rescue`/`ensure`/`retry`/`throw`,
 `Set`, `Rational`, `Complex`, mruby-bigint boundaries, every `math9.c`
 fill-in, fibers, enumerators, three GC stress loops, and the phase-1 gems
@@ -251,7 +256,7 @@ The questions that shaped the port are all answered:
 ## Suggested next steps
 
 Done: `mruby.7` compiles, `hello` links and prints `Result: [2, 4, 6]`, and
-`mk selftest` passes 77 of 78 (the one failure is §4.13).
+`mk selftest` passes 79 of 80 (the one failure is §4.13).
 
 See `PORTING.md` §10 for the full list.  In short:
 
@@ -264,9 +269,11 @@ See `PORTING.md` §10 for the full list.  In short:
    `sprintf`-free formatting, larger GC pressure).
 3. **`mrb_ro_data_p()` via `etext`/`edata`** (`-DMRB9_ETEXT_RODATA`), a
    startup-time win only.
-4. **`errno`.** `Float()`/`Integer()` overflow detection is inert; a wrapper
-   around `strtod`/`strtoll` in `compat.c` could set `ERANGE` from the result
-   (`isinf` / value clamping) without libc support.
+4. **`errno` coverage.** `mrb9_seterrno()` maps the file-system error strings;
+   `/net` and `/proc` phrase theirs differently, so add fragments when those
+   get used. Separately, `Float("1e400")` returns `Infinity` with no
+   `RangeError` — mruby's parser has its overflow check compiled out, so that
+   is upstream behaviour.
 5. **`alloca`.** Replace the `malloc` stand-in with a bump arena, or
    regenerate the amalgam with `YYSTACK_USE_ALLOCA 0`.
 6. **`.mrb` interop.** Not fixable without touching mruby.h: it needs

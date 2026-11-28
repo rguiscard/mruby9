@@ -1,0 +1,34 @@
+/*
+ * port9/include/port9.h -- the port layer's own API.
+ *
+ * Included by port9/*.c and by the host programs (hello.c, selftest.c).
+ * mruby.c never sees this header: it is not part of mruby, it is what the
+ * port adds around it.
+ */
+#ifndef _PORT9_H
+#define _PORT9_H
+
+#include <u.h>
+#include <libc.h>
+#include "mruby.h"
+
+/*
+ * errno emulation (compat.c).
+ *
+ * Plan 9 has no errno: a failed syscall leaves a string in errstr().  mruby's
+ * mrb_sys_fail() wants a number, so the port keeps a string->number table and
+ * fills it in from mruby-errno at startup:
+ *
+ *	mrb9_errno_init(mrb);		once, after mrb_open()
+ *	if(open(...) < 0)
+ *		mrb9_seterrno();	right after the failed call
+ *	mrb9_errmsg()			the 9front string, for messages
+ *
+ * If mruby-errno is not linked, the table stays empty, mrb9_seterrno() leaves
+ * errno at 0, and mrb9_errmsg() still works.
+ */
+void	mrb9_errno_init(mrb_state *mrb);
+void	mrb9_seterrno(void);
+char*	mrb9_errmsg(void);
+
+#endif
