@@ -178,6 +178,74 @@ to one file will therefore interleave by position, not by write.
 
 ---
 
+## 2a. Fetching a URL
+
+There are no sockets in this port: the network **is** a file tree. `examples/wttr.rb`
+shows the whole thing in ~25 lines — a plain-HTTP GET with no C and no daemon:
+
+```ruby
+# 1. resolve the name: the ip device wants a numeric address, so ask /net/cs
+cs = IO.open("/net/cs", "r+")
+cs.write("tcp!wttr.in!http")   # no newline; service *name*, not the number
+cs.seek(0)
+addr = cs.gets.chomp.split(" ").last    # "/net/tcp/clone 5.9.243.187!80" -> "5.9.243.187!80"
+cs.close
+
+# 2. allocate a connection and point it at that address
+ctl = IO.open("/net/tcp/clone", "r+")
+n = ctl.gets.chomp
+ctl.write("connect #{addr}")
+
+# 3. the data file is the byte stream
+f = IO.open("/net/tcp/#{n}/data", "r+")
+f.write "GET / HTTP/1.0\r\nHost: wttr.in\r\nUser-Agent: curl\r\n\r\n"
+puts f.read
+```
+
+That is `dial(2)` written out: it writes the dial string to `/net/cs`, reads
+back the clone path and address, opens the clone, and writes `connect`. Things
+that bite if you skip them:
+
+* **The address must be numeric.** `connect wttr.in!80` fails; `connect
+  5.9.243.187!80` works. Only `cs`/`dial` know about names.
+* **Write the `cs` query with no trailing newline.** `cs` treats the whole
+  write as the dial string, so `"tcp!host!http\n"` asks for a service named
+  `http\n` and answers "no translation for port found" — the same trap that
+  makes `echo tcp!host!http >/net/cs` fail. `ndb/csquery` writes it bare.
+* **Ask `cs` with a service *name*, not a number.** `tcp!wttr.in!http` works
+  everywhere; `tcp!wttr.in!80` works on 9front but hyper9's `cs` answers
+  "no translation for port found" for numeric ports. The reply carries the
+  number either way, which is what `connect` needs.
+* **Keep `ctl` open** until you are done. A connection is torn down when the
+  last file on it closes.
+* **CRLF, not LF.** HTTP wants `\r\n`; `echo` in rc gives you `\n`.
+* **`User-Agent: curl`** matters for wttr.in: it chooses both the output format
+  and the scheme from it, and a browser-looking agent gets HTML and a redirect
+  to https.
+* HTTP/1.0 makes the server close after the body, so `read` terminates — no
+  chunked encoding to decode.
+
+### https
+
+Not possible this way: TLS is libsec's `tlsClient()`, not a file. The route is
+`webfs`, which speaks HTTP *and* https and exposes each URL as files:
+
+```
+f = IO.open("/mnt/web/clone", "r+")
+n = f.gets.chomp
+f.write("url https://wttr.in/?T")
+f.close
+puts File.read("/mnt/web/#{n}/body")
+```
+
+Caveats: `webfs -A curl` must already be running with `/mnt/web` mounted (a
+script cannot do the `bind`), and this 9front's TLS tops out at **1.2**
+(`libsec/port/tlshand.c`: `ProtocolVersion = TLS12Version`), so a host that
+requires TLS 1.3 cannot be reached at all. https through webfs has not been
+verified on this image yet.
+
+---
+
 ## 3. File
 
 | method | status | notes |
@@ -343,6 +411,7 @@ needing threads or sockets.
 | `sleep 0.5` | `sleep 0.5` — works, and really is half a second |
 | `$stdin.gets` / `gets` | `IO.new(0).gets` |
 | `t.to_s` for exact floats | `sprintf("%.17g", t)` |
+| `Net::HTTP.get(uri)` | §2a: `/net/tcp` by hand for http; `webfs` for https |
 
 ---
 

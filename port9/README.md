@@ -28,6 +28,7 @@ mk mruby      # builds ./mruby, the script runner
 ./hello       # expected: Result: [2, 4, 6]
 ./mruby examples/hello.rb one two
 ./mruby examples/cal.rb 11 2026
+./mruby examples/wttr.rb            # needs: h9 --net-allow 'tcp!wttr.in!80' rc
 ```
 
 Manual equivalent (what the mkfile does):
