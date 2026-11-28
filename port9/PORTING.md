@@ -52,18 +52,19 @@ port9/
     libc.h                guarded wrapper: <u.h> then /sys/include/libc.h
     stdio.h ctype.h       wrappers + the few missing declarations
     stddef stdint inttypes limits float errno assert string stdlib
-    setjmp stdarg unistd sys/types math mruby9 port9
+    setjmp stdarg unistd sys/types math mruby9 port9 time sys/time
   io9.c                   IO/File layer: Kernel#puts/print/p, $stdout/$stderr,
                           IO#gets/each_line/seek/pos/eof?, File::Stat
                           from Dir, File.read/write/exist?/size/delete
+  time9.c                 POSIX time layer (Tm <-> struct tm) + Kernel#sleep
   compat.c                errno (+ 9front errstr mapping), exit, isatty,
                           alloca, strndup, mrb_protect
   math9.c                 C99 libm functions Plan 9 lacks
   rodata.c                mrb_ro_data_p() + one-shot layout check
-  selftest.c              93-case regression test (exceptions, gems, io, GC, math, parser)
+  selftest.c              94-case regression test (exceptions, gems, io, GC, math, parser)
 ```
 
-Total ≈2,000 lines against 97k lines of generated code.
+Total ≈2,300 lines against 97k lines of generated code.
 
 ---
 
@@ -429,6 +430,26 @@ the two bugs is in play.
 * Re-check: any new gem that formats system errors will want `strerror`.  If a
   future amalgam supplies its own, remove ours (duplicate symbol at link).
 
+### 4.15 `strftime()` does not exist (mruby-strftime)
+
+* Symptom, at link time:
+  ```
+  time_zonename: undefined: strftime
+  ```
+* Cause: native libc has no `strftime` at all, and `mruby-strftime` is **not**
+  a portable implementation — it splits the format string on NULs and calls
+  the platform's `strftime` for each piece.  `mruby-time` also needs it:
+  `Time#to_s` is `strftime("%Y-%m-%d %H:%M:%S %z")` and `time_zonename()` is
+  `strftime("%z")`.
+* 9front's APE has one (`ape/lib/ap/gen/strftime.c`) but it lacks `%z`, `%e`,
+  `%D`, `%F`, `%R`, `%T`, `%u`, `%V`, `%g`, `%G` and the `-`/`_`/`0` flags,
+  and hardcodes `EST`/`EDT` for `%Z`.  `time9.c` therefore has its own:
+  the full POSIX set plus the common GNU flags, `%z` from `tm_gmtoff` (which
+  is `Tm.tzoff`), `%Z` from `tm_zone`, and ISO week numbers computed from
+  `tm_yday`/`tm_wday` (no year-start arithmetic needed).
+* Re-check: `%s` needs `timegm`, so keep that in `time9.c`; and if a future
+  mruby ships a portable strftime, drop ours (duplicate symbol).
+
 ---
 
 ## 5. Release upgrade procedure
@@ -442,7 +463,7 @@ the two bugs is in play.
 3. **`mk clean && mk`** — compile errors will point at the shims; use §8.
    Note that `mk` cannot see flag changes, which is why `mkfile` and every
    header in `$HFILES` are prerequisites of the objects.
-4. **`mk selftest && ./selftest`** — expect `93 cases, 1 failed`: the known
+4. **`mk selftest && ./selftest`** — expect `94 cases, 1 failed`: the known
    kencc bug in §4.13. The most
    informative cases are `rescue.multi`/`ensure.break` (catch-handler
    table), `bigint`/`int.edge` (pool path) and `gc`/`gc.strings` (heap-copied
@@ -518,7 +539,7 @@ blast radius.
 | 3 | `mruby-errno` | done — see 7.3 | done |
 | 4a | *(no gem)* `port9/io9.c`: `puts`, `$stdout`, `File.read/write/exist?/size` | `open`/`create`/`read`/`write`/`seek`/`dirstat`/`remove` — all present | done, see 7.2a |
 | 4b | *(no gem)* `io9.c` step 2: `IO#gets`/`each_line`/`seek`/`pos`/`eof?`, `File::Stat` from `dirfstat` | `dirfstat`, `dirread` | done, see 7.2a |
-| 2 | `mruby-sleep`, `mruby-random`, `mruby-time` + `mruby-strftime`, `mruby-exit` | `sleep` (**milliseconds** on 9front!), `srand`/`rand`/`nrand`/`truerand`, `time`/`localtime`/`gmtime`/`tm2sec`/`nsec`, `exits` — all present | small shims, mostly `Tm` ↔ `struct tm`; 32-bit `time_t` |
+| 2 | `mruby-time`, `mruby-strftime`, `mruby-random`, `mruby-exit`, plus the free `mruby-eval`/`mruby-binding`/`mruby-method` | `gettimeofday`, `clock_gettime`, `localtime_r`, `gmtime_r`, `mktime`, `timegm`, `difftime`, `tzset` — **all missing**, shimmed in `time9.c`; `srand`/`rand`/`nrand`/`truerand`, `time`/`tmtime`/`tmnorm`/`nsec`, `exits`/`atexit` — present | shims written; **`mruby-sleep` deliberately omitted** (9front's `sleep()` takes milliseconds; `Kernel#sleep` lives in `time9.c`); `time_t` stays 32-bit |
 | — | `mruby-io`, `mruby-dir`, `hal-posix-*` | see 7.4 | **not used**: native libc cannot satisfy the POSIX HAL |
 | — | `mruby-socket` | **no BSD sockets in native libc at all** | not a port: 9front networking is `/net` + `dial()`/`announce()`. Would be a new gem |
 | — | `mruby-task`, `mruby-bin-debugger` | `libthread`, ptrace-ish | out of scope |

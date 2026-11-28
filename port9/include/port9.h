@@ -38,4 +38,13 @@ char*	mrb9_errmsg(void);
  */
 void	mrb9_io_init(mrb_state *mrb);
 
+/*
+ * POSIX time layer + Kernel#sleep (time9.c).  Provides time_t, struct tm,
+ * localtime_r/gmtime_r, mktime, timegm, difftime, gettimeofday,
+ * clock_gettime and nanosleep on top of 9front's Tm API, and defines
+ * Kernel#sleep with the millisecond conversion 9front needs.  Independent of
+ * the IO layer; call after mrb_open().
+ */
+void	mrb9_time_init(mrb_state *mrb);
+
 #endif

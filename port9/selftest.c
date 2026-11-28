@@ -120,6 +120,39 @@ build_deep(void)
 	snprint(deepprog + n, sizeof deepprog - n, ".flatten.size");
 }
 
+/*
+ * sleep() is measured in C because Ruby has no clock until mruby-time is
+ * linked.  It is the only test that would catch the unit trap: 9front's
+ * sleep(n) sleeps n milliseconds, Ruby's sleeps n seconds, so sleep(0.05)
+ * has to take ~50 ms, not 0.05 ms.
+ */
+static void
+check_sleep(mrb_state *mrb)
+{
+	vlong t0, t1, ms;
+	mrb_bool err = 0;
+
+	ncase++;
+	t0 = nsec();
+	cur = "sleep(0.05)";
+	mrb_protect(mrb, load_body, mrb_nil_value(), &err);
+	mrb->exc = 0;
+	t1 = nsec();
+	ms = (t1 - t0) / 1000000;
+	if(err){
+		print("FAIL %-16s raised\n", "time.sleep");
+		nfail++;
+		return;
+	}
+	/* generous upper bound: a loaded machine may oversleep */
+	if(ms >= 40 && ms <= 2000)
+		print("ok   %-16s %lld ms\n", "time.sleep", ms);
+	else {
+		print("FAIL %-16s %lld ms, expected 40..2000\n", "time.sleep", ms);
+		nfail++;
+	}
+}
+
 int
 main(void)
 {
@@ -133,6 +166,7 @@ main(void)
 	/* no-op unless mruby-errno is linked; see port9/include/port9.h */
 	mrb9_errno_init(mrb);
 	mrb9_io_init(mrb);
+	mrb9_time_init(mrb);
 
 	section("basics");
 	check(mrb, "map",	"[1,2,3].map { |x| x * 2 }",		"[2, 4, 6]");
@@ -373,6 +407,15 @@ main(void)
 		"      st.uid.class.to_s];"
 		" File.delete(\"/tmp/port9.s5\"); r",
 		"[5, true, false, \"file\", false, true, true, true, \"String\"]");
+
+	section("time (port9/time9.c)");
+	/*
+	 * Measured in C because Ruby has no clock until mruby-time is linked.
+	 * This is the one test that catches the 9front unit trap: sleep() takes
+	 * milliseconds, Ruby's takes seconds, so sleep(0.05) must take about 50 ms
+	 * and not 0.05 ms.
+	 */
+	check_sleep(mrb);
 
 	section("gc");
 	check(mrb, "gc.cycle",	"a = []; 100.times { a = [a, {k: a}] }; GC.start; a.size", "2");

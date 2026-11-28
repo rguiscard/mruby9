@@ -211,7 +211,7 @@ Design notes:
 
 ```
 mk selftest
-./selftest        # 93 cases, 1 failed (the kencc bug in PORTING.md 4.13)
+./selftest        # 94 cases, 1 failed (the kencc bug in PORTING.md 4.13)
 ```
 
 Self-checking: each case compares `result.inspect` against an expected string,
@@ -237,7 +237,7 @@ longjmps to `mrb->jmp == NULL` and `exc_throw()` calls `mrb_print_error()` +
 ## Status
 
 Working on 9front/arm64: `hello` prints `Result: [2, 4, 6]` (from Ruby, via the
-port's `puts`) and `mk selftest` passes 92 of 93 — the single failure is the
+port's `puts`) and `mk selftest` passes 93 of 94 — the single failure is the
 kencc bug in `PORTING.md` §4.13, kept on purpose — covering
 `rescue`/`ensure`/`retry`/`throw`, `Set`, `Rational`, `Complex`, mruby-bigint
 boundaries, every `math9.c` fill-in, fibers, enumerators, three GC stress
@@ -260,7 +260,7 @@ The questions that shaped the port are all answered:
 ## Suggested next steps
 
 Done: `mruby.7` compiles, `hello` links and prints `Result: [2, 4, 6]`, and
-`mk selftest` passes 92 of 93 (the one failure is §4.13).
+`mk selftest` passes 93 of 94 (the one failure is §4.13).
 
 See `PORTING.md` §10 for the full list.  In short:
 

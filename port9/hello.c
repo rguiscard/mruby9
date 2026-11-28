@@ -33,6 +33,7 @@ main(void)
 	/* errno table first: the IO error paths go through mrb_sys_fail() */
 	mrb9_errno_init(mrb);
 	mrb9_io_init(mrb);
+	mrb9_time_init(mrb);
 
 	mrb_load_string(mrb, code);
 	if(mrb->exc){

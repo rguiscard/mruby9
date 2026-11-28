@@ -320,6 +320,7 @@ static const uint16_t presym_length_table[] = {
   1,	/* h */
   1,	/* i */
   1,	/* k */
+  1,	/* m */
   1,	/* n */
   1,	/* o */
   1,	/* p */
@@ -352,8 +353,10 @@ static const uint16_t presym_length_table[] = {
   2,	/* e2 */
   2,	/* e3 */
   2,	/* ei */
+  2,	/* gm */
   2,	/* lz */
   2,	/* nv */
+  2,	/* pc */
   2,	/* s2 */
   2,	/* sv */
   2,	/* tr */
@@ -377,10 +380,12 @@ static const uint16_t presym_length_table[] = {
   3,	/* chr */
   3,	/* cmp */
   3,	/* cos */
+  3,	/* day */
   3,	/* dig */
   3,	/* div */
   3,	/* dup */
   3,	/* end */
+  3,	/* env */
   3,	/* erf */
   3,	/* exp */
   3,	/* fib */
@@ -400,8 +405,10 @@ static const uint16_t presym_length_table[] = {
   3,	/* max */
   3,	/* mid */
   3,	/* min */
+  3,	/* mon */
   3,	/* new */
   3,	/* nil */
+  3,	/* now */
   3,	/* num */
   3,	/* obj */
   3,	/* oct */
@@ -416,6 +423,7 @@ static const uint16_t presym_length_table[] = {
   3,	/* res */
   3,	/* rhs */
   3,	/* row */
+  3,	/* sec */
   3,	/* set */
   3,	/* sin */
   3,	/* str */
@@ -427,6 +435,7 @@ static const uint16_t presym_length_table[] = {
   3,	/* tap */
   3,	/* tmp */
   3,	/* tr! */
+  3,	/* utc */
   3,	/* val */
   3,	/* zip */
   4,	/* @dst */
@@ -443,6 +452,7 @@ static const uint16_t presym_length_table[] = {
   4,	/* Math */
   4,	/* NONE */
   4,	/* Proc */
+  4,	/* Time */
   4,	/* abs2 */
   4,	/* acos */
   4,	/* add? */
@@ -457,6 +467,7 @@ static const uint16_t presym_length_table[] = {
   4,	/* asin */
   4,	/* atan */
   4,	/* attr */
+  4,	/* bind */
   4,	/* bsiz */
   4,	/* call */
   4,	/* cbrt */
@@ -466,12 +477,15 @@ static const uint16_t presym_length_table[] = {
   4,	/* cosh */
   4,	/* curr */
   4,	/* drop */
+  4,	/* dst? */
   4,	/* dump */
   4,	/* each */
   4,	/* elem */
   4,	/* enum */
   4,	/* eql? */
   4,	/* erfc */
+  4,	/* eval */
+  4,	/* exit */
   4,	/* fail */
   4,	/* fdiv */
   4,	/* feed */
@@ -479,10 +493,12 @@ static const uint16_t presym_length_table[] = {
   4,	/* find */
   4,	/* flag */
   4,	/* func */
+  4,	/* gmt? */
   4,	/* grep */
   4,	/* gsub */
   4,	/* hash */
   4,	/* high */
+  4,	/* hour */
   4,	/* imag */
   4,	/* init */
   4,	/* join */
@@ -495,12 +511,14 @@ static const uint16_t presym_length_table[] = {
   4,	/* loop */
   4,	/* map! */
   4,	/* mask */
+  4,	/* mday */
   4,	/* meth */
   4,	/* name */
   4,	/* nan? */
   4,	/* next */
   4,	/* nil? */
   4,	/* none */
+  4,	/* nsec */
   4,	/* odd? */
   4,	/* one? */
   4,	/* opts */
@@ -509,8 +527,10 @@ static const uint16_t presym_length_table[] = {
   4,	/* plen */
   4,	/* proc */
   4,	/* push */
+  4,	/* rand */
   4,	/* real */
   4,	/* rect */
+  4,	/* recv */
   4,	/* rest */
   4,	/* send */
   4,	/* sinh */
@@ -534,7 +554,13 @@ static const uint16_t presym_length_table[] = {
   4,	/* type */
   4,	/* uniq */
   4,	/* upto */
+  4,	/* usec */
+  4,	/* utc? */
   4,	/* vals */
+  4,	/* wday */
+  4,	/* yday */
+  4,	/* year */
+  4,	/* zone */
   5,	/* @args */
   5,	/* @meth */
   5,	/* @name */
@@ -571,6 +597,9 @@ static const uint16_t presym_length_table[] = {
   5,	/* T_ENV */
   5,	/* __xor */
   5,	/* _keys */
+  5,	/* _name */
+  5,	/* _proc */
+  5,	/* _recv */
   5,	/* acosh */
   5,	/* angle */
   5,	/* arity */
@@ -594,11 +623,13 @@ static const uint16_t presym_length_table[] = {
   5,	/* clear */
   5,	/* clone */
   5,	/* count */
+  5,	/* ctime */
   5,	/* curry */
   5,	/* cycle */
   5,	/* enums */
   5,	/* errno */
   5,	/* even? */
+  5,	/* exit! */
   5,	/* expm1 */
   5,	/* fetch */
   5,	/* field */
@@ -607,6 +638,7 @@ static const uint16_t presym_length_table[] = {
   5,	/* force */
   5,	/* found */
   5,	/* frexp */
+  5,	/* getgm */
   5,	/* group */
   5,	/* gsub! */
   5,	/* hypot */
@@ -616,12 +648,15 @@ static const uint16_t presym_length_table[] = {
   5,	/* level */
   5,	/* lines */
   5,	/* ljust */
+  5,	/* local */
   5,	/* log10 */
   5,	/* log1p */
   5,	/* merge */
+  5,	/* month */
   5,	/* next! */
   5,	/* none? */
   5,	/* other */
+  5,	/* owner */
   5,	/* phase */
   5,	/* polar */
   5,	/* pproc */
@@ -636,6 +671,7 @@ static const uint16_t presym_length_table[] = {
   5,	/* slice */
   5,	/* sort! */
   5,	/* split */
+  5,	/* srand */
   5,	/* start */
   5,	/* state */
   5,	/* store */
@@ -699,8 +735,10 @@ static const uint16_t presym_length_table[] = {
   6,	/* EXFULL */
   6,	/* Fixnum */
   6,	/* Kernel */
+  6,	/* Method */
   6,	/* Module */
   6,	/* Object */
+  6,	/* Random */
   6,	/* Regexp */
   6,	/* String */
   6,	/* Struct */
@@ -713,6 +751,8 @@ static const uint16_t presym_length_table[] = {
   6,	/* __init */
   6,	/* __uniq */
   6,	/* _alone */
+  6,	/* _klass */
+  6,	/* _owner */
   6,	/* alive? */
   6,	/* append */
   6,	/* caller */
@@ -734,6 +774,9 @@ static const uint16_t presym_length_table[] = {
   6,	/* filter */
   6,	/* format */
   6,	/* freeze */
+  6,	/* getutc */
+  6,	/* gmtime */
+  6,	/* gmtoff */
   6,	/* grep_v */
   6,	/* ifnone */
   6,	/* inject */
@@ -747,13 +790,16 @@ static const uint16_t presym_length_table[] = {
   6,	/* max_by */
   6,	/* maxlen */
   6,	/* merge! */
+  6,	/* method */
   6,	/* min_by */
   6,	/* minmax */
+  6,	/* mktime */
   6,	/* modulo */
   6,	/* object */
   6,	/* offset */
   6,	/* others */
   6,	/* public */
+  6,	/* random */
   6,	/* rassoc */
   6,	/* reduce */
   6,	/* rehash */
@@ -764,18 +810,22 @@ static const uint16_t presym_length_table[] = {
   6,	/* rindex */
   6,	/* rotate */
   6,	/* rstrip */
+  6,	/* sample */
   6,	/* select */
   6,	/* slice! */
+  6,	/* status */
   6,	/* string */
   6,	/* strip! */
   6,	/* to_int */
   6,	/* to_str */
   6,	/* to_sym */
+  6,	/* unbind */
   6,	/* unpack */
   6,	/* upcase */
   6,	/* update */
   6,	/* value? */
   6,	/* values */
+  7,	/* Binding */
   7,	/* Complex */
   7,	/* EBADMSG */
   7,	/* EBADRPC */
@@ -827,6 +877,8 @@ static const uint16_t presym_length_table[] = {
   7,	/* __union */
   7,	/* __uniq! */
   7,	/* add_all */
+  7,	/* asctime */
+  7,	/* binding */
   7,	/* bsearch */
   7,	/* casecmp */
   7,	/* ceildiv */
@@ -844,6 +896,7 @@ static const uint16_t presym_length_table[] = {
   7,	/* filter! */
   7,	/* finite? */
   7,	/* flatten */
+  7,	/* friday? */
   7,	/* frozen? */
   7,	/* getbyte */
   7,	/* include */
@@ -860,6 +913,7 @@ static const uint16_t presym_length_table[] = {
   7,	/* methods */
   7,	/* min_cmp */
   7,	/* modules */
+  7,	/* monday? */
   7,	/* nesting */
   7,	/* new_key */
   7,	/* nobits? */
@@ -879,13 +933,16 @@ static const uint16_t presym_length_table[] = {
   7,	/* select! */
   7,	/* sep_len */
   7,	/* setbyte */
+  7,	/* shuffle */
   7,	/* sort_by */
   7,	/* sprintf */
   7,	/* squeeze */
   7,	/* subset? */
+  7,	/* sunday? */
   7,	/* to_enum */
   7,	/* to_hash */
   7,	/* to_proc */
+  7,	/* tv_nsec */
   7,	/* unpack1 */
   7,	/* unshift */
   7,	/* upcase! */
@@ -939,6 +996,7 @@ static const uint16_t presym_length_table[] = {
   8,	/* find_all */
   8,	/* flat_map */
   8,	/* flatten! */
+  8,	/* getlocal */
   8,	/* group_by */
   8,	/* has_key? */
   8,	/* include? */
@@ -948,16 +1006,20 @@ static const uint16_t presym_length_table[] = {
   8,	/* new_args */
   8,	/* nonzero? */
   8,	/* overlap? */
+  8,	/* receiver */
   8,	/* reverse! */
   8,	/* self_end */
   8,	/* self_len */
+  8,	/* shuffle! */
   8,	/* sort_by! */
   8,	/* squeeze! */
   8,	/* str_each */
+  8,	/* strftime */
   8,	/* subtract */
   8,	/* swapcase */
   8,	/* transfer */
   8,	/* truncate */
+  8,	/* tuesday? */
   9,	/* @stop_exc */
   9,	/* EBADMACHO */
   9,	/* ECANCELED */
@@ -987,6 +1049,7 @@ static const uint16_t presym_length_table[] = {
   9,	/* _sys_fail */
   9,	/* ancestors */
   9,	/* backtrace */
+  9,	/* bind_call */
   9,	/* byteindex */
   9,	/* byteslice */
   9,	/* conjugate */
@@ -1010,6 +1073,7 @@ static const uint16_t presym_length_table[] = {
   9,	/* infinite? */
   9,	/* inherited */
   9,	/* iterator? */
+  9,	/* localtime */
   9,	/* magnitude */
   9,	/* minmax_by */
   9,	/* negative? */
@@ -1022,10 +1086,12 @@ static const uint16_t presym_length_table[] = {
   9,	/* protected */
   9,	/* remainder */
   9,	/* satisfied */
+  9,	/* saturday? */
   9,	/* self_excl */
   9,	/* separator */
   9,	/* superset? */
   9,	/* swapcase! */
+  9,	/* thursday? */
   9,	/* transpose */
   9,	/* values_at */
   10,	/* @feedvalue */
@@ -1046,6 +1112,7 @@ static const uint16_t presym_length_table[] = {
   10,	/* MAX_10_EXP */
   10,	/* MIN_10_EXP */
   10,	/* RangeError */
+  10,	/* SystemExit */
   10,	/* T_RATIONAL */
   10,	/* __callee__ */
   10,	/* __case_eqq */
@@ -1070,6 +1137,7 @@ static const uint16_t presym_length_table[] = {
   10,	/* filter_map */
   10,	/* find_index */
   10,	/* given_args */
+  10,	/* gmt_offset */
   10,	/* has_value? */
   10,	/* initialize */
   10,	/* intersect? */
@@ -1084,6 +1152,8 @@ static const uint16_t presym_length_table[] = {
   10,	/* subclasses */
   10,	/* superclass */
   10,	/* take_while */
+  10,	/* utc_offset */
+  10,	/* wednesday? */
   10,	/* with_index */
   10,	/* yield_self */
   11,	/* BasicObject */
@@ -1160,8 +1230,10 @@ static const uint16_t presym_length_table[] = {
   12,	/* intersection */
   12,	/* keyword_init */
   12,	/* method_added */
+  12,	/* mruby_Random */
   12,	/* remove_const */
   12,	/* reverse_each */
+  12,	/* super_method */
   12,	/* undef_method */
   13,	/* ArgumentError */
   13,	/* EADDRNOTAVAIL */
@@ -1171,6 +1243,7 @@ static const uint16_t presym_length_table[] = {
   13,	/* NoMethodError */
   13,	/* StandardError */
   13,	/* StopIteration */
+  13,	/* UnboundMethod */
   13,	/* __classname__ */
   13,	/* __sub_replace */
   13,	/* __update_hash */
@@ -1216,6 +1289,7 @@ static const uint16_t presym_length_table[] = {
   15,	/* class_variables */
   15,	/* each_with_index */
   15,	/* initialize_copy */
+  15,	/* instance_method */
   15,	/* interval_ratio= */
   15,	/* local_variables */
   15,	/* method_defined? */
@@ -1238,6 +1312,7 @@ static const uint16_t presym_length_table[] = {
   16,	/* normalized_index */
   16,	/* proper_superset? */
   16,	/* singleton_class? */
+  16,	/* singleton_method */
   16,	/* transform_values */
   17,	/* @__keyword_init__ */
   17,	/* MRUBY_DESCRIPTION */
@@ -1256,6 +1331,8 @@ static const uint16_t presym_length_table[] = {
   18,	/* class_variable_set */
   18,	/* generational_mode= */
   18,	/* instance_variables */
+  18,	/* local_variable_get */
+  18,	/* local_variable_set */
   19,	/* NotImplementedError */
   19,	/* RUBY_ENGINE_VERSION */
   19,	/* __method_recursive? */
@@ -1272,6 +1349,7 @@ static const uint16_t presym_length_table[] = {
   23,	/* __enumerator_block_call */
   23,	/* class_variable_defined? */
   23,	/* define_singleton_method */
+  23,	/* local_variable_defined? */
   23,	/* public_instance_methods */
   24,	/* private_instance_methods */
   24,	/* remove_instance_variable */
@@ -1302,6 +1380,7 @@ static const char * const presym_name_table[] = {
   "h",
   "i",
   "k",
+  "m",
   "n",
   "o",
   "p",
@@ -1334,8 +1413,10 @@ static const char * const presym_name_table[] = {
   "e2",
   "e3",
   "ei",
+  "gm",
   "lz",
   "nv",
+  "pc",
   "s2",
   "sv",
   "tr",
@@ -1359,10 +1440,12 @@ static const char * const presym_name_table[] = {
   "chr",
   "cmp",
   "cos",
+  "day",
   "dig",
   "div",
   "dup",
   "end",
+  "env",
   "erf",
   "exp",
   "fib",
@@ -1382,8 +1465,10 @@ static const char * const presym_name_table[] = {
   "max",
   "mid",
   "min",
+  "mon",
   "new",
   "nil",
+  "now",
   "num",
   "obj",
   "oct",
@@ -1398,6 +1483,7 @@ static const char * const presym_name_table[] = {
   "res",
   "rhs",
   "row",
+  "sec",
   "set",
   "sin",
   "str",
@@ -1409,6 +1495,7 @@ static const char * const presym_name_table[] = {
   "tap",
   "tmp",
   "tr!",
+  "utc",
   "val",
   "zip",
   "@dst",
@@ -1425,6 +1512,7 @@ static const char * const presym_name_table[] = {
   "Math",
   "NONE",
   "Proc",
+  "Time",
   "abs2",
   "acos",
   "add?",
@@ -1439,6 +1527,7 @@ static const char * const presym_name_table[] = {
   "asin",
   "atan",
   "attr",
+  "bind",
   "bsiz",
   "call",
   "cbrt",
@@ -1448,12 +1537,15 @@ static const char * const presym_name_table[] = {
   "cosh",
   "curr",
   "drop",
+  "dst?",
   "dump",
   "each",
   "elem",
   "enum",
   "eql?",
   "erfc",
+  "eval",
+  "exit",
   "fail",
   "fdiv",
   "feed",
@@ -1461,10 +1553,12 @@ static const char * const presym_name_table[] = {
   "find",
   "flag",
   "func",
+  "gmt?",
   "grep",
   "gsub",
   "hash",
   "high",
+  "hour",
   "imag",
   "init",
   "join",
@@ -1477,12 +1571,14 @@ static const char * const presym_name_table[] = {
   "loop",
   "map!",
   "mask",
+  "mday",
   "meth",
   "name",
   "nan?",
   "next",
   "nil?",
   "none",
+  "nsec",
   "odd?",
   "one?",
   "opts",
@@ -1491,8 +1587,10 @@ static const char * const presym_name_table[] = {
   "plen",
   "proc",
   "push",
+  "rand",
   "real",
   "rect",
+  "recv",
   "rest",
   "send",
   "sinh",
@@ -1516,7 +1614,13 @@ static const char * const presym_name_table[] = {
   "type",
   "uniq",
   "upto",
+  "usec",
+  "utc?",
   "vals",
+  "wday",
+  "yday",
+  "year",
+  "zone",
   "@args",
   "@meth",
   "@name",
@@ -1553,6 +1657,9 @@ static const char * const presym_name_table[] = {
   "T_ENV",
   "__xor",
   "_keys",
+  "_name",
+  "_proc",
+  "_recv",
   "acosh",
   "angle",
   "arity",
@@ -1576,11 +1683,13 @@ static const char * const presym_name_table[] = {
   "clear",
   "clone",
   "count",
+  "ctime",
   "curry",
   "cycle",
   "enums",
   "errno",
   "even?",
+  "exit!",
   "expm1",
   "fetch",
   "field",
@@ -1589,6 +1698,7 @@ static const char * const presym_name_table[] = {
   "force",
   "found",
   "frexp",
+  "getgm",
   "group",
   "gsub!",
   "hypot",
@@ -1598,12 +1708,15 @@ static const char * const presym_name_table[] = {
   "level",
   "lines",
   "ljust",
+  "local",
   "log10",
   "log1p",
   "merge",
+  "month",
   "next!",
   "none?",
   "other",
+  "owner",
   "phase",
   "polar",
   "pproc",
@@ -1618,6 +1731,7 @@ static const char * const presym_name_table[] = {
   "slice",
   "sort!",
   "split",
+  "srand",
   "start",
   "state",
   "store",
@@ -1681,8 +1795,10 @@ static const char * const presym_name_table[] = {
   "EXFULL",
   "Fixnum",
   "Kernel",
+  "Method",
   "Module",
   "Object",
+  "Random",
   "Regexp",
   "String",
   "Struct",
@@ -1695,6 +1811,8 @@ static const char * const presym_name_table[] = {
   "__init",
   "__uniq",
   "_alone",
+  "_klass",
+  "_owner",
   "alive?",
   "append",
   "caller",
@@ -1716,6 +1834,9 @@ static const char * const presym_name_table[] = {
   "filter",
   "format",
   "freeze",
+  "getutc",
+  "gmtime",
+  "gmtoff",
   "grep_v",
   "ifnone",
   "inject",
@@ -1729,13 +1850,16 @@ static const char * const presym_name_table[] = {
   "max_by",
   "maxlen",
   "merge!",
+  "method",
   "min_by",
   "minmax",
+  "mktime",
   "modulo",
   "object",
   "offset",
   "others",
   "public",
+  "random",
   "rassoc",
   "reduce",
   "rehash",
@@ -1746,18 +1870,22 @@ static const char * const presym_name_table[] = {
   "rindex",
   "rotate",
   "rstrip",
+  "sample",
   "select",
   "slice!",
+  "status",
   "string",
   "strip!",
   "to_int",
   "to_str",
   "to_sym",
+  "unbind",
   "unpack",
   "upcase",
   "update",
   "value?",
   "values",
+  "Binding",
   "Complex",
   "EBADMSG",
   "EBADRPC",
@@ -1809,6 +1937,8 @@ static const char * const presym_name_table[] = {
   "__union",
   "__uniq!",
   "add_all",
+  "asctime",
+  "binding",
   "bsearch",
   "casecmp",
   "ceildiv",
@@ -1826,6 +1956,7 @@ static const char * const presym_name_table[] = {
   "filter!",
   "finite?",
   "flatten",
+  "friday?",
   "frozen?",
   "getbyte",
   "include",
@@ -1842,6 +1973,7 @@ static const char * const presym_name_table[] = {
   "methods",
   "min_cmp",
   "modules",
+  "monday?",
   "nesting",
   "new_key",
   "nobits?",
@@ -1861,13 +1993,16 @@ static const char * const presym_name_table[] = {
   "select!",
   "sep_len",
   "setbyte",
+  "shuffle",
   "sort_by",
   "sprintf",
   "squeeze",
   "subset?",
+  "sunday?",
   "to_enum",
   "to_hash",
   "to_proc",
+  "tv_nsec",
   "unpack1",
   "unshift",
   "upcase!",
@@ -1921,6 +2056,7 @@ static const char * const presym_name_table[] = {
   "find_all",
   "flat_map",
   "flatten!",
+  "getlocal",
   "group_by",
   "has_key?",
   "include?",
@@ -1930,16 +2066,20 @@ static const char * const presym_name_table[] = {
   "new_args",
   "nonzero?",
   "overlap?",
+  "receiver",
   "reverse!",
   "self_end",
   "self_len",
+  "shuffle!",
   "sort_by!",
   "squeeze!",
   "str_each",
+  "strftime",
   "subtract",
   "swapcase",
   "transfer",
   "truncate",
+  "tuesday?",
   "@stop_exc",
   "EBADMACHO",
   "ECANCELED",
@@ -1969,6 +2109,7 @@ static const char * const presym_name_table[] = {
   "_sys_fail",
   "ancestors",
   "backtrace",
+  "bind_call",
   "byteindex",
   "byteslice",
   "conjugate",
@@ -1992,6 +2133,7 @@ static const char * const presym_name_table[] = {
   "infinite?",
   "inherited",
   "iterator?",
+  "localtime",
   "magnitude",
   "minmax_by",
   "negative?",
@@ -2004,10 +2146,12 @@ static const char * const presym_name_table[] = {
   "protected",
   "remainder",
   "satisfied",
+  "saturday?",
   "self_excl",
   "separator",
   "superset?",
   "swapcase!",
+  "thursday?",
   "transpose",
   "values_at",
   "@feedvalue",
@@ -2028,6 +2172,7 @@ static const char * const presym_name_table[] = {
   "MAX_10_EXP",
   "MIN_10_EXP",
   "RangeError",
+  "SystemExit",
   "T_RATIONAL",
   "__callee__",
   "__case_eqq",
@@ -2052,6 +2197,7 @@ static const char * const presym_name_table[] = {
   "filter_map",
   "find_index",
   "given_args",
+  "gmt_offset",
   "has_value?",
   "initialize",
   "intersect?",
@@ -2066,6 +2212,8 @@ static const char * const presym_name_table[] = {
   "subclasses",
   "superclass",
   "take_while",
+  "utc_offset",
+  "wednesday?",
   "with_index",
   "yield_self",
   "BasicObject",
@@ -2142,8 +2290,10 @@ static const char * const presym_name_table[] = {
   "intersection",
   "keyword_init",
   "method_added",
+  "mruby_Random",
   "remove_const",
   "reverse_each",
+  "super_method",
   "undef_method",
   "ArgumentError",
   "EADDRNOTAVAIL",
@@ -2153,6 +2303,7 @@ static const char * const presym_name_table[] = {
   "NoMethodError",
   "StandardError",
   "StopIteration",
+  "UnboundMethod",
   "__classname__",
   "__sub_replace",
   "__update_hash",
@@ -2198,6 +2349,7 @@ static const char * const presym_name_table[] = {
   "class_variables",
   "each_with_index",
   "initialize_copy",
+  "instance_method",
   "interval_ratio=",
   "local_variables",
   "method_defined?",
@@ -2220,6 +2372,7 @@ static const char * const presym_name_table[] = {
   "normalized_index",
   "proper_superset?",
   "singleton_class?",
+  "singleton_method",
   "transform_values",
   "@__keyword_init__",
   "MRUBY_DESCRIPTION",
@@ -2238,6 +2391,8 @@ static const char * const presym_name_table[] = {
   "class_variable_set",
   "generational_mode=",
   "instance_variables",
+  "local_variable_get",
+  "local_variable_set",
   "NotImplementedError",
   "RUBY_ENGINE_VERSION",
   "__method_recursive?",
@@ -2254,6 +2409,7 @@ static const char * const presym_name_table[] = {
   "__enumerator_block_call",
   "class_variable_defined?",
   "define_singleton_method",
+  "local_variable_defined?",
   "public_instance_methods",
   "private_instance_methods",
   "remove_instance_variable",
@@ -97303,6 +97459,4986 @@ void GENERATED_TMP_mrb_mruby_errno_gem_final(mrb_state *mrb) {
 #undef peek
 #endif
 
+/* ======== mruby-time: src/time.c ======== */
+/*
+** time.c - Time class
+**
+** See Copyright Notice in mruby.h
+*/
+
+// #include <mruby.h> - in amalgam header
+// #include <mruby/class.h> - in amalgam header
+// #include <mruby/data.h> - in amalgam header
+// #include <mruby/numeric.h> - in amalgam header
+// #include <mruby/time.h> - in amalgam header
+// #include <mruby/string.h> - in amalgam header
+// #include <mruby/internal.h> - in amalgam header
+
+#ifdef MRB_NO_STDIO
+#include <string.h>
+#endif
+
+
+#include <stdlib.h>
+#ifndef _WIN32
+#include <unistd.h>
+#endif
+
+#define NDIV(x,y) (-(-((x)+1)/(y))-1)
+#define TO_S_FMT "%Y-%m-%d %H:%M:%S "
+
+/* Time unit constants */
+#define USECS_PER_SEC             1000000L
+#define USECS_PER_SEC_F           1.0e6
+#define NSECS_PER_USEC            1000L
+#define SECS_PER_MIN              60
+#define MINS_PER_HOUR             60
+#define HOURS_PER_DAY             24
+#define DAYS_PER_YEAR             365
+#define DAYS_PER_LEAP_YEAR        366
+#define MONTHS_PER_YEAR           12
+
+/* Calendar calculation constants */
+#define TM_YEAR_BASE              1900
+#define EPOCH_YEAR_OFFSET         70
+#define LEAP_YEAR_DIVISOR         4
+#define LEAP_YEAR_NON_DIVISOR_CENTURY 100
+#define LEAP_YEAR_DIVISOR_QUAD_CENTURY 400
+
+/* Windows specific time constants */
+#define WINDOWS_EPOCH_BIAS_USEC   UI64(116444736000000000) /* Unix epoch bias in 100ns intervals for Windows FILETIME */
+#define HUNDRED_NS_PER_USEC       10                     /* Number of 100-nanosecond intervals in a microsecond */
+
+#if defined(_MSC_VER) && _MSC_VER < 1800
+double round(double x) {
+  return floor(x + 0.5);
+}
+#endif
+
+#ifndef MRB_NO_FLOAT
+# if !defined(__MINGW64__) && defined(_WIN32)
+#  define llround(x) round(x)
+# endif
+#endif
+
+#if defined(__MINGW64__) || defined(__MINGW32__)
+# include <sys/time.h>
+#endif
+
+/** Time class configuration */
+
+/* Platform detection for Windows variants */
+#if defined(_MSC_VER) && _MSC_VER < 1900 || defined(__MINGW64__) || defined(__MINGW32__)
+#define MRB_TIME_WINDOWS_NO_STRFTIME_Z
+#endif
+
+/* gettimeofday(2) */
+/* C99 does not have gettimeofday that is required to retrieve microseconds */
+/* uncomment following macro on platforms without gettimeofday(2) */
+/* #define NO_GETTIMEOFDAY */
+
+/* gmtime(3) */
+/* C99 does not have reentrant gmtime_r() so it might cause troubles under */
+/* multi-threading environment.  undef following macro on platforms that */
+/* does not have gmtime_r() and localtime_r(). */
+/* #define NO_GMTIME_R */
+
+#ifdef _WIN32
+#ifdef _MSC_VER
+/* Win32 platform do not provide gmtime_r/localtime_r; emulate them using gmtime_s/localtime_s */
+#define gmtime_r(tp, tm)    ((gmtime_s((tm), (tp)) == 0) ? (tm) : NULL)
+#define localtime_r(tp, tm)    ((localtime_s((tm), (tp)) == 0) ? (tm) : NULL)
+#else
+#define NO_GMTIME_R
+#endif
+#endif
+#ifdef __STRICT_ANSI__
+/* Strict ANSI (e.g. -std=c99) do not provide gmtime_r/localtime_r */
+#define NO_GMTIME_R
+#endif
+
+/* asctime(3) */
+/* mruby usually use its own implementation of struct tm to string conversion */
+/* except when MRB_NO_STDIO is set. In that case, it uses asctime() or asctime_r(). */
+/* By default mruby tries to use asctime_r() which is reentrant. */
+/* Undef following macro on platforms that does not have asctime_r(). */
+/* #define NO_ASCTIME_R */
+
+/* timegm(3) */
+/* mktime() creates tm structure for localtime; timegm() is for UTC time */
+/* define following macro to use probably faster timegm() on the platform */
+/* #define USE_SYSTEM_TIMEGM */
+
+/** end of Time class configuration */
+
+/* protection against incorrectly defined _POSIX_TIMERS */
+#if defined(_POSIX_TIMERS) && (_POSIX_TIMERS + 0) > 0 && defined(CLOCK_REALTIME)
+# define USE_CLOCK_GETTIME
+#endif
+
+#if !defined(NO_GETTIMEOFDAY) && defined(_WIN32) && !defined(USE_CLOCK_GETTIME)
+/* Windows gettimeofday polyfill */
+#define WIN32_LEAN_AND_MEAN  /* don't include winsock.h */
+#include <windows.h>
+#define gettimeofday my_gettimeofday
+
+#ifdef _MSC_VER
+#  define UI64(x) x##ui64
+#else
+#  define UI64(x) x##ull
+#endif
+
+typedef long suseconds_t;
+
+#if (!defined __MINGW64__) && (!defined __MINGW32__)
+struct timeval {
+  time_t tv_sec;
+  suseconds_t tv_usec;
+};
+#endif
+
+/*
+ * Polyfill for gettimeofday on Windows platforms that may not have it (e.g., older MSVC).
+ * Retrieves the current system time as FILETIME, converts it to Unix epoch,
+ * and then splits it into seconds and microseconds.
+ * The timezone argument (tz) is not supported.
+ */
+static int
+gettimeofday(struct timeval *tv, void *tz)
+{
+  if (tz) {
+    mrb_assert(0);  /* timezone is not supported */
+  }
+  if (tv) {
+    union {
+      FILETIME ft;
+      unsigned __int64 u64;
+    } t;
+    GetSystemTimeAsFileTime(&t.ft);   /* 100 ns intervals since Windows epoch */
+    t.u64 -= WINDOWS_EPOCH_BIAS_USEC;  /* Unix epoch bias */
+    t.u64 /= HUNDRED_NS_PER_USEC;      /* to microseconds */
+    tv->tv_sec = (time_t)(t.u64 / USECS_PER_SEC);
+    tv->tv_usec = t.u64 % USECS_PER_SEC;
+  }
+  return 0;
+}
+
+#elif !defined(NO_GETTIMEOFDAY)
+/* Non-Windows platforms use standard sys/time.h */
+#include <sys/time.h>
+#endif
+#ifdef NO_GMTIME_R
+#define gmtime_r(t,r) gmtime(t)
+#define localtime_r(t,r) localtime(t)
+#endif
+
+/*
+ * USE_SYSTEM_TIMEGM: If defined, the system's `timegm` is used.
+ * Otherwise, a custom implementation `my_timgm` is used.
+ * `timegm` converts a `struct tm` (broken-down time) in UTC to a `time_t` (seconds since epoch).
+ * This is the reverse of `gmtime_r`.
+ */
+#ifndef USE_SYSTEM_TIMEGM
+#define timegm my_timgm
+
+/* Helper function to check for leap years. */
+static unsigned int
+is_leapyear(unsigned int y)
+{
+  return (y % LEAP_YEAR_DIVISOR) == 0 && ((y % LEAP_YEAR_NON_DIVISOR_CENTURY) != 0 || (y % LEAP_YEAR_DIVISOR_QUAD_CENTURY) == 0);
+}
+
+static time_t
+timegm(struct tm *tm)
+{
+  static const unsigned int ndays[2][MONTHS_PER_YEAR] = {
+    {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}, /* Non-leap year */
+    {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}  /* Leap year */
+  };
+  time_t r = 0; /* Accumulator for seconds since epoch */
+  int i;
+  /* Get a pointer to the array of days in each month for the given year (leap or non-leap) */
+  unsigned int *nday = (unsigned int*) ndays[is_leapyear(tm->tm_year+TM_YEAR_BASE)];
+
+  /* Calculate seconds from years since epoch */
+  if (tm->tm_year >= EPOCH_YEAR_OFFSET) { /* Years from 1970 up to tm_year */
+    for (i = EPOCH_YEAR_OFFSET; i < tm->tm_year; ++i)
+      r += is_leapyear(i+TM_YEAR_BASE) ? (DAYS_PER_LEAP_YEAR*HOURS_PER_DAY*SECS_PER_MIN*MINS_PER_HOUR) : (DAYS_PER_YEAR*HOURS_PER_DAY*SECS_PER_MIN*MINS_PER_HOUR);
+  }
+  else { /* Years before 1970 down to tm_year */
+    for (i = tm->tm_year; i < EPOCH_YEAR_OFFSET; ++i)
+      r -= is_leapyear(i+TM_YEAR_BASE) ? (DAYS_PER_LEAP_YEAR*HOURS_PER_DAY*SECS_PER_MIN*MINS_PER_HOUR) : (DAYS_PER_YEAR*HOURS_PER_DAY*SECS_PER_MIN*MINS_PER_HOUR);
+  }
+  /* Add seconds from months in the current year */
+  for (i = 0; i < tm->tm_mon; ++i)
+    r += nday[i] * HOURS_PER_DAY * SECS_PER_MIN * MINS_PER_HOUR;
+  /* Add seconds from days in the current month */
+  r += (tm->tm_mday - 1) * HOURS_PER_DAY * SECS_PER_MIN * MINS_PER_HOUR;
+  /* Add seconds from hours, minutes, and seconds in the current day */
+  r += tm->tm_hour * SECS_PER_MIN * MINS_PER_HOUR;
+  r += tm->tm_min * SECS_PER_MIN;
+  r += tm->tm_sec;
+  return r;
+}
+#endif
+
+/* Since we are limited to using ISO C99, this implementation is based
+* on time_t. That means the resolution of time is only precise to the
+* second level. Also, there are only 2 timezones, namely UTC and LOCAL.
+*/
+
+#ifndef MRB_NO_STDIO
+static const char mon_names[MONTHS_PER_YEAR][4] = {
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+};
+
+static const char wday_names[7][4] = { /* Consider defining DAYS_PER_WEEK = 7 if used elsewhere */
+  "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat",
+};
+#endif
+
+struct mrb_time {
+  time_t              sec;      /* Seconds since the Epoch */
+  time_t              nsec;     /* Nanosecond fraction of the second (0-999999999) */
+  enum mrb_timezone   timezone; /* Timezone setting (MRB_TIMEZONE_UTC or MRB_TIMEZONE_LOCAL) */
+  struct tm           datetime; /* Cache for broken-down time based on sec, nsec, and timezone. Updated by time_update_datetime. */
+};
+
+static const struct mrb_data_type time_type = { "Time", mrb_free }; /* mrb_free is the standard C free() */
+
+#define MRB_TIME_T_UINT (~(time_t)0 > 0)
+#define MRB_TIME_MIN (                                                      \
+  MRB_TIME_T_UINT ? 0 :                                                     \
+                    (sizeof(time_t) <= 4 ? INT32_MIN : INT64_MIN)           \
+)
+#define MRB_TIME_MAX (time_t)(                                              \
+  MRB_TIME_T_UINT ? (sizeof(time_t) <= 4 ? UINT32_MAX : UINT64_MAX) :       \
+                    (sizeof(time_t) <= 4 ? INT32_MAX : INT64_MAX)           \
+)
+
+/*
+ * Checks if a time_t value `v` can be represented as an mrb_int without overflow or precision loss.
+ * This is important because mruby integers (mrb_int) might be smaller than time_t on some platforms.
+ * - If mrb_int can fully encompass the range of time_t, it's always TRUE.
+ * - Otherwise, it checks if `v` falls within the representable range of mrb_int.
+ * - Considers if time_t is unsigned (MRB_TIME_T_UINT).
+ */
+static mrb_bool
+fixable_time_t_p(time_t v)
+{
+  if (MRB_INT_MIN <= MRB_TIME_MIN && MRB_TIME_MAX <= MRB_INT_MAX) return TRUE;
+  if (v > (time_t)MRB_INT_MAX) return FALSE;
+  if (MRB_TIME_T_UINT) return TRUE;
+  if (MRB_INT_MIN > (mrb_int)v) return FALSE;
+  return TRUE;
+}
+
+static void
+time_out_of_range(mrb_state *mrb, mrb_value obj)
+{
+  mrb_raisef(mrb, E_RANGE_ERROR, "%v out of Time range", obj);
+}
+
+static mrb_noreturn void
+time_uninitialized(mrb_state *mrb)
+{
+  mrb_raise(mrb, E_ARGUMENT_ERROR, "uninitialized Time");
+}
+
+
+#ifndef MRB_NO_FLOAT
+static time_t
+mrb_time_t_from_float(mrb_state *mrb, mrb_value obj, time_t *usec)
+{
+  time_t t;
+  mrb_float f = mrb_float(obj);
+
+  mrb_check_num_exact(mrb, f);
+  if (f >= ((mrb_float)MRB_TIME_MAX-1.0) || f < ((mrb_float)MRB_TIME_MIN+1.0)) {
+    time_out_of_range(mrb, obj);
+  }
+
+  if (usec) {
+    double tt = floor(f);
+    if (!isfinite(tt)) time_out_of_range(mrb, obj);
+    t = (time_t)tt;
+    *usec = (time_t)trunc((f - tt) * USECS_PER_SEC_F);
+  }
+  else {
+    double tt = round(f);
+    if (!isfinite(tt)) time_out_of_range(mrb, obj);
+    t = (time_t)tt;
+  }
+  return t;
+}
+#endif /* MRB_NO_FLOAT */
+
+static time_t
+mrb_time_t_from_integer(mrb_state *mrb, mrb_value obj, time_t *usec)
+{
+  time_t t;
+  mrb_int i = mrb_integer(obj);
+
+  if ((MRB_INT_MAX > MRB_TIME_MAX && i > 0 && (time_t)i > MRB_TIME_MAX) ||
+      (0 > MRB_TIME_MIN && MRB_TIME_MIN > MRB_INT_MIN && MRB_TIME_MIN > i)) {
+    time_out_of_range(mrb, obj);
+  }
+
+  t = (time_t)i;
+  if (usec) { *usec = 0; }
+  return t;
+}
+
+#ifdef MRB_USE_BIGINT
+static time_t
+mrb_time_t_from_bigint(mrb_state *mrb, mrb_value obj, time_t *usec)
+{
+  time_t t;
+  if (sizeof(time_t) > sizeof(mrb_int)) {
+    if (MRB_TIME_T_UINT) {
+      t = (time_t)mrb_bint_as_uint64(mrb, obj);
+    }
+    else {
+      t = (time_t)mrb_bint_as_int64(mrb, obj);
+    }
+    if (usec) { *usec = 0; }
+  }
+  else {
+    mrb_int i = mrb_bint_as_int(mrb, obj);
+    obj = mrb_int_value(mrb, i);
+    /* Call the integer handler for the converted value */
+    t = mrb_time_t_from_integer(mrb, obj, usec);
+  }
+  return t;
+}
+#endif  /* MRB_USE_BIGINT */
+
+static time_t
+mrb_to_time_t(mrb_state *mrb, mrb_value obj, time_t *usec)
+{
+  switch (mrb_type(obj)) {
+#ifndef MRB_NO_FLOAT
+    case MRB_TT_FLOAT:
+      return mrb_time_t_from_float(mrb, obj, usec);
+#endif /* MRB_NO_FLOAT */
+
+#ifdef MRB_USE_BIGINT
+    case MRB_TT_BIGINT:
+      return mrb_time_t_from_bigint(mrb, obj, usec);
+#endif  /* MRB_USE_BIGINT */
+
+    case MRB_TT_INTEGER:
+      return mrb_time_t_from_integer(mrb, obj, usec);
+
+    default:
+      mrb_raisef(mrb, E_TYPE_ERROR, "cannot convert %Y to time", obj);
+      return 0; /* Should not reach here */
+  }
+}
+
+/*
+ * Converts a time_t value `t` into an appropriate mruby numeric value.
+ * - If `t` fits in mrb_int (checked by fixable_time_t_p), returns an mrb_int_value.
+ * - Otherwise, if MRB_USE_BIGINT is defined, returns a BigInt.
+ * - Otherwise, if MRB_NO_FLOAT is not defined, returns a Float.
+ * - Otherwise, raises an ArgumentError if the time value is too large to represent.
+ */
+static mrb_value
+time_value_from_time_t(mrb_state *mrb, time_t t)
+{
+  if (!fixable_time_t_p(t)) {
+#if defined(MRB_USE_BIGINT)
+    if (MRB_TIME_T_UINT) {
+      return mrb_bint_new_uint64(mrb, (uint64_t)t);
+    }
+    else {
+      return mrb_bint_new_int64(mrb, (int64_t)t);
+    }
+#elif !defined(MRB_NO_FLOAT)
+    return mrb_float_value(mrb, (mrb_float)t);
+#else
+    mrb_raise(mrb, E_RANGE_ERROR, "Time out of range");
+#endif
+  }
+  return mrb_int_value(mrb, (mrb_int)t);
+}
+
+/** Updates the datetime of a mrb_time based on it's timezone and
+    seconds setting. Returns self on success, NULL of failure.
+    if `dealloc` is set `true`, it frees `self` on error. */
+static struct mrb_time*
+time_update_datetime(mrb_state *mrb, struct mrb_time *self, int dealloc)
+{
+  time_t t = self->sec;
+  struct tm *aid;
+
+  if (self->timezone == MRB_TIMEZONE_UTC) {
+    aid = gmtime_r(&t, &self->datetime);
+  }
+  else {
+    aid = localtime_r(&t, &self->datetime);
+  }
+  if (!aid) {
+    if (dealloc) mrb_free(mrb, self);
+    time_out_of_range(mrb, time_value_from_time_t(mrb, t));
+    /* not reached */
+    return NULL;
+  }
+#ifdef NO_GMTIME_R
+  /*
+   * If reentrant gmtime_r/localtime_r are not available (NO_GMTIME_R is defined),
+   * standard gmtime/localtime are used. These functions often return a pointer
+   * to a static internal buffer. To avoid this buffer being overwritten by subsequent
+   * calls, the data pointed to by `aid` must be copied into `self->datetime`.
+   */
+  self->datetime = *aid; /* copy data from static buffer */
+#endif
+
+  return self;
+}
+
+static mrb_value
+time_wrap(mrb_state *mrb, struct RClass *tc, struct mrb_time *tm)
+{
+  return mrb_obj_value(Data_Wrap_Struct(mrb, tc, &time_type, tm));
+}
+
+/* Allocates a mrb_time object and initializes it. */
+static struct mrb_time*
+time_alloc_time(mrb_state *mrb, time_t sec, time_t nsec, enum mrb_timezone timezone)
+{
+  struct mrb_time *time_obj = (struct mrb_time*)mrb_malloc(mrb, sizeof(struct mrb_time));
+  time_obj->sec  = sec;
+  time_obj->nsec = nsec;
+
+  /* Normalize seconds and nanoseconds. */
+  /* This is only necessary if time_t is signed and nsec is negative. */
+  if (!MRB_TIME_T_UINT && time_obj->nsec < 0) {
+    /*
+     * If nsec is negative, adjust seconds downwards.
+     * NDIV calculates division rounded towards negative infinity.
+     * For example, NDIV(-1, 1000000000) is -1, so 1 second is subtracted.
+     */
+    long sec_adjustment = (long)NDIV(time_obj->nsec, 1000000000L);
+    time_obj->nsec -= sec_adjustment * 1000000000L; /* Becomes positive or zero */
+    time_obj->sec  += sec_adjustment;
+  }
+  /* Handle positive nanosecond overflow. */
+  else if (time_obj->nsec >= 1000000000L) {
+    /* If nsec is 1000000000 or more, adjust seconds upwards. */
+    long sec_adjustment = (long)(time_obj->nsec / 1000000000L);
+    time_obj->nsec -= sec_adjustment * 1000000000L; /* Reduce to < 1000000000 */
+    time_obj->sec  += sec_adjustment;
+  }
+  time_obj->timezone = timezone;
+  /* Update the datetime struct; this also handles potential deallocation on error. */
+  time_update_datetime(mrb, time_obj, TRUE);
+
+  return time_obj;
+}
+
+/*
+ * Allocates and initializes an mrb_time structure from mruby values for seconds and microseconds.
+ * It first converts the mruby values to time_t using mrb_to_time_t,
+ * then calls time_alloc_time to perform the actual allocation and normalization.
+ */
+static struct mrb_time*
+time_alloc(mrb_state *mrb, mrb_value sec, mrb_value usec, enum mrb_timezone timezone)
+{
+  time_t tsec, tusec; /* Variables to hold converted seconds and microseconds */
+  time_t nsec;
+
+  tsec = mrb_to_time_t(mrb, sec, &tusec);
+  tusec += mrb_to_time_t(mrb, usec, NULL);
+
+  /* Normalize microseconds to avoid overflow when converting to nanoseconds */
+  if (tusec >= USECS_PER_SEC || tusec <= -USECS_PER_SEC) {
+    time_t sec_adjustment = tusec / USECS_PER_SEC;
+    tusec -= sec_adjustment * USECS_PER_SEC;
+    tsec += sec_adjustment;
+  }
+
+  nsec = tusec * NSECS_PER_USEC;
+  return time_alloc_time(mrb, tsec, nsec, timezone);
+}
+
+/*
+ * Creates a new Time object from C-native time_t seconds and microseconds.
+ * This is a lower-level constructor compared to time_make.
+ */
+static mrb_value
+time_make_time(mrb_state *mrb, struct RClass *c, time_t sec, time_t usec, enum mrb_timezone timezone)
+{
+  return time_wrap(mrb, c, time_alloc_time(mrb, sec, usec, timezone));
+}
+
+/*
+ * Creates a new Time object from mruby values representing seconds and microseconds.
+ * This is a higher-level constructor that handles mruby type conversions.
+ */
+static mrb_value
+time_make(mrb_state *mrb, struct RClass *c, mrb_value sec, mrb_value usec, enum mrb_timezone timezone)
+{
+  return time_wrap(mrb, c, time_alloc(mrb, sec, usec, timezone));
+}
+
+/*
+ * Retrieves the current system time and creates a new mrb_time object.
+ * It uses different strategies based on platform capabilities:
+ * 1. timespec_get (C11 standard, if TIME_UTC is defined)
+ * 2. clock_gettime (POSIX standard, if USE_CLOCK_GETTIME is defined)
+ * 3. gettimeofday (Commonly available POSIX function, or our polyfill on Windows)
+ * 4. time(NULL) (Standard C, second precision only; microseconds are faked if called rapidly)
+ * The new Time object is initialized to the local timezone.
+ */
+static struct mrb_time*
+current_mrb_time(mrb_state *mrb)
+{
+  struct mrb_time tmzero = {0}; /* Used to initialize the new mrb_time struct */
+  time_t sec, nsec;
+
+#if defined(TIME_UTC) && !defined(__ANDROID__)
+  {
+    struct timespec ts;
+    timespec_get(&ts, TIME_UTC);
+    sec = ts.tv_sec;
+    nsec = ts.tv_nsec;  /* Full nanosecond precision preserved */
+  }
+#elif defined(USE_CLOCK_GETTIME)
+  {
+    struct timespec ts;
+    clock_gettime(CLOCK_REALTIME, &ts);
+    sec = ts.tv_sec;
+    nsec = ts.tv_nsec;  /* Full nanosecond precision preserved */
+  }
+#elif defined(NO_GETTIMEOFDAY)
+  {
+    static time_t last_sec = 0, last_usec = 0;
+
+    sec = time(NULL);
+    if (sec != last_sec) { /* Time has advanced by at least one second */
+      last_sec = sec;
+      last_usec = 0;
+    }
+    else { /* Called multiple times within the same second */
+      /* Add 1 usec to differentiate two Time objects created in rapid succession.
+       * This is a simple way to ensure distinctness when second-level precision is the best available.
+       * Note: This might lead to microsecond values that don't reflect actual time but ensure uniqueness.
+       */
+      last_usec += 1;
+    }
+    nsec = last_usec * NSECS_PER_USEC;  /* Convert fake microseconds to nanoseconds */
+  }
+#else
+  {
+    struct timeval tv;
+
+    gettimeofday(&tv, NULL);
+    sec = tv.tv_sec;
+    nsec = tv.tv_usec * NSECS_PER_USEC;  /* Convert microseconds to nanoseconds */
+  }
+#endif
+
+  struct mrb_time *tm = (struct mrb_time*)mrb_malloc(mrb, sizeof(*tm));
+  *tm = tmzero;
+  tm->sec = sec; tm->nsec = nsec;
+  tm->timezone = MRB_TIMEZONE_LOCAL;
+  time_update_datetime(mrb, tm, TRUE);
+
+  return tm;
+}
+
+/*
+ * call-seq:
+ *   Time.now -> time
+ *
+ * Returns a new Time object representing the current system time.
+ * The time is created in the local timezone.
+ *
+ *   Time.now  #=> 2023-12-25 10:30:45 +0900
+ */
+static mrb_value
+time_now(mrb_state *mrb, mrb_value self)
+{
+  return time_wrap(mrb, mrb_class_ptr(self), current_mrb_time(mrb));
+}
+
+MRB_API mrb_value
+mrb_time_at(mrb_state *mrb, time_t sec, time_t usec, enum mrb_timezone zone)
+{
+  time_t nsec;
+
+  /* Normalize microseconds to avoid overflow when converting to nanoseconds */
+  if (usec >= USECS_PER_SEC || usec <= -USECS_PER_SEC) {
+    time_t sec_adjustment = usec / USECS_PER_SEC;
+    usec -= sec_adjustment * USECS_PER_SEC;
+    sec += sec_adjustment;
+  }
+
+  nsec = usec * NSECS_PER_USEC;
+  return time_make_time(mrb, mrb_class_get_id(mrb, MRB_SYM(Time)), sec, nsec, zone);
+}
+
+/*
+ * call-seq:
+ *   Time.at(seconds)                -> time
+ *   Time.at(seconds, microseconds)  -> time
+ *
+ * Creates a new Time object representing the specified number of seconds
+ * since the Unix epoch (1970-01-01 00:00:00 UTC). The optional second
+ * argument specifies additional microseconds.
+ *
+ *   Time.at(0)           #=> 1970-01-01 09:00:00 +0900
+ *   Time.at(1000000000)  #=> 2001-09-09 10:46:40 +0900
+ *   Time.at(1.5)         #=> 1970-01-01 09:00:01 +0900 (with 500000 usec)
+ *   Time.at(0, 500000)   #=> 1970-01-01 09:00:00 +0900 (with 500000 usec)
+ */
+static mrb_value
+time_at_m(mrb_state *mrb, mrb_value self)
+{
+  mrb_value sec;
+  mrb_value usec = mrb_fixnum_value(0);
+
+  mrb_get_args(mrb, "o|o", &sec, &usec);
+
+  return time_make(mrb, mrb_class_ptr(self), sec, usec, MRB_TIMEZONE_LOCAL);
+}
+
+static struct mrb_time*
+time_mktime(mrb_state *mrb, mrb_int ayear, mrb_int amonth, mrb_int aday,
+  mrb_int ahour, mrb_int amin, mrb_int asec, mrb_int ausec,
+  enum mrb_timezone timezone)
+{
+  struct tm nowtime = { 0 };
+
+#if MRB_INT_MAX > INT_MAX
+#define OUTINT(x) (((MRB_TIME_T_UINT ? 0 : INT_MIN) > (x)) || (x) > INT_MAX - TM_YEAR_BASE)
+#else
+#define OUTINT(x) 0
+#endif
+
+  /* Check for underflow before adjusting year */
+  if (ayear < MRB_INT_MIN + TM_YEAR_BASE)
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "argument out of range");
+
+  /* Adjust year to be relative to TM_YEAR_BASE (1900) for struct tm */
+  ayear -= TM_YEAR_BASE;
+
+  /* Validate arguments: year (after adjustment), month, day, hour, minute, second.
+   * This checks for valid ranges for each component.
+   * For hour, it allows 24 only if minutes and seconds are zero (midnight).
+   * For second, it allows up to 60 to accommodate leap seconds.
+   */
+  if (OUTINT(ayear) ||
+      amonth  < 1 || amonth  > MONTHS_PER_YEAR ||
+      aday    < 1 || aday    > 31 || /* Max days in a month, could be more specific but 31 is a safe upper bound for validation */
+      ahour   < 0 || ahour   > HOURS_PER_DAY ||
+      (ahour == HOURS_PER_DAY && (amin > 0 || asec > 0)) || /* Allow 24:00:00 */
+      amin    < 0 || amin    > (MINS_PER_HOUR -1) ||
+      asec    < 0 || asec    > SECS_PER_MIN) /* tm_sec can be 60 for leap seconds */
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "argument out of range");
+
+  nowtime.tm_year  = (int)ayear;
+  nowtime.tm_mon   = (int)(amonth - 1); /* tm_mon is 0-11 */
+  nowtime.tm_mday  = (int)aday;
+  nowtime.tm_hour  = (int)ahour;
+  nowtime.tm_min   = (int)amin;
+  nowtime.tm_sec   = (int)asec;
+  nowtime.tm_isdst = -1;
+
+  time_t (*mk)(struct tm*);
+  if (timezone == MRB_TIMEZONE_UTC) {
+    mk = timegm;
+  }
+  else {
+    mk = mktime;
+  }
+
+  time_t nowsecs = (*mk)(&nowtime);
+  /*
+   * Handle mktime/timegm failure (returns -1):
+   * This could mean either:
+   * 1. Invalid date/time arguments, OR
+   * 2. Valid time exactly one second before Unix epoch (1969-12-31 23:59:59)
+   *
+   * To distinguish: increment seconds and test again.
+   * If result is 0 (epoch), original was valid epoch-1.
+   * Otherwise, original arguments were invalid.
+   */
+  if (nowsecs == (time_t)-1) {
+    struct tm test_tm = nowtime;
+    test_tm.tm_sec += 1;
+    if ((*mk)(&test_tm) != 0) {
+      mrb_raise(mrb, E_ARGUMENT_ERROR, "invalid time");
+    }
+    /* Original time was valid epoch-1, keep nowsecs = -1 */
+  }
+
+  return time_alloc_time(mrb, nowsecs, ausec * NSECS_PER_USEC, timezone);
+}
+
+/*
+ * call-seq:
+ *   Time.gm(year, month = 1, day = 1, hour = 0, min = 0, sec = 0, usec = 0)  -> time
+ *   Time.utc(year, month = 1, day = 1, hour = 0, min = 0, sec = 0, usec = 0) -> time
+ *
+ * Creates a new Time object representing the specified date and time in UTC.
+ * All arguments except year are optional and default to the minimum value.
+ *
+ *   Time.gm(2023)                    #=> 2023-01-01 00:00:00 UTC
+ *   Time.gm(2023, 12, 25)            #=> 2023-12-25 00:00:00 UTC
+ *   Time.gm(2023, 12, 25, 10, 30)    #=> 2023-12-25 10:30:00 UTC
+ *   Time.utc(2023, 12, 25, 10, 30, 45) #=> 2023-12-25 10:30:45 UTC
+ */
+static mrb_value
+time_gm(mrb_state *mrb, mrb_value self)
+{
+  mrb_int ayear = 0, amonth = 1, aday = 1, ahour = 0, amin = 0, asec = 0, ausec = 0;
+
+  mrb_get_args(mrb, "i|iiiiii",
+                &ayear, &amonth, &aday, &ahour, &amin, &asec, &ausec);
+  return time_wrap(mrb, mrb_class_ptr(self),
+          time_mktime(mrb, ayear, amonth, aday, ahour, amin, asec, ausec, MRB_TIMEZONE_UTC));
+}
+
+
+/*
+ * call-seq:
+ *   Time.local(year, month = 1, day = 1, hour = 0, min = 0, sec = 0, usec = 0) -> time
+ *   Time.mktime(year, month = 1, day = 1, hour = 0, min = 0, sec = 0, usec = 0) -> time
+ *
+ * Creates a new Time object representing the specified date and time in the
+ * local timezone. All arguments except year are optional and default to
+ * the minimum value.
+ *
+ *   Time.local(2023)                     #=> 2023-01-01 00:00:00 +0900
+ *   Time.local(2023, 12, 25)             #=> 2023-12-25 00:00:00 +0900
+ *   Time.local(2023, 12, 25, 10, 30)     #=> 2023-12-25 10:30:00 +0900
+ *   Time.mktime(2023, 12, 25, 10, 30, 45) #=> 2023-12-25 10:30:45 +0900
+ */
+static mrb_value
+time_local(mrb_state *mrb, mrb_value self)
+{
+  mrb_int ayear = 0, amonth = 1, aday = 1, ahour = 0, amin = 0, asec = 0, ausec = 0;
+
+  mrb_get_args(mrb, "i|iiiiii",
+                &ayear, &amonth, &aday, &ahour, &amin, &asec, &ausec);
+  return time_wrap(mrb, mrb_class_ptr(self),
+          time_mktime(mrb, ayear, amonth, aday, ahour, amin, asec, ausec, MRB_TIMEZONE_LOCAL));
+}
+
+static struct mrb_time*
+time_get_ptr(mrb_state *mrb, mrb_value time)
+{
+  struct mrb_time *tm = DATA_GET_PTR(mrb, time, &time_type, struct mrb_time);
+  if (!tm) {
+    time_uninitialized(mrb);
+  }
+  return tm;
+}
+
+MRB_API struct tm*
+mrb_time_get_tm(mrb_state *mrb, mrb_value time)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, time);
+  time_update_datetime(mrb, tm, FALSE);
+  return &tm->datetime;
+}
+
+/*
+ * call-seq:
+ *   time == other_time -> true or false
+ *   time.eql?(other_time) -> true or false
+ *
+ * Returns true if the two Time objects represent the same moment in time.
+ * Comparison is done at microsecond precision.
+ *
+ *   t1 = Time.at(1000000000)
+ *   t2 = Time.at(1000000000)
+ *   t1 == t2  #=> true
+ *   t1.eql?(t2)  #=> true
+ */
+static mrb_value
+time_eq(mrb_state *mrb, mrb_value self)
+{
+  mrb_value other = mrb_get_arg1(mrb);
+  struct mrb_time *tm1 = DATA_GET_PTR(mrb, self, &time_type, struct mrb_time);
+  struct mrb_time *tm2 = DATA_CHECK_GET_PTR(mrb, other, &time_type, struct mrb_time);
+  mrb_bool eq_p = tm1 && tm2 && tm1->sec == tm2->sec && tm1->nsec == tm2->nsec;
+
+  return mrb_bool_value(eq_p);
+}
+
+/*
+ * call-seq:
+ *   time <=> other_time -> -1, 0, 1, or nil
+ *
+ * Compares two Time objects. Returns -1 if time is earlier than other_time,
+ * 0 if they are equal, 1 if time is later than other_time, or nil if
+ * other_time is not a Time object.
+ *
+ *   t1 = Time.at(1000000000)
+ *   t2 = Time.at(1000000001)
+ *   t1 <=> t2  #=> -1
+ *   t2 <=> t1  #=> 1
+ *   t1 <=> t1  #=> 0
+ */
+static mrb_value
+time_cmp(mrb_state *mrb, mrb_value self)
+{
+  mrb_value other = mrb_get_arg1(mrb);
+  struct mrb_time *tm1 = DATA_GET_PTR(mrb, self, &time_type, struct mrb_time);
+  struct mrb_time *tm2 = DATA_CHECK_GET_PTR(mrb, other, &time_type, struct mrb_time);
+
+  if (!tm1 || !tm2) return mrb_nil_value();
+  if (tm1->sec > tm2->sec) {
+    return mrb_fixnum_value(1);
+  }
+  else if (tm1->sec < tm2->sec) {
+    return mrb_fixnum_value(-1);
+  }
+  /* tm1->sec == tm2->sec */
+  if (tm1->nsec > tm2->nsec) {
+    return mrb_fixnum_value(1);
+  }
+  else if (tm1->nsec < tm2->nsec) {
+    return mrb_fixnum_value(-1);
+  }
+  return mrb_fixnum_value(0);
+}
+
+static mrb_noreturn void
+int_overflow(mrb_state *mrb, const char *reason)
+{
+  mrb_raisef(mrb, E_RANGE_ERROR, "Time out of range in %s", reason);
+}
+
+/*
+ * call-seq:
+ *   time + numeric -> time
+ *
+ * Returns a new Time object representing time + numeric seconds.
+ * The numeric can be an Integer, Float, or other numeric type.
+ *
+ *   t = Time.at(1000000000)
+ *   t + 1       #=> 2001-09-09 10:46:41 +0900
+ *   t + 0.5     #=> 2001-09-09 10:46:40 +0900 (with 500000 usec)
+ *   t + 3600    #=> 2001-09-09 11:46:40 +0900 (one hour later)
+ */
+static mrb_value
+time_plus(mrb_state *mrb, mrb_value self)
+{
+  mrb_value o = mrb_get_arg1(mrb);
+  time_t sec, usec;
+
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  sec = mrb_to_time_t(mrb, o, &usec);
+#ifdef MRB_HAVE_TYPE_GENERIC_CHECKED_ARITHMETIC_BUILTINS
+  /*
+   * Add seconds and handle potential overflow.
+   * If __builtin_add_overflow is available (GCC/Clang extension), use it for safe addition.
+   * Otherwise, perform manual overflow checks before addition.
+   */
+  if (__builtin_add_overflow(tm->sec, sec, &sec)) { /* sec result is stored back in sec */
+    int_overflow(mrb, "addition");
+  }
+#else
+  if (sec >= 0) { /* Adding a positive number */
+    if (tm->sec > MRB_TIME_MAX - sec) { /* Check for positive overflow */
+      int_overflow(mrb, "addition");
+    }
+  }
+  else { /* Adding a negative number (effectively subtraction) */
+    if (tm->sec < MRB_TIME_MIN - sec) { /* Check for negative overflow */
+      int_overflow(mrb, "addition");
+    }
+  }
+  sec = tm->sec + sec; /* Perform the addition */
+#endif
+  return time_make_time(mrb, mrb_obj_class(mrb, self), sec, tm->nsec + usec * NSECS_PER_USEC, tm->timezone);
+}
+
+/*
+ * call-seq:
+ *   time - other_time -> float
+ *   time - numeric    -> time
+ *
+ * If other_time is a Time object, returns the difference in seconds as a Float.
+ * If numeric is given, returns a new Time object representing time - numeric seconds.
+ *
+ *   t1 = Time.at(1000000000)
+ *   t2 = Time.at(1000000001)
+ *   t2 - t1     #=> 1.0
+ *   t1 - 1      #=> 2001-09-09 10:46:39 +0900
+ *   t1 - 0.5    #=> 2001-09-09 10:46:39 +0900 (with 500000 usec)
+ */
+static mrb_value
+time_minus(mrb_state *mrb, mrb_value self)
+{
+  mrb_value other = mrb_get_arg1(mrb);
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  struct mrb_time *tm2 = DATA_CHECK_GET_PTR(mrb, other, &time_type, struct mrb_time);
+
+  if (tm2) {
+#ifndef MRB_NO_FLOAT
+    mrb_float f;
+    f = (mrb_float)(tm->sec - tm2->sec)
+      + (mrb_float)(tm->nsec - tm2->nsec) / 1.0e9;
+    return mrb_float_value(mrb, f);
+#else
+    mrb_int f = tm->sec - tm2->sec;
+    if (tm->nsec < tm2->nsec) f--;
+    return mrb_int_value(mrb, f);
+#endif
+  }
+  else {
+    time_t sec, usec;
+    sec = mrb_to_time_t(mrb, other, &usec);
+#ifdef MRB_HAVE_TYPE_GENERIC_CHECKED_ARITHMETIC_BUILTINS
+  /*
+   * Subtract seconds and handle potential overflow.
+   * If __builtin_sub_overflow is available, use it.
+   * Otherwise, perform manual overflow checks. Note that `sec` here is the subtrahend.
+   */
+    if (__builtin_sub_overflow(tm->sec, sec, &sec)) { /* sec result is stored back in sec */
+        int_overflow(mrb, "subtraction");
+      }
+#else
+    if (sec >= 0) { /* Subtracting a positive number */
+      if (tm->sec < MRB_TIME_MIN + sec) { /* Check for negative overflow */
+        int_overflow(mrb, "subtraction");
+      }
+    }
+    else { /* Subtracting a negative number (effectively addition) */
+      if (tm->sec > MRB_TIME_MAX + sec) { /* Check for positive overflow */
+        int_overflow(mrb, "subtraction");
+      }
+      }
+    sec = tm->sec - sec; /* Perform the subtraction */
+#endif
+    return time_make_time(mrb, mrb_obj_class(mrb, self), sec, tm->nsec - usec * NSECS_PER_USEC, tm->timezone);
+  }
+}
+
+/*
+ * call-seq:
+ *   time.wday -> integer
+ *
+ * Returns the day of the week (0-6) of the time, where Sunday is 0.
+ *
+ *   Time.local(2023, 12, 25).wday  #=> 1 (Monday)
+ *   Time.local(2023, 12, 24).wday  #=> 0 (Sunday)
+ *   Time.local(2023, 12, 30).wday  #=> 6 (Saturday)
+ */
+static mrb_value
+time_wday(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_fixnum_value(tm->datetime.tm_wday);
+}
+
+/*
+ * call-seq:
+ *   time.yday -> integer
+ *
+ * Returns the day of the year (1-366) of the time.
+ *
+ *   Time.local(2023, 1, 1).yday    #=> 1
+ *   Time.local(2023, 12, 31).yday  #=> 365
+ *   Time.local(2024, 12, 31).yday  #=> 366 (leap year)
+ */
+static mrb_value
+time_yday(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_fixnum_value(tm->datetime.tm_yday + 1);
+}
+
+/*
+ * call-seq:
+ *   time.year -> integer
+ *
+ * Returns the year of the time.
+ *
+ *   Time.local(2023, 12, 25).year  #=> 2023
+ *   Time.at(0).year                #=> 1970
+ */
+static mrb_value
+time_year(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_fixnum_value(tm->datetime.tm_year + TM_YEAR_BASE);
+}
+
+static size_t
+time_zonename(mrb_state *mrb, struct mrb_time *tm, char *buf, size_t len)
+{
+#ifdef MRB_TIME_WINDOWS_NO_STRFTIME_Z
+  /*
+   * On some Windows versions (specifically with MSC_VER < 1900, i.e., pre-VS2015, or MinGW),
+   * strftime's "%z" (timezone offset) specifier might not be available or reliable.
+   * This block manually calculates the UTC offset.
+   */
+  struct tm datetime = {0}; /* Temporary tm struct for strftime */
+  time_t utc_sec = timegm(&tm->datetime); /* Convert current datetime (interpreted as UTC) to time_t */
+  /* Calculate offset in minutes: difference between this UTC time_t and the stored local time_t */
+  int offset = abs((int)(utc_sec - tm->sec) / SECS_PER_MIN);
+  /* Copy actual date components for accurate timezone/DST calculation */
+  datetime.tm_year = tm->datetime.tm_year;
+  datetime.tm_mon = tm->datetime.tm_mon;
+  datetime.tm_mday = tm->datetime.tm_mday;
+  datetime.tm_hour = offset / MINS_PER_HOUR; /* Convert offset to hours and minutes */
+  datetime.tm_min = offset % MINS_PER_HOUR;
+  buf[0] = utc_sec < tm->sec ? '-' : '+'; /* Determine sign of the offset */
+  return strftime(buf+1, len-1, "%H%M", &datetime) + 1; /* Format as +HHMM or -HHMM */
+#else
+  /* On other systems, use strftime with "%z" to get the timezone offset */
+  return strftime(buf, len, "%z", &tm->datetime);
+#endif
+}
+
+/*
+ * call-seq:
+ *   time.zone -> string
+ *
+ * Returns the timezone name or offset of the time.
+ * For UTC times, returns "UTC". For local times, returns the
+ * timezone offset in the format "+HHMM" or "-HHMM".
+ *
+ *   Time.utc(2023, 12, 25).zone    #=> "UTC"
+ *   Time.local(2023, 12, 25).zone  #=> "+0900" (example for JST)
+ */
+static mrb_value
+time_zone(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  if (tm->timezone == MRB_TIMEZONE_UTC) {
+    return mrb_str_new_lit(mrb, "UTC");
+  }
+  char buf[64];
+  size_t len = time_zonename(mrb, tm, buf, sizeof(buf));
+  return mrb_str_new(mrb, buf, len);
+}
+
+/*
+ * call-seq:
+ *   time.asctime -> string
+ *   time.ctime   -> string
+ *
+ * Returns a string representation of the time in the classic Unix
+ * asctime format: "Day Mon DD HH:MM:SS YYYY".
+ *
+ *   Time.local(2023, 12, 25, 10, 30, 45).asctime  #=> "Mon Dec 25 10:30:45 2023"
+ *   Time.utc(2023, 1, 1, 0, 0, 0).ctime           #=> "Sun Jan  1 00:00:00 2023"
+ */
+static mrb_value
+time_asctime(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  struct tm *d = &tm->datetime;
+  int len;
+
+#if defined(MRB_NO_STDIO)
+# ifdef NO_ASCTIME_R
+  char *buf = asctime(d);
+# else
+  char buf[32], *s;
+  s = asctime_r(d, buf);
+# endif
+  len = strlen(buf)-1;       /* truncate the last newline */
+#else
+  char buf[32];
+
+  len = snprintf(buf, sizeof(buf), "%s %s %2d %02d:%02d:%02d %.4d",
+    wday_names[d->tm_wday], mon_names[d->tm_mon], d->tm_mday,
+    d->tm_hour, d->tm_min, d->tm_sec,
+    d->tm_year + TM_YEAR_BASE);
+#endif
+  return mrb_str_new(mrb, buf, len);
+}
+
+/*
+ * call-seq:
+ *   time.day  -> integer
+ *   time.mday -> integer
+ *
+ * Returns the day of the month (1-31) of the time.
+ *
+ *   Time.local(2023, 12, 25).day   #=> 25
+ *   Time.local(2023, 1, 1).mday    #=> 1
+ */
+static mrb_value
+time_day(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_fixnum_value(tm->datetime.tm_mday);
+}
+
+
+/*
+ * call-seq:
+ *   time.dst? -> true or false
+ *
+ * Returns true if daylight saving time is in effect for this time,
+ * false otherwise. Only meaningful for local times.
+ *
+ *   # Example depends on local timezone and DST rules
+ *   Time.local(2023, 7, 15).dst?   #=> true (summer in northern hemisphere)
+ *   Time.local(2023, 1, 15).dst?   #=> false (winter in northern hemisphere)
+ *   Time.utc(2023, 7, 15).dst?     #=> false (UTC has no DST)
+ */
+static mrb_value
+time_dst_p(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_bool_value(tm->datetime.tm_isdst);
+}
+
+/*
+ * call-seq:
+ *   time.getutc -> time
+ *   time.getgm  -> time
+ *
+ * Returns a new Time object representing the same moment in UTC timezone.
+ * The original time object is not modified.
+ *
+ *   t = Time.local(2023, 12, 25, 10, 30)  #=> 2023-12-25 10:30:00 +0900
+ *   t.getutc                              #=> 2023-12-25 01:30:00 UTC
+ *   t                                     #=> 2023-12-25 10:30:00 +0900 (unchanged)
+ */
+static mrb_value
+time_getutc(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  struct mrb_time *tm2 = (struct mrb_time*)mrb_malloc(mrb, sizeof(*tm));
+  *tm2 = *tm;
+  if (tm2->timezone != MRB_TIMEZONE_UTC) {
+    tm2->timezone = MRB_TIMEZONE_UTC;
+    time_update_datetime(mrb, tm2, TRUE);
+  }
+  return time_wrap(mrb, mrb_obj_class(mrb, self), tm2);
+}
+
+/*
+ * call-seq:
+ *   time.getlocal -> time
+ *
+ * Returns a new Time object representing the same moment in local timezone.
+ * The original time object is not modified.
+ *
+ *   t = Time.utc(2023, 12, 25, 1, 30)  #=> 2023-12-25 01:30:00 UTC
+ *   t.getlocal                         #=> 2023-12-25 10:30:00 +0900
+ *   t                                  #=> 2023-12-25 01:30:00 UTC (unchanged)
+ */
+static mrb_value
+time_getlocal(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  struct mrb_time *tm2 = (struct mrb_time*)mrb_malloc(mrb, sizeof(*tm));
+  *tm2 = *tm;
+  if (tm2->timezone != MRB_TIMEZONE_LOCAL) {
+    tm2->timezone = MRB_TIMEZONE_LOCAL;
+    time_update_datetime(mrb, tm2, TRUE);
+  }
+  return time_wrap(mrb, mrb_obj_class(mrb, self), tm2);
+}
+
+/*
+ * call-seq:
+ *   time.hour -> integer
+ *
+ * Returns the hour of the day (0-23) of the time.
+ *
+ *   Time.local(2023, 12, 25, 10, 30).hour  #=> 10
+ *   Time.local(2023, 12, 25, 0, 0).hour    #=> 0
+ *   Time.local(2023, 12, 25, 23, 59).hour  #=> 23
+ */
+static mrb_value
+time_hour(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_fixnum_value(tm->datetime.tm_hour);
+}
+
+/*
+ * call-seq:
+ *   Time.new                                                      -> time
+ *   Time.new(year, month = 1, day = 1, hour = 0, min = 0, sec = 0, usec = 0) -> time
+ *
+ * Creates a new Time object. With no arguments, creates a Time representing
+ * the current moment. With arguments, creates a Time representing the
+ * specified date and time in the local timezone.
+ *
+ *   Time.new                           #=> 2023-12-25 10:30:45 +0900 (current time)
+ *   Time.new(2023)                     #=> 2023-01-01 00:00:00 +0900
+ *   Time.new(2023, 12, 25)             #=> 2023-12-25 00:00:00 +0900
+ *   Time.new(2023, 12, 25, 10, 30, 45) #=> 2023-12-25 10:30:45 +0900
+ */
+static mrb_value
+time_init(mrb_state *mrb, mrb_value self)
+{
+  mrb_int ayear = 0, amonth = 1, aday = 1, ahour = 0,
+  amin = 0, asec = 0, ausec = 0;
+
+  mrb_int n = mrb_get_args(mrb, "|iiiiiii", /* year, month, day, hour, minute, second, microsecond (all optional) */
+                           &ayear, &amonth, &aday, &ahour, &amin, &asec, &ausec);
+  struct mrb_time *tm = (struct mrb_time*)DATA_PTR(self);
+
+  if (tm) { /* If Time object is being re-initialized (e.g. time_obj.send(:initialize, ...)) */
+    mrb_free(mrb, tm); /* Free existing data */
+  }
+  mrb_data_init(self, NULL, &time_type); /* Prepare for new data */
+
+  if (n == 0) { /* Time.new (no arguments) */
+    tm = current_mrb_time(mrb); /* Get current time */
+  }
+  else { /* Time.new(year, [mon, day, hour, min, sec, usec]) */
+    /* Create time from specified components in local timezone */
+    tm = time_mktime(mrb, ayear, amonth, aday, ahour, amin, asec, ausec, MRB_TIMEZONE_LOCAL);
+  }
+  mrb_data_init(self, tm, &time_type); /* Attach the new mrb_time struct to the mruby object */
+  return self;
+}
+
+/*
+ * call-seq:
+ *   time.initialize_copy(other_time) -> time
+ *
+ * Initializes this time object as a copy of other_time.
+ * This is a private method used internally by dup and clone.
+ *
+ *   t1 = Time.now
+ *   t2 = t1.dup  # calls initialize_copy internally
+ */
+static mrb_value
+time_init_copy(mrb_state *mrb, mrb_value copy)
+{
+  mrb_value src = mrb_get_arg1(mrb);
+
+  if (mrb_obj_equal(mrb, copy, src)) return copy;
+  if (!mrb_obj_is_instance_of(mrb, src, mrb_obj_class(mrb, copy))) {
+    mrb_raise(mrb, E_TYPE_ERROR, "wrong argument class");
+  }
+  struct mrb_time *t1 = (struct mrb_time*)DATA_PTR(copy);
+  struct mrb_time *t2 = (struct mrb_time*)DATA_PTR(src);
+
+  if (!t2) {
+    time_uninitialized(mrb);
+  }
+  if (!t1) {
+    t1 = (struct mrb_time*)mrb_malloc(mrb, sizeof(struct mrb_time));
+    mrb_data_init(copy, t1, &time_type);
+  }
+  *t1 = *t2;
+  return copy;
+}
+
+/*
+ * call-seq:
+ *   time.localtime -> time
+ *
+ * Converts the time to local timezone in place and returns self.
+ * The time value remains the same, but the timezone is changed to local.
+ *
+ *   t = Time.utc(2023, 12, 25, 1, 30)  #=> 2023-12-25 01:30:00 UTC
+ *   t.localtime                        #=> 2023-12-25 10:30:00 +0900
+ *   t                                  #=> 2023-12-25 10:30:00 +0900 (modified)
+ */
+static mrb_value
+time_localtime(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  tm->timezone = MRB_TIMEZONE_LOCAL;
+  time_update_datetime(mrb, tm, FALSE);
+  return self;
+}
+
+
+/*
+ * call-seq:
+ *   time.min -> integer
+ *
+ * Returns the minute of the hour (0-59) of the time.
+ *
+ *   Time.local(2023, 12, 25, 10, 30).min  #=> 30
+ *   Time.local(2023, 12, 25, 10, 0).min   #=> 0
+ *   Time.local(2023, 12, 25, 10, 59).min  #=> 59
+ */
+static mrb_value
+time_min(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_fixnum_value(tm->datetime.tm_min);
+}
+
+/*
+ * call-seq:
+ *   time.mon   -> integer
+ *   time.month -> integer
+ *
+ * Returns the month of the year (1-12) of the time.
+ *
+ *   Time.local(2023, 12, 25).mon    #=> 12
+ *   Time.local(2023, 1, 1).month    #=> 1
+ */
+static mrb_value
+time_mon(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_fixnum_value(tm->datetime.tm_mon + 1);
+}
+
+/*
+ * call-seq:
+ *   time.sec -> integer
+ *
+ * Returns the second of the minute (0-60) of the time.
+ * Note: 60 is possible for leap seconds.
+ *
+ *   Time.local(2023, 12, 25, 10, 30, 45).sec  #=> 45
+ *   Time.local(2023, 12, 25, 10, 30, 0).sec   #=> 0
+ *   Time.local(2023, 12, 25, 10, 30, 59).sec  #=> 59
+ */
+static mrb_value
+time_sec(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_fixnum_value(tm->datetime.tm_sec);
+}
+
+#ifndef MRB_NO_FLOAT
+/*
+ * call-seq:
+ *   time.to_f -> float
+ *
+ * Returns the time as a Float representing the number of seconds
+ * since the Unix epoch (1970-01-01 00:00:00 UTC), including
+ * fractional seconds for microsecond precision.
+ *
+ *   Time.at(0).to_f              #=> 0.0
+ *   Time.at(1000000000.5).to_f   #=> 1000000000.5
+ *   Time.at(0, 123456).to_f      #=> 0.123456
+ */
+static mrb_value
+time_to_f(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_float_value(mrb, (mrb_float)tm->sec + (mrb_float)tm->nsec/1.0e9);
+}
+#endif
+
+/*
+ * call-seq:
+ *   time.to_i -> integer
+ *
+ * Returns the time as an integer representing the number of seconds
+ * since the Unix epoch (1970-01-01 00:00:00 UTC).
+ *
+ *   Time.at(0).to_i           #=> 0
+ *   Time.at(1000000000).to_i  #=> 1000000000
+ *   Time.local(2023, 1, 1).to_i  #=> 1672531200 (example)
+ */
+static mrb_value
+time_to_i(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return time_value_from_time_t(mrb, tm->sec);
+}
+
+/*
+ * call-seq:
+ *   time.usec -> integer
+ *
+ * Returns the microsecond component (0-999999) of the time.
+ *
+ *   Time.at(1000000000.123456).usec  #=> 123456
+ *   Time.at(1000000000, 500000).usec #=> 500000
+ *   Time.at(1000000000).usec         #=> 0
+ */
+static mrb_value
+time_usec(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_fixnum_value((mrb_int)(tm->nsec / NSECS_PER_USEC));
+}
+
+/*
+ * call-seq:
+ *   time.nsec    -> integer
+ *   time.tv_nsec -> integer
+ *
+ * Returns the nanosecond component (0-999999999) of the time.
+ *
+ *   Time.at(1000000000, 123456).nsec    #=> 123456000
+ *   Time.at(1000000000.123456789).nsec  #=> 123456789
+ *   Time.at(1000000000).nsec            #=> 0
+ */
+static mrb_value
+time_nsec(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_fixnum_value((mrb_int)tm->nsec);
+}
+
+/*
+ * call-seq:
+ *   time.utc     -> time
+ *   time.gmtime  -> time
+ *
+ * Converts the time to UTC timezone in place and returns self.
+ * The time value remains the same, but the timezone is changed to UTC.
+ *
+ *   t = Time.local(2023, 12, 25, 10, 30)  #=> 2023-12-25 10:30:00 +0900
+ *   t.utc                                 #=> 2023-12-25 01:30:00 UTC
+ *   t                                     #=> 2023-12-25 01:30:00 UTC (modified)
+ */
+static mrb_value
+time_utc(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  tm->timezone = MRB_TIMEZONE_UTC;
+  time_update_datetime(mrb, tm, FALSE);
+  return self;
+}
+
+/*
+ * call-seq:
+ *   time.utc? -> true or false
+ *   time.gmt? -> true or false
+ *
+ * Returns true if the time is in UTC timezone, false otherwise.
+ *
+ *   Time.utc(2023, 12, 25).utc?     #=> true
+ *   Time.local(2023, 12, 25).utc?   #=> false
+ *   Time.local(2023, 12, 25).gmt?   #=> false
+ */
+static mrb_value
+time_utc_p(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_bool_value(tm->timezone == MRB_TIMEZONE_UTC);
+}
+
+/*
+ * call-seq:
+ *   time.to_s    -> string
+ *   time.inspect -> string
+ *
+ * Returns a string representation of the time in the format
+ * "YYYY-MM-DD HH:MM:SS ZONE".
+ *
+ *   Time.local(2023, 12, 25, 10, 30, 45).to_s  #=> "2023-12-25 10:30:45 +0900"
+ *   Time.utc(2023, 12, 25, 10, 30, 45).to_s    #=> "2023-12-25 10:30:45 UTC"
+ */
+static mrb_value
+time_to_s(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  char buf[64];
+  size_t len;
+
+  if (tm->timezone == MRB_TIMEZONE_UTC) {
+    len = strftime(buf, sizeof(buf), TO_S_FMT "UTC", &tm->datetime);
+  }
+  else {
+#ifdef MRB_TIME_WINDOWS_NO_STRFTIME_Z
+    /* Use two-step approach on Windows platforms without reliable %z support */
+    len = strftime(buf, sizeof(buf), TO_S_FMT, &tm->datetime);
+    len += time_zonename(mrb, tm, buf+len, sizeof(buf)-len);
+#else
+    /* Use combined format string on platforms with %z support */
+    len = strftime(buf, sizeof(buf), TO_S_FMT "%z", &tm->datetime);
+#endif
+  }
+  mrb_value str = mrb_str_new(mrb, buf, len);
+  RSTR_SET_ASCII_FLAG(mrb_str_ptr(str));
+  return str;
+}
+
+/*
+ * call-seq:
+ *   time.hash -> integer
+ *
+ * Returns a hash value for the time object. Two time objects with
+ * the same time value will have the same hash value.
+ *
+ *   t1 = Time.at(1000000000)
+ *   t2 = Time.at(1000000000)
+ *   t1.hash == t2.hash  #=> true
+ */
+static mrb_value
+time_hash(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  uint32_t hash = mrb_byte_hash((uint8_t*)&tm->sec, sizeof(time_t));
+  hash = mrb_byte_hash_step((uint8_t*)&tm->nsec, sizeof(time_t), hash);
+  hash = mrb_byte_hash_step((uint8_t*)&tm->timezone, sizeof(tm->timezone), hash);
+  return mrb_int_value(mrb, hash);
+}
+
+/*
+ * Generic function for weekday checks. Used by all weekday methods.
+ */
+static mrb_value
+time_wday_p(mrb_state *mrb, mrb_value self, int target_wday)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+  return mrb_bool_value(tm->datetime.tm_wday == target_wday);
+}
+
+/*
+ * call-seq:
+ *   time.sunday? -> true or false
+ *
+ * Returns true if the time falls on a Sunday, false otherwise.
+ *
+ *   Time.local(2023, 12, 24).sunday?  #=> true
+ *   Time.local(2023, 12, 25).sunday?  #=> false
+ */
+static mrb_value
+time_sunday(mrb_state *mrb, mrb_value self)
+{
+  return time_wday_p(mrb, self, 0);
+}
+
+/*
+ * call-seq:
+ *   time.monday? -> true or false
+ *
+ * Returns true if the time falls on a Monday, false otherwise.
+ *
+ *   Time.local(2023, 12, 25).monday?  #=> true
+ *   Time.local(2023, 12, 24).monday?  #=> false
+ */
+static mrb_value
+time_monday(mrb_state *mrb, mrb_value self)
+{
+  return time_wday_p(mrb, self, 1);
+}
+
+/*
+ * call-seq:
+ *   time.tuesday? -> true or false
+ *
+ * Returns true if the time falls on a Tuesday, false otherwise.
+ *
+ *   Time.local(2023, 12, 26).tuesday?  #=> true
+ *   Time.local(2023, 12, 25).tuesday?  #=> false
+ */
+static mrb_value
+time_tuesday(mrb_state *mrb, mrb_value self)
+{
+  return time_wday_p(mrb, self, 2);
+}
+
+/*
+ * call-seq:
+ *   time.wednesday? -> true or false
+ *
+ * Returns true if the time falls on a Wednesday, false otherwise.
+ *
+ *   Time.local(2023, 12, 27).wednesday?  #=> true
+ *   Time.local(2023, 12, 25).wednesday?  #=> false
+ */
+static mrb_value
+time_wednesday(mrb_state *mrb, mrb_value self)
+{
+  return time_wday_p(mrb, self, 3);
+}
+
+/*
+ * call-seq:
+ *   time.thursday? -> true or false
+ *
+ * Returns true if the time falls on a Thursday, false otherwise.
+ *
+ *   Time.local(2023, 12, 28).thursday?  #=> true
+ *   Time.local(2023, 12, 25).thursday?  #=> false
+ */
+static mrb_value
+time_thursday(mrb_state *mrb, mrb_value self)
+{
+  return time_wday_p(mrb, self, 4);
+}
+
+/*
+ * call-seq:
+ *   time.friday? -> true or false
+ *
+ * Returns true if the time falls on a Friday, false otherwise.
+ *
+ *   Time.local(2023, 12, 29).friday?  #=> true
+ *   Time.local(2023, 12, 25).friday?  #=> false
+ */
+static mrb_value
+time_friday(mrb_state *mrb, mrb_value self)
+{
+  return time_wday_p(mrb, self, 5);
+}
+
+/*
+ * call-seq:
+ *   time.saturday? -> true or false
+ *
+ * Returns true if the time falls on a Saturday, false otherwise.
+ *
+ *   Time.local(2023, 12, 30).saturday?  #=> true
+ *   Time.local(2023, 12, 25).saturday?  #=> false
+ */
+static mrb_value
+time_saturday(mrb_state *mrb, mrb_value self)
+{
+  return time_wday_p(mrb, self, 6);
+}
+
+/*
+ * ISO 15.2.19.7.12
+ * ISO 15.2.19.7.14
+ * ISO 15.2.19.7.29
+ */
+/*
+ * call-seq:
+ *   time.gmt_offset  -> integer
+ *   time.utc_offset  -> integer
+ *   time.gmtoff      -> integer
+ *
+ * Returns the offset in seconds between the timezone of time and UTC.
+ *
+ *   Time.local(2000, 1, 1).gmt_offset   #=> 32400 (JST: UTC+9)
+ *   Time.utc(2000, 1, 1).utc_offset     #=> 0     (UTC)
+ *   Time.local(2000, 7, 1).gmtoff       #=> 32400 (or 28800 if DST)
+ */
+static mrb_value
+time_utc_offset(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_time *tm = time_get_ptr(mrb, self);
+
+  if (tm->timezone == MRB_TIMEZONE_UTC) {
+    return mrb_fixnum_value(0);  /* UTC is always offset 0 */
+  }
+
+  /* For local times, calculate offset = local_time_t - utc_time_t */
+  time_t utc_time_t = timegm(&tm->datetime);  /* Convert datetime as UTC */
+  mrb_int offset_seconds = (mrb_int)(tm->sec - utc_time_t);
+
+  return mrb_fixnum_value(offset_seconds);
+}
+
+/* ---------------------------*/
+static const mrb_mt_entry time_rom_entries[] = {
+  MRB_MT_ENTRY(time_hash,       MRB_SYM(hash),            MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_eq,         MRB_SYM_Q(eql),           MRB_ARGS_REQ(1)),
+  MRB_MT_ENTRY(time_eq,         MRB_OPSYM(eq),            MRB_ARGS_REQ(1)),
+  MRB_MT_ENTRY(time_cmp,        MRB_OPSYM(cmp),           MRB_ARGS_REQ(1)),                   /* 15.2.19.7.1 */
+  MRB_MT_ENTRY(time_plus,       MRB_OPSYM(add),           MRB_ARGS_REQ(1)),                   /* 15.2.19.7.2 */
+  MRB_MT_ENTRY(time_minus,      MRB_OPSYM(sub),           MRB_ARGS_REQ(1)),                   /* 15.2.19.7.3 */
+  MRB_MT_ENTRY(time_to_s,       MRB_SYM(to_s),            MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_to_s,       MRB_SYM(inspect),         MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_asctime,    MRB_SYM(asctime),         MRB_ARGS_NONE()),                   /* 15.2.19.7.4 */
+  MRB_MT_ENTRY(time_asctime,    MRB_SYM(ctime),           MRB_ARGS_NONE()),                   /* 15.2.19.7.5 */
+  MRB_MT_ENTRY(time_day,        MRB_SYM(day),             MRB_ARGS_NONE()),                   /* 15.2.19.7.6 */
+  MRB_MT_ENTRY(time_dst_p,      MRB_SYM_Q(dst),           MRB_ARGS_NONE()),                   /* 15.2.19.7.7 */
+  MRB_MT_ENTRY(time_getutc,     MRB_SYM(getgm),           MRB_ARGS_NONE()),                   /* 15.2.19.7.8 */
+  MRB_MT_ENTRY(time_getlocal,   MRB_SYM(getlocal),        MRB_ARGS_NONE()),                   /* 15.2.19.7.9 */
+  MRB_MT_ENTRY(time_getutc,     MRB_SYM(getutc),          MRB_ARGS_NONE()),                   /* 15.2.19.7.10 */
+  MRB_MT_ENTRY(time_utc_p,      MRB_SYM_Q(gmt),           MRB_ARGS_NONE()),                   /* 15.2.19.7.11 */
+  MRB_MT_ENTRY(time_utc,        MRB_SYM(gmtime),          MRB_ARGS_NONE()),                   /* 15.2.19.7.13 */
+  MRB_MT_ENTRY(time_hour,       MRB_SYM(hour),            MRB_ARGS_NONE()),                   /* 15.2.19.7.15 */
+  MRB_MT_ENTRY(time_localtime,  MRB_SYM(localtime),       MRB_ARGS_NONE()),                   /* 15.2.19.7.18 */
+  MRB_MT_ENTRY(time_day,        MRB_SYM(mday),            MRB_ARGS_NONE()),                   /* 15.2.19.7.19 */
+  MRB_MT_ENTRY(time_min,        MRB_SYM(min),             MRB_ARGS_NONE()),                   /* 15.2.19.7.20 */
+  MRB_MT_ENTRY(time_mon,        MRB_SYM(mon),             MRB_ARGS_NONE()),                   /* 15.2.19.7.21 */
+  MRB_MT_ENTRY(time_mon,        MRB_SYM(month),           MRB_ARGS_NONE()),                   /* 15.2.19.7.22 */
+  MRB_MT_ENTRY(time_sec,        MRB_SYM(sec),             MRB_ARGS_NONE()),                   /* 15.2.19.7.23 */
+  MRB_MT_ENTRY(time_to_i,       MRB_SYM(to_i),            MRB_ARGS_NONE()),                   /* 15.2.19.7.25 */
+  MRB_MT_ENTRY(time_usec,       MRB_SYM(usec),            MRB_ARGS_NONE()),                   /* 15.2.19.7.26 */
+  MRB_MT_ENTRY(time_nsec,       MRB_SYM(nsec),            MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_nsec,       MRB_SYM(tv_nsec),         MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_utc,        MRB_SYM(utc),             MRB_ARGS_NONE()),                   /* 15.2.19.7.27 */
+  MRB_MT_ENTRY(time_utc_p,      MRB_SYM_Q(utc),           MRB_ARGS_NONE()),                   /* 15.2.19.7.28 */
+  MRB_MT_ENTRY(time_wday,       MRB_SYM(wday),            MRB_ARGS_NONE()),                   /* 15.2.19.7.30 */
+  MRB_MT_ENTRY(time_yday,       MRB_SYM(yday),            MRB_ARGS_NONE()),                   /* 15.2.19.7.31 */
+  MRB_MT_ENTRY(time_year,       MRB_SYM(year),            MRB_ARGS_NONE()),                   /* 15.2.19.7.32 */
+  MRB_MT_ENTRY(time_zone,       MRB_SYM(zone),            MRB_ARGS_NONE()),                   /* 15.2.19.7.33 */
+  MRB_MT_ENTRY(time_init,       MRB_SYM(initialize),      MRB_ARGS_OPT(7) | MRB_MT_PRIVATE),  /* 15.2.19.7.16 */
+  MRB_MT_ENTRY(time_init_copy,  MRB_SYM(initialize_copy), MRB_ARGS_REQ(1) | MRB_MT_PRIVATE),  /* 15.2.19.7.17 */
+  MRB_MT_ENTRY(time_sunday,     MRB_SYM_Q(sunday),        MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_monday,     MRB_SYM_Q(monday),        MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_tuesday,    MRB_SYM_Q(tuesday),       MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_wednesday,  MRB_SYM_Q(wednesday),     MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_thursday,   MRB_SYM_Q(thursday),      MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_friday,     MRB_SYM_Q(friday),        MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_saturday,   MRB_SYM_Q(saturday),      MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(time_utc_offset, MRB_SYM(gmt_offset),      MRB_ARGS_NONE()),                   /* 15.2.19.7.12 */
+  MRB_MT_ENTRY(time_utc_offset, MRB_SYM(gmtoff),          MRB_ARGS_NONE()),                   /* 15.2.19.7.14 */
+  MRB_MT_ENTRY(time_utc_offset, MRB_SYM(utc_offset),      MRB_ARGS_NONE()),                   /* 15.2.19.7.29 */
+#ifndef MRB_NO_FLOAT
+  MRB_MT_ENTRY(time_to_f,       MRB_SYM(to_f),            MRB_ARGS_NONE()),                   /* 15.2.19.7.24 */
+#endif
+};
+
+void
+mrb_mruby_time_gem_init(mrb_state* mrb)
+{
+  /* ISO 15.2.19.2 */
+  struct RClass *tc = mrb_define_class_id(mrb, MRB_SYM(Time), mrb->object_class);
+  MRB_SET_INSTANCE_TT(tc, MRB_TT_CDATA);
+  mrb_include_module(mrb, tc, mrb_module_get_id(mrb, MRB_SYM(Comparable)));
+  mrb_define_class_method_id(mrb, tc, MRB_SYM(at), time_at_m, MRB_ARGS_ARG(1, 1));    /* 15.2.19.6.1 */
+  mrb_define_class_method_id(mrb, tc, MRB_SYM(gm), time_gm, MRB_ARGS_ARG(1,6));       /* 15.2.19.6.2 */
+  mrb_define_class_method_id(mrb, tc, MRB_SYM(local), time_local, MRB_ARGS_ARG(1,6));  /* 15.2.19.6.3 */
+  mrb_define_class_method_id(mrb, tc, MRB_SYM(mktime), time_local, MRB_ARGS_ARG(1,6)); /* 15.2.19.6.4 */
+  mrb_define_class_method_id(mrb, tc, MRB_SYM(now), time_now, MRB_ARGS_NONE());        /* 15.2.19.6.5 */
+  mrb_define_class_method_id(mrb, tc, MRB_SYM(utc), time_gm, MRB_ARGS_ARG(1,6));      /* 15.2.19.6.6 */
+
+  MRB_MT_INIT_ROM(mrb, tc, time_rom_entries);
+}
+
+void
+mrb_mruby_time_gem_final(mrb_state* mrb)
+{
+}
+
+/* ======== mruby-time: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+// #include <mruby.h> - in amalgam header
+void mrb_mruby_time_gem_init(mrb_state *mrb);
+void mrb_mruby_time_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_time_gem_init(mrb_state *mrb) {
+  mrb_mruby_time_gem_init(mrb);
+}
+
+void GENERATED_TMP_mrb_mruby_time_gem_final(mrb_state *mrb) {
+  mrb_mruby_time_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-time to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
+/* ======== mruby-strftime: src/strftime.c ======== */
+/*
+** strftime.c - Time#strftime
+**
+** See Copyright Notice in mruby.h
+*/
+
+// #include <mruby.h> - in amalgam header
+// #include <mruby/string.h> - in amalgam header
+// #include <mruby/time.h> - in amalgam header
+// #include <mruby/class.h> - in amalgam header
+// #include <time.h> - in amalgam header
+#include <string.h>
+
+#define MAX_BUFFER_SIZE 4096
+
+/*
+ * call-seq:
+ *   time.strftime(format) -> string
+ *
+ * Formats time according to the directives in the given format string.
+ *
+ * The format string may contain NUL bytes, which will be preserved in
+ * the output string.
+ *
+ * Common format directives:
+ *   %Y - Year with century (e.g., 2023)
+ *   %m - Month of the year (01-12)
+ *   %d - Day of the month (01-31)
+ *   %H - Hour of the day, 24-hour clock (00-23)
+ *   %M - Minute of the hour (00-59)
+ *   %S - Second of the minute (00-60)
+ *   %% - Literal % character
+ *
+ * See your system's strftime(3) documentation for a complete list.
+ *
+ *   t = Time.new(2023, 12, 25, 10, 30, 45)
+ *   t.strftime("%Y-%m-%d %H:%M:%S")  #=> "2023-12-25 10:30:45"
+ *   t.strftime("%A, %B %d, %Y")      #=> "Monday, December 25, 2023"
+ */
+static mrb_value
+mrb_time_strftime(mrb_state *mrb, mrb_value self)
+{
+  const char *format;
+  mrb_int format_len;
+
+  mrb_get_args(mrb, "s", &format, &format_len);
+  struct tm *tm = mrb_time_get_tm(mrb, self);
+
+  mrb_value result = mrb_str_new(mrb, NULL, 0);
+  const char *fmt_ptr = format;
+  mrb_int remaining = format_len;
+
+  /* Process format string in segments, handling NUL bytes */
+  while (remaining > 0) {
+    const char *nul_pos = (const char *)memchr(fmt_ptr, '\0', (size_t)remaining);
+    mrb_int segment_len = nul_pos ? (nul_pos - fmt_ptr) : remaining;
+
+    /* Process this segment (up to NUL or end of string) */
+    if (segment_len > 0) {
+      char *segment;
+      char *buf;
+      size_t n;
+
+      /* Create null-terminated copy of this segment */
+      /* Use mrb_temp_alloc for exception safety - GC will clean up on exception */
+      segment = (char *)mrb_temp_alloc(mrb, (size_t)segment_len + 1);
+      memcpy(segment, fmt_ptr, (size_t)segment_len);
+      segment[segment_len] = '\0';
+
+#ifdef _MSC_VER
+      /* Check for GNU extension %-flag which crashes on MSVC */
+      /* Scan for %- patterns in the format string */
+      for (const char *p = segment; *p != '\0'; p++) {
+        if (p[0] == '%' && p[1] == '-') {
+          mrb_raisef(mrb, E_ARGUMENT_ERROR,
+                     "strftime format flag '%-' not supported on this platform (use '%%#' on Windows)");
+        }
+      }
+#endif
+
+      /* Allocate buffer for formatted output */
+      /* Use mrb_temp_alloc with max size for exception safety */
+      buf = (char *)mrb_temp_alloc(mrb, MAX_BUFFER_SIZE);
+
+      /* Try formatting with max buffer size */
+      n = strftime(buf, MAX_BUFFER_SIZE, segment, tm);
+
+      /* Append formatted output to result */
+      mrb_str_cat(mrb, result, buf, n);
+    }
+
+    /* If there was a NUL, append it to result and advance past it */
+    if (nul_pos) {
+      mrb_str_cat(mrb, result, "\0", 1);
+      fmt_ptr = nul_pos + 1;
+      remaining -= segment_len + 1;
+    }
+    else {
+      break;
+    }
+  }
+
+  return result;
+}
+
+void
+mrb_mruby_strftime_gem_init(mrb_state *mrb)
+{
+  struct RClass *time_class;
+
+  time_class = mrb_class_get_id(mrb, MRB_SYM(Time));
+  mrb_define_method_id(mrb, time_class, MRB_SYM(strftime), mrb_time_strftime, MRB_ARGS_REQ(1));
+}
+
+void
+mrb_mruby_strftime_gem_final(mrb_state *mrb)
+{
+}
+
+/* ======== mruby-strftime: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+// #include <mruby.h> - in amalgam header
+void mrb_mruby_strftime_gem_init(mrb_state *mrb);
+void mrb_mruby_strftime_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_strftime_gem_init(mrb_state *mrb) {
+  mrb_mruby_strftime_gem_init(mrb);
+}
+
+void GENERATED_TMP_mrb_mruby_strftime_gem_final(mrb_state *mrb) {
+  mrb_mruby_strftime_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-strftime to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
+/* ======== mruby-random: src/random.c ======== */
+/*
+** random.c - Random module
+**
+** See Copyright Notice in mruby.h
+*/
+
+// #include <mruby.h> - in amalgam header
+// #include <mruby/variable.h> - in amalgam header
+// #include <mruby/class.h> - in amalgam header
+// #include <mruby/internal.h> - in amalgam header
+// #include <mruby/data.h> - in amalgam header
+// #include <mruby/array.h> - in amalgam header
+// #include <mruby/istruct.h> - in amalgam header
+// #include <mruby/range.h> - in amalgam header
+// #include <mruby/string.h> - in amalgam header
+// #include <mruby/internal.h> - in amalgam header
+
+// #include <time.h> - in amalgam header
+
+/*  PCG Random Number Generation
+    Based on the PCG family by Melissa O'Neill <oneill@pcg-random.org>
+
+    This implements PCG-XSH-RR with 64-bit state and 32-bit output.
+    On 32-bit platforms, uses an optimized 32-bit multiplier for better
+    performance. On 64-bit platforms, uses the standard 64-bit multiplier
+    for maximum statistical quality.
+
+    See <https://www.pcg-random.org/> for details. */
+
+/* Platform-adaptive multiplier selection:
+   - 32-bit platforms: 0xf13283ad requires only 2 multiplies instead of 3
+   - 64-bit platforms: standard multiplier for best statistical quality */
+#ifdef MRB_32BIT
+# define PCG_MULTIPLIER 0xf13283adULL
+#else
+# define PCG_MULTIPLIER 6364136223846793005ULL
+#endif
+#define PCG_INCREMENT 1442695040888963407ULL
+
+typedef struct rand_state {
+#ifdef MRB_32BIT
+  /* On 32-bit platforms, split state to avoid alignment padding */
+  uint32_t state_lo;
+  uint32_t state_hi;
+#else
+  uint64_t state;
+#endif
+  uint32_t seed_value;  /* Track last seed for srand compatibility */
+} rand_state;
+
+/* Helper macros for 64-bit state access */
+#ifdef MRB_32BIT
+# define GET_STATE(t) (((uint64_t)(t)->state_hi << 32) | (t)->state_lo)
+# define SET_STATE(t, val) do { \
+    uint64_t v_ = (val); \
+    (t)->state_lo = (uint32_t)v_; \
+    (t)->state_hi = (uint32_t)(v_ >> 32); \
+  } while (0)
+#else
+# define GET_STATE(t) ((t)->state)
+# define SET_STATE(t, val) ((t)->state = (val))
+#endif
+
+static void
+rand_init(rand_state *t)
+{
+  SET_STATE(t, 0x853c49e6748fea9bULL);
+  t->seed_value = 521288629;
+}
+
+static uint32_t rand_uint32(rand_state *state);
+
+static uint32_t
+rand_seed(rand_state *t, uint32_t seed)
+{
+  uint32_t old_seed = t->seed_value;
+
+  /* PCG initialization: state=0, step, add seed, step, then mix */
+  SET_STATE(t, 0);
+  rand_uint32(t);
+  SET_STATE(t, GET_STATE(t) + seed);
+  for (int i = 0; i < 10; i++) {
+    rand_uint32(t);
+  }
+
+  t->seed_value = seed;
+  return old_seed;
+}
+
+static uint32_t
+rand_uint32(rand_state *rng)
+{
+  /* PCG-XSH-RR: XorShift High (xorshift), then Random Rotate */
+  uint64_t oldstate = GET_STATE(rng);
+
+  /* LCG step: advance internal state */
+  SET_STATE(rng, oldstate * PCG_MULTIPLIER + PCG_INCREMENT);
+
+  /* Output function: xorshift, then rotate by top bits */
+  uint32_t xorshifted = (uint32_t)(((oldstate >> 18u) ^ oldstate) >> 27u);
+  uint32_t rot = (uint32_t)(oldstate >> 59u);
+
+  /* Rotate right by rot bits (handles rot=0 case correctly) */
+  return (xorshifted >> rot) | (xorshifted << ((32 - rot) & 31));
+}
+
+#ifndef MRB_NO_FLOAT
+static double
+rand_real(rand_state *t)
+{
+  uint32_t x = rand_uint32(t);
+  return x*(1.0/4294967296.0);
+}
+#endif
+
+static mrb_value
+random_rand(mrb_state *mrb, rand_state *t, mrb_int max)
+{
+  if (max == 0) {
+#ifndef MRB_NO_FLOAT
+    return mrb_float_value(mrb, rand_real(t));
+#else
+    max = 100;
+#endif
+  }
+  return mrb_int_value(mrb, rand_uint32(t) % max);
+}
+
+static mrb_int
+rand_i(rand_state *t, mrb_int max)
+{
+  /* return uniform integer in [0, max) without modulo bias */
+  if (max <= 0) return 0;
+
+#ifdef MRB_INT64
+  /* For large ranges that exceed 32-bit, use 64-bit random */
+  if (max > (mrb_int)UINT32_MAX) {
+    uint64_t umax = (uint64_t)max;
+    uint64_t threshold = (uint64_t)(-(int64_t)umax) % umax;
+    uint64_t r;
+    do {
+      /* combine two 32-bit randoms into one 64-bit */
+      r = ((uint64_t)rand_uint32(t) << 32) | rand_uint32(t);
+    } while (r < threshold);
+    return (mrb_int)(r % umax);
+  }
+#endif
+
+  uint32_t threshold = (uint32_t)(-max) % (uint32_t)max; /* power-of-two fast path => 0 */
+  uint32_t r;
+  do {
+    r = rand_uint32(t);
+  } while (r < threshold);
+  return (mrb_int)(r % (uint32_t)max);
+}
+
+static mrb_value
+rand_range_int(mrb_state *mrb, rand_state *t, mrb_int begin,
+               mrb_int end, mrb_bool excl) {
+  mrb_int span = end - begin + (excl ? 0 : 1);
+  if (span <= 0)
+    return mrb_nil_value();
+
+  return mrb_int_value(mrb, (rand_i(t, span)) + begin);
+}
+
+#ifndef MRB_NO_FLOAT
+static mrb_value
+rand_range_float(mrb_state *mrb, rand_state *t,
+                 mrb_float begin, mrb_float end,
+                 mrb_bool excl) {
+  mrb_float span = end - begin;
+  if (span <= 0.0)
+    return mrb_nil_value();
+
+  return mrb_float_value(mrb, rand_real(t) * span + begin);
+}
+#endif
+
+static mrb_noreturn void
+range_error(mrb_state *mrb, mrb_value v)
+{
+  mrb_raisef(mrb, E_TYPE_ERROR, "no implicit conversion of %Y into Integer", v);
+}
+
+static mrb_value
+random_range(mrb_state *mrb, rand_state *t, mrb_value rv)
+{
+  struct RRange *r = mrb_range_ptr(mrb, rv);
+  if (mrb_integer_p(RANGE_BEG(r)) && mrb_integer_p(RANGE_END(r))) {
+    return rand_range_int(mrb, t, mrb_integer(RANGE_BEG(r)),
+                          mrb_integer(RANGE_END(r)), RANGE_EXCL(r));
+  }
+
+#define cast_to_float(v)                                                       \
+  (mrb_float_p(v)     ? mrb_float(v)                                           \
+   : mrb_integer_p(v) ? (mrb_float)mrb_integer(v)                              \
+                      : (range_error(mrb, v), 0.0))
+
+  return rand_range_float(mrb, t, cast_to_float(RANGE_BEG(r)),
+                          cast_to_float(RANGE_END(r)), RANGE_EXCL(r));
+#undef cast_to_float
+}
+
+static mrb_value
+random_rand_impl(mrb_state *mrb, rand_state *t, mrb_value self)
+{
+  mrb_value arg;
+  if (mrb_get_args(mrb, "|o", &arg) == 0) {
+    return random_rand(mrb, t, 0);
+  }
+
+  if (mrb_float_p(arg)) {
+    return random_rand(mrb, t, (mrb_int)mrb_float(arg));
+  }
+
+  if (mrb_integer_p(arg)) {
+    return random_rand(mrb, t, mrb_integer(arg));
+  }
+
+  if (mrb_range_p(arg)) {
+    return random_range(mrb, t, arg);
+  }
+
+#ifdef MRB_USE_BIGINT
+  if (mrb_bigint_p(arg)) {
+    if (mrb_bint_sign(mrb, arg) < 0) {
+      mrb_raise(mrb, E_ARGUMENT_ERROR, "negative value as random limit");
+    }
+    mrb_int size = mrb_bint_size(mrb, arg);
+    mrb_value bytes = mrb_str_new(mrb, NULL, size);
+    uint8_t *p = (uint8_t*)RSTRING_PTR(bytes);
+    for (mrb_int i = 0; i < size; i++) {
+      p[i] = (uint8_t)rand_uint32(t);
+    }
+    mrb_value rand_bint = mrb_bint_from_bytes(mrb, p, size);
+    return mrb_bint_mod(mrb, rand_bint, arg);
+  }
+#endif
+
+  range_error(mrb, arg);
+}
+
+#define ID_RANDOM MRB_SYM(mruby_Random)
+
+static mrb_value
+random_default(mrb_state *mrb)
+{
+  struct RClass *c = mrb_class_get_id(mrb, ID_RANDOM);
+  mrb_value d = mrb_iv_get(mrb, mrb_obj_value(c), ID_RANDOM);
+  if (!mrb_obj_is_kind_of(mrb, d, c)) {
+    mrb_raise(mrb, E_RUNTIME_ERROR, "[BUG] default Random replaced");
+  }
+  return d;
+}
+
+#define random_ptr(v) (rand_state*)mrb_istruct_ptr(v)
+#define random_default_state(mrb) random_ptr(random_default(mrb))
+
+/*
+ * call-seq:
+ *   Random.new(seed = nil) -> random
+ *
+ * Creates a new random number generator. If seed is omitted or nil,
+ * the generator is initialized with a default seed. Otherwise,
+ * the generator is initialized with the given seed.
+ *
+ *   Random.new        #=> #<Random:0x...>
+ *   Random.new(1234)  #=> #<Random:0x...>
+ */
+static mrb_value
+random_m_init(mrb_state *mrb, mrb_value self)
+{
+  mrb_int seed;
+  rand_state *t = random_ptr(self);
+
+  if (mrb_get_args(mrb, "|i", &seed) == 0) {
+    rand_init(t);
+  }
+  else {
+    rand_seed(t, (uint32_t)seed);
+  }
+
+  return self;
+}
+
+/*
+ * call-seq:
+ *   random.rand -> float
+ *   random.rand(max) -> number
+ *   random.rand(range) -> number
+ *
+ * Returns a random number. When called without arguments, returns a
+ * random float between 0.0 and 1.0. When called with a positive integer,
+ * returns a random integer between 0 and max-1. When called with a range,
+ * returns a random number within that range.
+ *
+ *   prng = Random.new
+ *   prng.rand         #=> 0.2725926052826416
+ *   prng.rand(10)     #=> 7
+ *   prng.rand(1..6)   #=> 4
+ */
+static mrb_value
+random_m_rand(mrb_state *mrb, mrb_value self)
+{
+  rand_state *t = random_ptr(self);
+  return random_rand_impl(mrb, t, self);
+}
+
+/*
+ * call-seq:
+ *   random.srand(seed = nil) -> old_seed
+ *
+ * Seeds the random number generator with the given seed. If seed is
+ * omitted or nil, uses a combination of current time and internal state.
+ * Returns the previous seed value.
+ *
+ *   prng = Random.new
+ *   prng.srand(1234)  #=> (previous seed)
+ *   prng.srand        #=> 1234
+ */
+static mrb_value
+random_m_srand(mrb_state *mrb, mrb_value self)
+{
+  uint32_t seed;
+  mrb_int i;
+  rand_state *t = random_ptr(self);
+
+  if (mrb_get_args(mrb, "|i", &i) == 0) {
+    seed = (uint32_t)time(NULL) ^ rand_uint32(t) ^ (uint32_t)(uintptr_t)t;
+  }
+  else {
+    seed = (uint32_t)i;
+  }
+
+  uint32_t old_seed = rand_seed(t, seed);
+  return mrb_int_value(mrb, (mrb_int)old_seed);
+}
+
+/*
+ * call-seq:
+ *   random.bytes(size) -> string
+ *
+ * Returns a string of random bytes of the specified size.
+ *
+ *   prng = Random.new
+ *   prng.bytes(4)     #=> "\x8F\x12\xA3\x7C"
+ *   prng.bytes(10).length  #=> 10
+ */
+static mrb_value
+random_m_bytes(mrb_state *mrb, mrb_value self)
+{
+  rand_state *t = random_ptr(self);
+  mrb_int i = mrb_as_int(mrb, mrb_get_arg1(mrb));
+  if (i < 0) mrb_raise(mrb, E_ARGUMENT_ERROR, "negative string size");
+  mrb_value bytes = mrb_str_new(mrb, NULL, i);
+  uint8_t *p = (uint8_t*)RSTRING_PTR(bytes);
+
+  /* write 4 bytes per PRNG call */
+  while (i >= 4) {
+    uint32_t x = rand_uint32(t);
+    p[0] = (uint8_t)(x);
+    p[1] = (uint8_t)(x >> 8);
+    p[2] = (uint8_t)(x >> 16);
+    p[3] = (uint8_t)(x >> 24);
+    p += 4;
+    i -= 4;
+  }
+  if (i > 0) {
+    uint32_t x = rand_uint32(t);
+    while (i-- > 0) {
+      *p++ = (uint8_t)x;
+      x >>= 8;
+    }
+  }
+
+  return bytes;
+}
+
+static rand_state*
+check_random_arg(mrb_state *mrb, mrb_value r)
+{
+  struct RClass *c = mrb_class_get_id(mrb, ID_RANDOM);
+  rand_state *random;
+
+  if (mrb_undef_p(r)) {
+    random = random_default_state(mrb);
+  }
+  else if (mrb_istruct_p(r) && mrb_obj_is_kind_of(mrb, r, c)){
+    random = (rand_state*)mrb_istruct_ptr(r);
+  }
+  else {
+    mrb_raise(mrb, E_TYPE_ERROR, "Random object required");
+  }
+  return random;
+}
+/*
+ *  call-seq:
+ *     ary.shuffle!   ->   ary
+ *
+ *  Shuffles elements in self in place.
+ */
+
+static mrb_value
+mrb_ary_shuffle_bang(mrb_state *mrb, mrb_value ary)
+{
+  if (RARRAY_LEN(ary) > 1) {
+    mrb_sym kname = MRB_SYM(random);
+    mrb_value r;
+    const mrb_kwargs kw = {1, 0, &kname, &r, NULL};
+
+    mrb_get_args(mrb, ":", &kw);
+    rand_state *random = check_random_arg(mrb, r);
+    mrb_ary_modify(mrb, mrb_ary_ptr(ary));
+    mrb_int len = RARRAY_LEN(ary);
+    mrb_value *ptr = RARRAY_PTR(ary);
+    for (mrb_int i = len - 1; i > 0; i--)  {
+      mrb_int j = rand_i(random, i + 1);
+      mrb_value tmp = ptr[i];
+      ptr[i] = ptr[j];
+      ptr[j] = tmp;
+    }
+  }
+
+  return ary;
+}
+
+/*
+ *  call-seq:
+ *     ary.shuffle   ->   new_ary
+ *
+ *  Returns a new array with elements of self shuffled.
+ */
+
+static mrb_value
+mrb_ary_shuffle(mrb_state *mrb, mrb_value ary)
+{
+  mrb_value new_ary = mrb_ary_dup(mrb, ary);
+  mrb_ary_shuffle_bang(mrb, new_ary);
+
+  return new_ary;
+}
+
+/*
+ *  call-seq:
+ *     ary.sample      ->   obj
+ *     ary.sample(n)   ->   new_ary
+ *
+ *  Choose a random element or `n` random elements from the array.
+ *
+ *  The elements are chosen by using random and unique indices into the array
+ *  in order to ensure that an element doesn't repeat itself unless the array
+ *  already contained duplicate elements.
+ *
+ *  If the array is empty the first form returns `nil` and the second form
+ *  returns an empty array.
+ */
+
+static mrb_value
+mrb_ary_sample(mrb_state *mrb, mrb_value ary)
+{
+  mrb_int n = 0;
+  mrb_bool given;
+  mrb_sym kname = MRB_SYM(random);
+  mrb_value r;
+  const mrb_kwargs kw = {1, 0, &kname, &r, NULL};
+
+  mrb_get_args(mrb, "|i?:", &n, &given, &kw);
+  rand_state *random = check_random_arg(mrb, r);
+  mrb_int len = RARRAY_LEN(ary);
+  if (!given) {                 /* pick one element */
+    switch (len) {
+    case 0:
+      return mrb_nil_value();
+    case 1:
+      return RARRAY_PTR(ary)[0];
+    default:
+      return RARRAY_PTR(ary)[rand_i(random, len)];
+    }
+  }
+  else {
+    if (n < 0) mrb_raise(mrb, E_ARGUMENT_ERROR, "negative sample number");
+    if (n > len) n = len;
+    /* collect unique indices without allocating Ruby Integers */
+    mrb_int *idx = (mrb_int*)mrb_alloca(mrb, sizeof(mrb_int) * (n > 0 ? n : 1));
+    for (mrb_int i = 0; i < n; i++) {
+      mrb_int v;
+      for (;;) {
+      retry:
+        v = rand_i(random, len);
+        for (mrb_int j = 0; j < i; j++) {
+          if (idx[j] == v) goto retry; /* retry if duplicate */
+        }
+        break;
+      }
+      idx[i] = v;
+    }
+    mrb_value result = mrb_ary_new_capa(mrb, n);
+    for (mrb_int i = 0; i < n; i++) {
+      mrb_ary_push(mrb, result, RARRAY_PTR(ary)[idx[i]]);
+    }
+
+    return result;
+  }
+}
+
+/*
+ * call-seq:
+ *   Random.rand -> float
+ *   Random.rand(max) -> number
+ *   Random.rand(range) -> number
+ *   rand -> float
+ *   rand(max) -> number
+ *   rand(range) -> number
+ *
+ * Returns a random number using the default random number generator.
+ * Equivalent to Random.new.rand. When called without arguments, returns
+ * a random float between 0.0 and 1.0. When called with a positive integer,
+ * returns a random integer between 0 and max-1. When called with a range,
+ * returns a random number within that range.
+ *
+ *   Random.rand       #=> 0.8444218515250481
+ *   Random.rand(10)   #=> 5
+ *   rand(1..6)        #=> 3
+ */
+static mrb_value
+random_f_rand(mrb_state *mrb, mrb_value self)
+{
+  rand_state *t = random_default_state(mrb);
+  return random_rand_impl(mrb, t, self);
+}
+
+/*
+ * call-seq:
+ *   Random.srand(seed = nil) -> old_seed
+ *   srand(seed = nil) -> old_seed
+ *
+ * Seeds the default random number generator with the given seed.
+ * If seed is omitted or nil, uses current time and internal state.
+ * Returns the previous seed value.
+ *
+ *   Random.srand(1234)  #=> (previous seed)
+ *   srand               #=> 1234
+ */
+static mrb_value
+random_f_srand(mrb_state *mrb, mrb_value self)
+{
+  mrb_value random = random_default(mrb);
+  return random_m_srand(mrb, random);
+}
+
+/*
+ * call-seq:
+ *   Random.bytes(size) -> string
+ *
+ * Returns a string of random bytes of the specified size using
+ * the default random number generator.
+ *
+ *   Random.bytes(4)     #=> "\x8F\x12\xA3\x7C"
+ *   Random.bytes(10).length  #=> 10
+ */
+static mrb_value
+random_f_bytes(mrb_state *mrb, mrb_value self)
+{
+  mrb_value random = random_default(mrb);
+  return random_m_bytes(mrb, random);
+}
+
+
+static const mrb_mt_entry random_rom_entries[] = {
+  MRB_MT_ENTRY(random_m_init,  MRB_SYM(initialize), MRB_ARGS_OPT(1)),
+  MRB_MT_ENTRY(random_m_rand,  MRB_SYM(rand), MRB_ARGS_OPT(1)),
+  MRB_MT_ENTRY(random_m_srand, MRB_SYM(srand), MRB_ARGS_OPT(1)),
+  MRB_MT_ENTRY(random_m_bytes, MRB_SYM(bytes), MRB_ARGS_REQ(1)),
+};
+
+void mrb_mruby_random_gem_init(mrb_state *mrb)
+{
+  struct RClass *array = mrb->array_class;
+
+  mrb_static_assert(sizeof(rand_state) <= ISTRUCT_DATA_SIZE);
+
+  struct RClass *random = mrb_define_class_id(mrb, MRB_SYM(Random), mrb->object_class);
+  mrb_const_set(mrb, mrb_obj_value(mrb->object_class), ID_RANDOM, mrb_obj_value(random));
+  MRB_SET_INSTANCE_TT(random, MRB_TT_ISTRUCT);
+  mrb_define_class_method_id(mrb, random, MRB_SYM(rand), random_f_rand, MRB_ARGS_OPT(1));
+  mrb_define_class_method_id(mrb, random, MRB_SYM(srand), random_f_srand, MRB_ARGS_OPT(1));
+  mrb_define_class_method_id(mrb, random, MRB_SYM(bytes), random_f_bytes, MRB_ARGS_REQ(1));
+
+  mrb_define_private_method_id(mrb, mrb->kernel_module, MRB_SYM(rand), random_f_rand, MRB_ARGS_OPT(1));
+  mrb_define_private_method_id(mrb, mrb->kernel_module, MRB_SYM(srand), random_f_srand, MRB_ARGS_OPT(1));
+  MRB_MT_INIT_ROM(mrb, random, random_rom_entries);
+  mrb_define_method_id(mrb, array, MRB_SYM(shuffle), mrb_ary_shuffle, MRB_ARGS_OPT(1));
+  mrb_define_method_id(mrb, array, MRB_SYM_B(shuffle), mrb_ary_shuffle_bang, MRB_ARGS_OPT(1));
+  mrb_define_method_id(mrb, array, MRB_SYM(sample), mrb_ary_sample, MRB_ARGS_OPT(2));
+
+  mrb_value d = mrb_obj_new(mrb, random, 0, NULL);
+  rand_state *t = random_ptr(d);
+  mrb_iv_set(mrb, mrb_obj_value(random), ID_RANDOM, d);
+
+  uint32_t seed = (uint32_t)time(NULL);
+  rand_seed(t, seed ^ (uint32_t)(uintptr_t)t);
+}
+
+void mrb_mruby_random_gem_final(mrb_state *mrb)
+{
+}
+
+/* ======== mruby-random: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+// #include <mruby.h> - in amalgam header
+void mrb_mruby_random_gem_init(mrb_state *mrb);
+void mrb_mruby_random_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_random_gem_init(mrb_state *mrb) {
+  mrb_mruby_random_gem_init(mrb);
+}
+
+void GENERATED_TMP_mrb_mruby_random_gem_final(mrb_state *mrb) {
+  mrb_mruby_random_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-random to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
+/* ======== mruby-exit: src/mruby_exit.c ======== */
+#include <stdlib.h>
+// #include <mruby.h> - in amalgam header
+// #include <mruby/error.h> - in amalgam header
+// #include <mruby/variable.h> - in amalgam header
+
+#ifndef EXIT_SUCCESS
+# define EXIT_SUCCESS 0
+#endif
+
+#ifndef EXIT_FAILURE
+# define EXIT_FAILURE 1
+#endif
+
+static int
+get_status(mrb_state *mrb)
+{
+  mrb_value status = mrb_true_value();
+
+  mrb_get_args(mrb, "|o", &status);
+  if (mrb_true_p(status)) return EXIT_SUCCESS;
+  if (mrb_false_p(status)) return EXIT_FAILURE;
+  return (int)mrb_as_int(mrb, status);
+}
+
+/*
+ *  call-seq:
+ *     exit(status=true)
+ *
+ *  Initiates the termination of the Ruby script by raising the
+ *  SystemExit exception. This exception may be caught. The
+ *  optional parameter is used to return a status code to the invoking
+ *  environment.
+ *
+ *  `true` and `false` of _status_ means success and failure
+ *  respectively.  The interpretation of other integer values are
+ *  system dependent.
+ *
+ *     exit(0)
+ */
+static mrb_value
+f_exit(mrb_state *mrb, mrb_value self)
+{
+  int status = get_status(mrb);
+  mrb_value exc = mrb_obj_new(mrb, mrb_exc_get_id(mrb, MRB_SYM(SystemExit)), 0, NULL);
+  struct RException *e = mrb_exc_ptr(exc);
+  e->flags |= MRB_EXC_EXIT;
+  mrb_iv_set(mrb, exc, MRB_SYM(status), mrb_int_value(mrb, (mrb_int)status));
+  mrb_exc_raise(mrb, exc);
+  /* not reached */
+  return mrb_nil_value();
+}
+
+/*
+ *  call-seq:
+ *     exit!(status=true)
+ *
+ *  Exits the process immediately. No exit handlers are run.
+ *  <em>status</em> is returned to the underlying system as the
+ *  exit status.
+ *
+ *     exit!(0)
+ */
+static mrb_value
+f_exit_bang(mrb_state *mrb, mrb_value self)
+{
+  exit(get_status(mrb));
+  /* not reached */
+  return mrb_nil_value();
+}
+
+void
+mrb_mruby_exit_gem_init(mrb_state* mrb)
+{
+  mrb_define_class_id(mrb, MRB_SYM(SystemExit), E_EXCEPTION);
+  mrb_define_private_method_id(mrb, mrb->kernel_module, MRB_SYM(exit), f_exit, MRB_ARGS_OPT(1));
+  mrb_define_private_method_id(mrb, mrb->kernel_module, MRB_SYM_B(exit), f_exit_bang, MRB_ARGS_OPT(1));
+}
+
+void
+mrb_mruby_exit_gem_final(mrb_state* mrb)
+{
+}
+
+/* ======== mruby-exit: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+// #include <mruby.h> - in amalgam header
+void mrb_mruby_exit_gem_init(mrb_state *mrb);
+void mrb_mruby_exit_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_exit_gem_init(mrb_state *mrb) {
+  mrb_mruby_exit_gem_init(mrb);
+}
+
+void GENERATED_TMP_mrb_mruby_exit_gem_final(mrb_state *mrb) {
+  mrb_mruby_exit_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-exit to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
+/* ======== mruby-binding: src/binding.c ======== */
+// #include <mruby.h> - in amalgam header
+// #include <mruby/array.h> - in amalgam header
+// #include <mruby/class.h> - in amalgam header
+// #include <mruby/hash.h> - in amalgam header
+// #include <mruby/proc.h> - in amalgam header
+// #include <mruby/variable.h> - in amalgam header
+// #include <mruby/opcode.h> - in amalgam header
+// #include <mruby/debug.h> - in amalgam header
+// #include <mruby/internal.h> - in amalgam header
+
+#define BINDING_UPPER_DEFAULT  20
+#define BINDING_UPPER_MINIMUM  10
+#define BINDING_UPPER_MAXIMUM 100
+
+#ifndef MRB_BINDING_UPPER_MAX
+# define BINDING_UPPER_MAX BINDING_UPPER_DEFAULT
+#else
+# if (MRB_BINDING_UPPER_MAX) > BINDING_UPPER_MAXIMUM
+#  define BINDING_UPPER_MAX BINDING_UPPER_MAXIMUM
+# elif (MRB_BINDING_UPPER_MAX) < BINDING_UPPER_MINIMUM
+#  define BINDING_UPPER_MAX BINDING_UPPER_MINIMUM
+# else
+#  define BINDING_UPPER_MAX MRB_BINDING_UPPER_MAX
+# endif
+#endif
+
+static mrb_int
+binding_extract_pc(mrb_state *mrb, mrb_value binding)
+{
+  mrb_value obj = mrb_iv_get(mrb, binding, MRB_SYM(pc));
+  if (mrb_nil_p(obj)) {
+    return -1;
+  }
+  else {
+    mrb_check_type(mrb, obj, MRB_TT_INTEGER);
+    return mrb_int(mrb, obj);
+  }
+}
+
+const struct RProc *
+mrb_binding_extract_proc(mrb_state *mrb, mrb_value binding)
+{
+  mrb_value obj = mrb_iv_get(mrb, binding, MRB_SYM(proc));
+  mrb_check_type(mrb, obj, MRB_TT_PROC);
+  return mrb_proc_ptr(obj);
+}
+
+struct REnv *
+mrb_binding_extract_env(mrb_state *mrb, mrb_value binding)
+{
+  mrb_value obj = mrb_iv_get(mrb, binding, MRB_SYM(env));
+  if (mrb_nil_p(obj)) {
+    return NULL;
+  }
+  else {
+    mrb_check_type(mrb, obj, MRB_TT_ENV);
+    return (struct REnv*)mrb_obj_ptr(obj);
+  }
+}
+
+static mrb_irep *
+binding_irep_new_lvspace(mrb_state *mrb)
+{
+  static const mrb_code iseq_dummy[] = { OP_RETURN, 0 };
+
+  mrb_irep *irep = mrb_add_irep(mrb);
+  irep->flags = MRB_ISEQ_NO_FREE;
+  irep->iseq = iseq_dummy;
+  irep->ilen = sizeof(iseq_dummy) / sizeof(iseq_dummy[0]);
+  irep->lv = NULL;
+  irep->nlocals = 1;
+  irep->nregs = 1;
+  return irep;
+}
+
+static struct RProc *
+binding_proc_new_lvspace(mrb_state *mrb, const struct RProc *upper, struct REnv *env)
+{
+  struct RProc *lvspace = MRB_OBJ_ALLOC(mrb, MRB_TT_PROC, mrb->proc_class);
+  lvspace->body.irep = binding_irep_new_lvspace(mrb);
+  lvspace->upper = upper;
+  if (env && env->tt == MRB_TT_ENV) {
+    lvspace->e.env = env;
+    lvspace->flags |= MRB_PROC_ENVSET;
+  }
+  return lvspace;
+}
+
+static struct REnv *
+binding_env_new_lvspace(mrb_state *mrb, const struct REnv *e)
+{
+  struct REnv *env = MRB_OBJ_ALLOC(mrb, MRB_TT_ENV, NULL);
+  mrb_value *stacks = (mrb_value*)mrb_calloc(mrb, 1, sizeof(mrb_value));
+  env->mid = 0;
+  env->stack = stacks;
+  if (e && e->stack && MRB_ENV_LEN(e) > 0) {
+    env->stack[0] = e->stack[0];
+  }
+  else {
+    env->stack[0] = mrb_nil_value();
+  }
+  MRB_ENV_SET_LEN(env, 1);
+  return env;
+}
+
+static void
+binding_check_proc_upper_count(mrb_state *mrb, const struct RProc *proc)
+{
+  for (size_t count = 0; proc && !MRB_PROC_CFUNC_P(proc); proc = proc->upper) {
+    count++;
+    if (count > BINDING_UPPER_MAX) {
+      mrb_raise(mrb, E_RUNTIME_ERROR,
+                "too many upper procs for local variables (mruby limitation; maximum is " MRB_STRINGIZE(BINDING_UPPER_MAX) ")");
+    }
+    if (MRB_PROC_SCOPE_P(proc)) break;
+  }
+}
+
+mrb_bool
+mrb_binding_p(mrb_state *mrb, mrb_value obj)
+{
+  if (!mrb_obj_is_kind_of(mrb, obj, mrb_class_get_id(mrb, MRB_SYM(Binding)))) return FALSE;
+  if (mrb_type(obj) != MRB_TT_OBJECT) return FALSE;
+  if (!mrb_obj_iv_defined(mrb, mrb_obj_ptr(obj), MRB_SYM(proc))) return FALSE;
+  if (!mrb_obj_iv_defined(mrb, mrb_obj_ptr(obj), MRB_SYM(recv))) return FALSE;
+  if (!mrb_obj_iv_defined(mrb, mrb_obj_ptr(obj), MRB_SYM(env))) return FALSE;
+  return TRUE;
+}
+
+static void
+binding_type_ensure(mrb_state *mrb, mrb_value obj)
+{
+  if (mrb_binding_p(mrb, obj)) return;
+  mrb_raise(mrb, E_TYPE_ERROR, "not a binding");
+}
+
+static struct RProc*
+binding_wrap_lvspace(mrb_state *mrb, const struct RProc *proc, struct REnv **envp)
+{
+  /*
+   * local variable space: It is a space to hold the top-level variable of
+   * binding.eval and binding.local_variable_set.
+   */
+
+  struct RProc *lvspace = binding_proc_new_lvspace(mrb, proc, *envp);
+  *envp = binding_env_new_lvspace(mrb, *envp);
+  return lvspace;
+}
+
+static mrb_value
+binding_initialize_copy(mrb_state *mrb, mrb_value binding)
+{
+  mrb_value src = mrb_get_arg1(mrb);
+  binding_type_ensure(mrb, src);
+  const struct RProc *src_proc = mrb_binding_extract_proc(mrb, src);
+  struct REnv *src_env = mrb_binding_extract_env(mrb, src);
+
+  mrb_check_frozen(mrb, mrb_obj_ptr(binding));
+
+  struct RProc *lvspace;
+  struct REnv *env;
+  if (MRB_ENV_LEN(src_env) < 2) {
+    /* when local variables of src are self only */
+    env = src_proc->e.env;
+    lvspace = binding_wrap_lvspace(mrb, src_proc->upper, &env);
+  }
+  else {
+    binding_check_proc_upper_count(mrb, src_proc);
+
+    env = src_env;
+    lvspace = binding_wrap_lvspace(mrb, src_proc, &env);
+
+    // The reason for using the mrb_obj_iv_set_force() function is to allow local
+    // variables to be modified even if src is frozen. This behavior is CRuby imitation.
+    src_proc = binding_wrap_lvspace(mrb, src_proc, &src_env);
+    struct RObject *o = mrb_obj_ptr(src);
+    mrb_obj_iv_set_force(mrb, o, MRB_SYM(proc), mrb_obj_value((struct RProc*)src_proc));
+    mrb_obj_iv_set_force(mrb, o, MRB_SYM(env), mrb_obj_value(src_env));
+  }
+  mrb_iv_set(mrb, binding, MRB_SYM(proc), mrb_obj_value(lvspace));
+  mrb_iv_set(mrb, binding, MRB_SYM(env), mrb_obj_value(env));
+
+  return binding;
+}
+
+static mrb_noreturn void
+badname_error(mrb_state *mrb, mrb_sym id)
+{
+  mrb_raisef(mrb, E_NAME_ERROR, "wrong local variable name %!n for binding", id);
+}
+
+static void
+binding_local_variable_name_check(mrb_state *mrb, mrb_sym id)
+{
+  if (id == 0) {
+    badname_error(mrb, id);
+  }
+
+  mrb_int len;
+  const char *name = mrb_sym_name_len(mrb, id, &len);
+  if (len == 0) {
+    badname_error(mrb, id);
+  }
+
+  if (ISASCII(*name) && !(*name == '_' || ISLOWER(*name))) {
+    badname_error(mrb, id);
+  }
+  len--;
+  name++;
+
+  for (; len > 0; len--, name++) {
+    if (ISASCII(*name) && !(*name == '_' || ISALNUM(*name))) {
+      badname_error(mrb, id);
+    }
+  }
+}
+
+static mrb_value *
+binding_local_variable_search(mrb_state *mrb, const struct RProc *proc, struct REnv *env, mrb_sym varname)
+{
+  binding_local_variable_name_check(mrb, varname);
+
+  while (proc) {
+    if (MRB_PROC_CFUNC_P(proc)) break;
+
+    const mrb_irep *irep = proc->body.irep;
+    const mrb_sym *lv;
+    if (irep && (lv = irep->lv)) {
+      for (int i = 0; i + 1 < irep->nlocals; i++, lv++) {
+        if (varname == *lv) {
+          return (env && MRB_ENV_LEN(env) > i) ? &env->stack[i + 1] : NULL;
+        }
+      }
+    }
+
+    if (MRB_PROC_SCOPE_P(proc)) break;
+    env = MRB_PROC_ENV(proc);
+    proc = proc->upper;
+  }
+
+  return NULL;
+}
+
+/*
+ * call-seq:
+ *  local_variable_defined?(symbol) -> bool
+ *
+ * Returns true if a local variable with the given name is defined
+ * in the binding's context, false otherwise.
+ *
+ *   def foo
+ *     a = 1
+ *     b = binding
+ *     b.local_variable_defined?(:a)  #=> true
+ *     b.local_variable_defined?(:c)  #=> false
+ *   end
+ *
+ *   x = 10
+ *   bind = binding
+ *   bind.local_variable_defined?(:x)     #=> true
+ *   bind.local_variable_defined?(:y)     #=> false
+ *   bind.local_variable_set(:y, 20)
+ *   bind.local_variable_defined?(:y)     #=> true
+ */
+static mrb_value
+binding_local_variable_defined_p(mrb_state *mrb, mrb_value self)
+{
+  mrb_sym varname;
+  mrb_get_args(mrb, "n", &varname);
+
+  const struct RProc *proc = mrb_binding_extract_proc(mrb, self);
+  struct REnv *env = mrb_binding_extract_env(mrb, self);
+  mrb_value *e = binding_local_variable_search(mrb, proc, env, varname);
+  if (e) {
+    return mrb_true_value();
+  }
+  else {
+    return mrb_false_value();
+  }
+}
+
+/*
+ * call-seq:
+ *  local_variable_get(symbol) -> object
+ *
+ * Returns the value of the local variable with the given name
+ * in the binding's context. Raises NameError if the variable
+ * is not defined.
+ *
+ *   def foo
+ *     a = 42
+ *     b = "hello"
+ *     bind = binding
+ *     bind.local_variable_get(:a)  #=> 42
+ *     bind.local_variable_get(:b)  #=> "hello"
+ *     bind.local_variable_get(:c)  #=> NameError
+ *   end
+ *
+ *   x = [1, 2, 3]
+ *   bind = binding
+ *   bind.local_variable_get(:x)      #=> [1, 2, 3]
+ *   x = "modified"
+ *   bind.local_variable_get(:x)      #=> "modified"
+ */
+static mrb_value
+binding_local_variable_get(mrb_state *mrb, mrb_value self)
+{
+  mrb_sym varname;
+  mrb_get_args(mrb, "n", &varname);
+
+  const struct RProc *proc = mrb_binding_extract_proc(mrb, self);
+  struct REnv *env = mrb_binding_extract_env(mrb, self);
+  mrb_value *e = binding_local_variable_search(mrb, proc, env, varname);
+  if (!e) {
+    mrb_raisef(mrb, E_NAME_ERROR, "local variable %!n is not defined", varname);
+  }
+
+  return *e;
+}
+
+/*
+ * call-seq:
+ *   binding.local_variable_set(symbol, obj) -> obj
+ *
+ * Set local variable named symbol as obj in binding's context.
+ * If the variable is not defined in the binding, it will be created.
+ *
+ *   def foo
+ *     a = 1
+ *     binding.local_variable_set(:a, 2)
+ *     binding.local_variable_set(:b, 3)
+ *     [a, b]  #=> [2, 3]
+ *   end
+ */
+static mrb_value
+binding_local_variable_set(mrb_state *mrb, mrb_value self)
+{
+  mrb_sym varname;
+  mrb_value obj;
+  mrb_get_args(mrb, "no", &varname, &obj);
+
+  const struct RProc *proc = mrb_binding_extract_proc(mrb, self);
+  struct REnv *env = mrb_binding_extract_env(mrb, self);
+  mrb_value *e = binding_local_variable_search(mrb, proc, env, varname);
+  if (e) {
+    *e = obj;
+    if (!mrb_immediate_p(obj)) {
+      mrb_field_write_barrier(mrb, (struct RBasic*)env, (struct RBasic*)mrb_obj_ptr(obj));
+    }
+  }
+  else {
+    mrb_proc_merge_lvar(mrb, (mrb_irep*)proc->body.irep, env, 1, &varname, &obj);
+  }
+
+  return obj;
+}
+
+/*
+ * call-seq:
+ *   binding.local_variables -> array
+ *
+ * Returns an array of symbols representing the names of the local variables
+ * in the binding.
+ *
+ *   def foo
+ *     a = 1
+ *     b = 2
+ *     binding.local_variables  #=> [:a, :b]
+ *   end
+ */
+static mrb_value
+binding_local_variables(mrb_state *mrb, mrb_value self)
+{
+  const struct RProc *proc = mrb_proc_ptr(mrb_iv_get(mrb, self, MRB_SYM(proc)));
+  return mrb_proc_local_variables(mrb, proc);
+}
+
+/*
+ * call-seq:
+ *   binding.receiver -> object
+ *
+ * Returns the bound receiver of the binding object.
+ *
+ *   class Demo
+ *     def get_binding
+ *       binding
+ *     end
+ *   end
+ *   Demo.new.get_binding.receiver  #=> #<Demo:0x...>
+ */
+static mrb_value
+binding_receiver(mrb_state *mrb, mrb_value self)
+{
+  return mrb_iv_get(mrb, self, MRB_SYM(recv));
+}
+
+/*
+ * call-seq:
+ *  source_location -> [String, Integer]
+ */
+static mrb_value
+binding_source_location(mrb_state *mrb, mrb_value self)
+{
+  if (mrb_iv_defined(mrb, self, MRB_SYM(source_location))) {
+    return mrb_iv_get(mrb, self, MRB_SYM(source_location));
+  }
+
+  mrb_value srcloc;
+  const struct RProc *proc = mrb_binding_extract_proc(mrb, self);
+  if (!proc || MRB_PROC_CFUNC_P(proc) ||
+      !proc->upper || MRB_PROC_CFUNC_P(proc->upper)) {
+    srcloc = mrb_nil_value();
+  }
+  else {
+    const mrb_irep *irep = proc->upper->body.irep;
+    mrb_int pc = binding_extract_pc(mrb, self);
+    if (pc < 0) {
+      srcloc = mrb_nil_value();
+    }
+    else {
+      const char *fname;
+      int32_t line;
+
+      if (!mrb_debug_get_position(mrb, irep, (uint32_t)pc, &line, &fname)) {
+        srcloc  = mrb_nil_value();
+      }
+      else {
+        srcloc = mrb_assoc_new(mrb, mrb_str_new_cstr(mrb, fname), mrb_fixnum_value(line));
+      }
+    }
+  }
+
+  if (!mrb_frozen_p(mrb_obj_ptr(self))) {
+    mrb_iv_set(mrb, self, MRB_SYM(source_location), srcloc);
+  }
+  return srcloc;
+}
+
+mrb_value
+mrb_binding_new(mrb_state *mrb, const struct RProc *proc, mrb_value recv, struct REnv *env)
+{
+  struct RObject *binding = MRB_OBJ_ALLOC(mrb, MRB_TT_OBJECT, mrb_class_get_id(mrb, MRB_SYM(Binding)));
+
+  if (proc && !MRB_PROC_CFUNC_P(proc)) {
+    const mrb_irep *irep = proc->body.irep;
+    mrb_obj_iv_set(mrb, binding, MRB_SYM(pc), mrb_fixnum_value(mrb->c->ci[-1].pc - irep->iseq - 1 /* step back */));
+  }
+  proc = binding_wrap_lvspace(mrb, proc, &env);
+
+  mrb_obj_iv_set(mrb, binding, MRB_SYM(proc), mrb_obj_value((void*)proc));
+  mrb_obj_iv_set(mrb, binding, MRB_SYM(recv), recv);
+  mrb_obj_iv_set(mrb, binding, MRB_SYM(env), mrb_obj_value(env));
+
+  return mrb_obj_value(binding);
+}
+
+/*
+ * call-seq:
+ *   binding -> binding
+ *
+ * Returns a Binding object, describing the variable and method bindings
+ * at the point of call. This object can be used when calling eval to
+ * execute the evaluated command in this environment.
+ *
+ *   def get_binding(param)
+ *     binding
+ *   end
+ *   b = get_binding("hello")
+ *   b.eval("param")  #=> "hello"
+ */
+static mrb_noreturn void
+caller_error(mrb_state *mrb)
+{
+  mrb_raise(mrb, E_RUNTIME_ERROR, "Cannot create Binding object for non-Ruby caller");
+}
+
+static mrb_value
+mrb_f_binding(mrb_state *mrb, mrb_value self)
+{
+  struct RProc *proc;
+  struct REnv *env;
+
+  if (mrb->c->ci->cci != 0) {
+    caller_error(mrb);
+  }
+  proc = (struct RProc*)mrb_proc_get_caller(mrb, &env);
+  if (!env || MRB_PROC_CFUNC_P(proc)) {
+    caller_error(mrb);
+  }
+  return mrb_binding_new(mrb, proc, self, env);
+}
+
+void
+mrb_mruby_binding_gem_init(mrb_state *mrb)
+{
+  struct RClass *binding = mrb_define_class_id(mrb, MRB_SYM(Binding), mrb->object_class);
+  MRB_SET_INSTANCE_TT(binding, MRB_TT_OBJECT);
+  MRB_UNDEF_ALLOCATOR(binding);
+  mrb_undef_class_method_id(mrb, binding, MRB_SYM(new));
+  mrb_undef_class_method_id(mrb, binding, MRB_SYM(allocate));
+
+  mrb_define_private_method_id(mrb, mrb->kernel_module, MRB_SYM(binding), mrb_f_binding, MRB_ARGS_NONE());
+
+  mrb_define_private_method_id(mrb, binding, MRB_SYM(initialize_copy), binding_initialize_copy, MRB_ARGS_REQ(1));
+  mrb_define_method_id(mrb, binding, MRB_SYM_Q(local_variable_defined), binding_local_variable_defined_p, MRB_ARGS_REQ(1));
+  mrb_define_method_id(mrb, binding, MRB_SYM(local_variable_get), binding_local_variable_get, MRB_ARGS_REQ(1));
+  mrb_define_method_id(mrb, binding, MRB_SYM(local_variable_set), binding_local_variable_set, MRB_ARGS_REQ(2));
+  mrb_define_method_id(mrb, binding, MRB_SYM(local_variables), binding_local_variables, MRB_ARGS_NONE());
+  mrb_define_method_id(mrb, binding, MRB_SYM(receiver), binding_receiver, MRB_ARGS_NONE());
+  mrb_define_method_id(mrb, binding, MRB_SYM(source_location), binding_source_location, MRB_ARGS_NONE());
+  mrb_define_method_id(mrb, binding, MRB_SYM(inspect), mrb_any_to_s, MRB_ARGS_NONE());
+}
+
+void
+mrb_mruby_binding_gem_final(mrb_state *mrb)
+{
+}
+
+/* ======== mruby-binding: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+// #include <mruby.h> - in amalgam header
+void mrb_mruby_binding_gem_init(mrb_state *mrb);
+void mrb_mruby_binding_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_binding_gem_init(mrb_state *mrb) {
+  mrb_mruby_binding_gem_init(mrb);
+}
+
+void GENERATED_TMP_mrb_mruby_binding_gem_final(mrb_state *mrb) {
+  mrb_mruby_binding_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-binding to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
+/* ======== mruby-eval: src/eval.c ======== */
+// #include <mruby.h> - in amalgam header
+// #include <mruby/array.h> - in amalgam header
+// #include <mruby/class.h> - in amalgam header
+// #include <mruby/compile.h> - in amalgam header
+// #include <mruby/irep.h> - in amalgam header
+// #include <mruby/proc.h> - in amalgam header
+// #include <mruby/opcode.h> - in amalgam header
+// #include <mruby/error.h> - in amalgam header
+// #include <mruby/variable.h> - in amalgam header
+// #include <mruby/internal.h> - in amalgam header
+
+/* provided by mruby-binding */
+mrb_bool mrb_binding_p(mrb_state *mrb, mrb_value binding);
+const struct RProc * mrb_binding_extract_proc(mrb_state *mrb, mrb_value binding);
+struct REnv * mrb_binding_extract_env(mrb_state *mrb, mrb_value binding);
+
+/* provided by mruby-compiler */
+typedef mrb_bool mrb_parser_foreach_top_variable_func(mrb_state *mrb, mrb_sym sym, void *user);
+void mrb_parser_foreach_top_variable(mrb_state *mrb, struct mrb_parser_state *p, mrb_parser_foreach_top_variable_func *func, void *user);
+
+static struct RProc*
+create_proc_from_string(mrb_state *mrb, const char *s, mrb_int len, mrb_value binding, const char *file, mrb_int line)
+{
+  mrb_ccontext *cxt;
+  struct mrb_parser_state *p;
+  struct RProc *proc;
+  const struct RProc *scope;
+  struct REnv *e;
+  mrb_callinfo *ci; /* callinfo of eval caller */
+  struct RClass *target_class = NULL;
+  struct mrb_context *c = mrb->c;
+
+  if (!mrb_nil_p(binding)) {
+    if (!mrb_binding_p(mrb, binding)) {
+      mrb_raisef(mrb, E_TYPE_ERROR, "wrong argument type %C (expected binding)",
+                 mrb_obj_class(mrb, binding));
+    }
+    scope = mrb_binding_extract_proc(mrb, binding);
+    if (MRB_PROC_CFUNC_P(scope)) {
+      e = NULL;
+    }
+    else {
+      e = mrb_binding_extract_env(mrb, binding);
+      mrb_assert(e != NULL);
+    }
+  }
+  else {
+    ci = (c->ci > c->cibase) ? c->ci - 1 : c->cibase;
+    scope = ci->proc;
+    e = NULL;
+  }
+
+  if (file) {
+    if (strlen(file) >= UINT16_MAX) {
+      mrb_raise(mrb, E_ARGUMENT_ERROR, "filename too long");
+    }
+  }
+  else {
+    file = "(eval)";
+  }
+
+  cxt = mrb_ccontext_new(mrb);
+  cxt->lineno = (uint16_t)line;
+
+  mrb_ccontext_filename(mrb, cxt, file);
+  cxt->capture_errors = TRUE;
+  cxt->no_optimize = TRUE;
+  cxt->upper = scope && MRB_PROC_CFUNC_P(scope) ? NULL : scope;
+
+  p = mrb_parse_nstring(mrb, s, len, cxt);
+
+  /* only occur when memory ran out */
+  if (!p) {
+    mrb_ccontext_free(mrb, cxt);
+    mrb_raise(mrb, E_RUNTIME_ERROR, "Failed to create parser state (out of memory)");
+  }
+
+  if (0 < p->nerr) {
+    /* parse error */
+    mrb_value str;
+
+    mrb_ccontext_free(mrb, cxt);
+    if (!p->error_buffer[0].message) {
+      mrb_parser_free(p);
+      mrb_raise(mrb, E_SYNTAX_ERROR, "compile error");
+    }
+    if (file) {
+      str = mrb_format(mrb, "file %s line %d: %s",
+                       file,
+                       p->error_buffer[0].lineno,
+                       p->error_buffer[0].message);
+    }
+    else {
+      str = mrb_format(mrb, "line %d: %s",
+                       p->error_buffer[0].lineno,
+                       p->error_buffer[0].message);
+    }
+    mrb_parser_free(p);
+    mrb_exc_raise(mrb, mrb_exc_new_str(mrb, E_SYNTAX_ERROR, str));
+  }
+
+  proc = mrb_generate_code(mrb, p);
+  if (proc == NULL) {
+    /* codegen error */
+    mrb_parser_free(p);
+    mrb_ccontext_free(mrb, cxt);
+    mrb_raise(mrb, E_SCRIPT_ERROR, "codegen error");
+  }
+  if (c->ci > c->cibase) {
+    ci = &c->ci[-1];
+  }
+  else {
+    ci = c->cibase;
+  }
+  if (scope) {
+    target_class = MRB_PROC_TARGET_CLASS(scope);
+    if (!MRB_PROC_CFUNC_P(scope)) {
+      if (e == NULL) {
+        /* when `binding` is nil */
+        e = mrb_vm_ci_env(ci);
+        if (e == NULL) {
+          e = mrb_env_new(mrb, c, ci, ci->proc->body.irep->nlocals, ci->stack, target_class);
+          ci->u.env = e;
+        }
+      }
+      proc->e.env = e;
+      proc->flags |= MRB_PROC_ENVSET;
+      mrb_field_write_barrier(mrb, (struct RBasic*)proc, (struct RBasic*)e);
+    }
+  }
+  proc->upper = scope;
+  mrb_vm_ci_target_class_set(mrb->c->ci, target_class);
+  /* mrb_codedump_all(mrb, proc); */
+
+  mrb_parser_free(p);
+  mrb_ccontext_free(mrb, cxt);
+
+  return proc;
+}
+
+static mrb_value
+eval_irep(mrb_state *mrb, mrb_value self, struct RProc *proc)
+{
+  mrb_callinfo *ci = mrb->c->ci;
+
+  /* no argument passed from eval() */
+  ci->n = 0;
+  ci->nk = 0;
+  /* clear visibility */
+  MRB_CI_SET_VISIBILITY_BREAK(ci);
+  /* clear block */
+  ci->stack[1] = mrb_nil_value();
+  return mrb_exec_irep(mrb, self, proc);
+}
+
+static void
+binding_eval_error_check(mrb_state *mrb, struct mrb_parser_state *p, const char *file)
+{
+  if (!p) {
+    mrb_raise(mrb, E_RUNTIME_ERROR, "Failed to create parser state (out of memory)");
+  }
+
+  if (0 < p->nerr) {
+    if (p->mrb->exc) {
+      mrb_exc_raise(mrb, mrb_obj_value(p->mrb->exc));
+    }
+
+    mrb_value str;
+
+    if (file) {
+      str = mrb_format(mrb, "file %s line %d: %s",
+                       file,
+                       p->error_buffer[0].lineno,
+                       p->error_buffer[0].message);
+    }
+    else {
+      str = mrb_format(mrb, "line %d: %s",
+                       p->error_buffer[0].lineno,
+                       p->error_buffer[0].message);
+    }
+    mrb_exc_raise(mrb, mrb_exc_new_str(mrb, E_SYNTAX_ERROR, str));
+  }
+}
+
+#define LV_BUFFERS 8
+
+struct expand_lvspace {
+  mrb_irep *irep;
+  struct REnv *env;
+  int numvar;
+  mrb_sym syms[LV_BUFFERS];
+};
+
+static mrb_bool
+expand_lvspace(mrb_state *mrb, mrb_sym sym, void *user)
+{
+  struct expand_lvspace *p = (struct expand_lvspace*)user;
+  mrb_int symlen;
+  const char *symname = mrb_sym_name_len(mrb, sym, &symlen);
+
+  if (symname && symlen > 0) {
+    if (symname[0] != '&' && symname[0] != '*') {
+      p->syms[p->numvar++] = sym;
+      if (p->numvar >= LV_BUFFERS) {
+        mrb_proc_merge_lvar(mrb, p->irep, p->env, p->numvar, p->syms, NULL);
+        p->numvar = 0;
+      }
+    }
+  }
+
+  return TRUE;
+}
+
+struct binding_eval_prepare_body {
+  mrb_value binding;
+  const char *file;
+  mrb_ccontext *cxt;
+  struct mrb_parser_state *pstate;
+};
+
+static mrb_value
+binding_eval_prepare_body(mrb_state *mrb, void *opaque)
+{
+  struct binding_eval_prepare_body *p = (struct binding_eval_prepare_body*)opaque;
+  binding_eval_error_check(mrb, p->pstate, p->file);
+
+  struct expand_lvspace args = {
+    (mrb_irep*)p->cxt->upper->body.irep,
+    mrb_binding_extract_env(mrb, p->binding),
+    0,
+    { 0 }
+  };
+  mrb_parser_foreach_top_variable(mrb, p->pstate, expand_lvspace, &args);
+  if (args.numvar > 0) {
+    mrb_proc_merge_lvar(mrb, args.irep, args.env, args.numvar, args.syms, NULL);
+  }
+
+  return mrb_nil_value();
+}
+
+static void
+binding_eval_prepare(mrb_state *mrb, mrb_value binding, const char *expr, mrb_int exprlen, const char *file)
+{
+  struct binding_eval_prepare_body d = { binding };
+  const struct RProc *proc = mrb_binding_extract_proc(mrb, binding);
+  mrb_assert(!MRB_PROC_CFUNC_P(proc));
+
+  d.cxt = mrb_ccontext_new(mrb);
+  d.file = mrb_ccontext_filename(mrb, d.cxt, file ? file : "(eval)");
+  d.cxt->capture_errors = TRUE;
+  d.cxt->upper = proc;
+  d.pstate = mrb_parse_nstring(mrb, expr, exprlen, d.cxt);
+
+  mrb_value ret;
+  MRB_ENSURE(mrb, ret, binding_eval_prepare_body, &d) {
+    if (d.pstate) mrb_parser_free(d.pstate);
+    if (d.cxt) mrb_ccontext_free(mrb, d.cxt);
+  }
+}
+
+/*
+ * call-seq:
+ *   eval(string, binding = nil, filename = nil, lineno = 1) -> obj
+ *
+ * Evaluates the Ruby expression(s) in string. If binding is given,
+ * which must be a Binding object, the evaluation is performed in its
+ * context. If filename is given, it is used for error reporting.
+ * If lineno is given, it is used as the starting line number for error reporting.
+ *
+ *   eval("1 + 2")                    #=> 3
+ *   eval("x = 10; x * 2")            #=> 20
+ *
+ *   x = 5
+ *   b = binding
+ *   eval("x", b)                     #=> 5
+ *   eval("x = 100", b)               #=> 100
+ *   x                                #=> 100
+ */
+static mrb_value
+f_eval(mrb_state *mrb, mrb_value self)
+{
+  const char *s;
+  mrb_int len;
+  mrb_value binding = mrb_nil_value();
+  const char *file = NULL;
+  mrb_int line = 1;
+
+  mrb_get_args(mrb, "s|ozi", &s, &len, &binding, &file, &line);
+
+  if (!mrb_nil_p(binding)) {
+    binding_eval_prepare(mrb, binding, s, len, file);
+  }
+  struct RProc *proc = create_proc_from_string(mrb, s, len, binding, file, line);
+  if (!mrb_nil_p(binding)) {
+    self = mrb_iv_get(mrb, binding, MRB_SYM(recv));
+  }
+  mrb_assert(!MRB_PROC_CFUNC_P(proc));
+  return eval_irep(mrb, self, proc);
+}
+
+/*
+ * call-seq:
+ *   obj.instance_eval(string, filename = nil, lineno = 1) -> obj
+ *   obj.instance_eval {|obj| block } -> obj
+ *
+ * Evaluates a string containing Ruby source code, or the given block,
+ * within the context of the receiver (obj). In order to set the context,
+ * the variable self is set to obj while the code is executing, giving
+ * the code access to obj's instance variables and private methods.
+ *
+ *   class KlassWithSecret
+ *     def initialize
+ *       @secret = 99
+ *     end
+ *     private
+ *     def the_secret
+ *       "Ssssh! The secret is #{@secret}."
+ *     end
+ *   end
+ *   k = KlassWithSecret.new
+ *   k.instance_eval { @secret }          #=> 99
+ *   k.instance_eval { the_secret }       #=> "Ssssh! The secret is 99."
+ *   k.instance_eval("@secret = 5")       #=> 5
+ */
+static mrb_value
+f_instance_eval(mrb_state *mrb, mrb_value self)
+{
+  if (!mrb_block_given_p(mrb)) {
+    const char *s;
+    mrb_int len;
+    const char *file = NULL;
+    mrb_int line = 1;
+
+    mrb_get_args(mrb, "s|zi", &s, &len, &file, &line);
+    struct RClass *c = mrb_singleton_class_ptr(mrb, self);
+    struct RProc *proc = create_proc_from_string(mrb, s, len, mrb_nil_value(), file, line);
+    MRB_PROC_SET_TARGET_CLASS(proc, c);
+    mrb_assert(!MRB_PROC_CFUNC_P(proc));
+    mrb_vm_ci_target_class_set(mrb->c->ci, c);
+    return eval_irep(mrb, self, proc);
+  }
+  else {
+    mrb_get_args(mrb, "");
+    return mrb_obj_instance_eval(mrb, self);
+  }
+}
+
+/*
+ * call-seq:
+ *   mod.class_eval(string, filename = nil, lineno = 1) -> obj
+ *   mod.class_eval {|mod| block } -> obj
+ *   mod.module_eval(string, filename = nil, lineno = 1) -> obj
+ *   mod.module_eval {|mod| block } -> obj
+ *
+ * Evaluates the string or block in the context of mod, except that when
+ * a block is given, constant/class variable lookup is not affected.
+ * This can be used to add methods to a class. module_eval returns the
+ * result of evaluating its argument.
+ *
+ *   class Thing
+ *   end
+ *   a = %q{def hello() "Hello there!" end}
+ *   Thing.module_eval(a)
+ *   puts Thing.new.hello()           #=> "Hello there!"
+ *
+ *   Thing.class_eval("@@var = 99")
+ *   Thing.class_eval { @@var }       #=> 99
+ */
+static mrb_value
+f_class_eval(mrb_state *mrb, mrb_value self)
+{
+  if (!mrb_block_given_p(mrb)) {
+    const char *s;
+    mrb_int len;
+    const char *file = NULL;
+    mrb_int line = 1;
+
+    mrb_get_args(mrb, "s|zi", &s, &len, &file, &line);
+    struct RProc *proc = create_proc_from_string(mrb, s, len, mrb_nil_value(), file, line);
+    MRB_PROC_SET_TARGET_CLASS(proc, mrb_class_ptr(self));
+    mrb_assert(!MRB_PROC_CFUNC_P(proc));
+    mrb_vm_ci_target_class_set(mrb->c->ci, mrb_class_ptr(self));
+    return eval_irep(mrb, self, proc);
+  }
+  else {
+    mrb_get_args(mrb, "");
+    return mrb_mod_module_eval(mrb, self);
+  }
+}
+
+/*
+ * call-seq:
+ *   binding.eval(string, filename = nil, lineno = 1) -> obj
+ *
+ * Evaluates the given string in the context of the binding.
+ * This is equivalent to calling eval(string, binding, filename, lineno).
+ *
+ *   def get_binding(param)
+ *     binding
+ *   end
+ *   b = get_binding("hello")
+ *   b.eval("param")                  #=> "hello"
+ *   b.eval("x = 10; x + param.length") #=> 15
+ */
+static mrb_value
+mrb_binding_eval(mrb_state *mrb, mrb_value binding)
+{
+  mrb_callinfo *ci = mrb->c->ci;
+  int argc = ci->n;
+  mrb_value *argv = ci->stack + 1;
+
+  if (argc < 15) {
+    argv[0] = mrb_ary_new_from_values(mrb, argc, argv);
+    argv[1] = argv[argc];       /* copy block */
+    ci->n = 15;
+  }
+  mrb_ary_splice(mrb, argv[0], 1, 0, binding); /* insert binding as 2nd argument */
+  return f_eval(mrb, binding);
+}
+
+void
+mrb_mruby_eval_gem_init(mrb_state* mrb)
+{
+  mrb_define_private_method_id(mrb, mrb->kernel_module, MRB_SYM(eval), f_eval, MRB_ARGS_ARG(1, 3));
+  mrb_define_method_id(mrb, mrb_class_get_id(mrb, MRB_SYM(BasicObject)), MRB_SYM(instance_eval), f_instance_eval, MRB_ARGS_OPT(3)|MRB_ARGS_BLOCK());
+  mrb_define_method_id(mrb, mrb->module_class, MRB_SYM(module_eval), f_class_eval, MRB_ARGS_OPT(3)|MRB_ARGS_BLOCK());
+  mrb_define_method_id(mrb, mrb->module_class, MRB_SYM(class_eval), f_class_eval, MRB_ARGS_OPT(3)|MRB_ARGS_BLOCK());
+
+  struct RClass *binding = mrb_class_get_id(mrb, MRB_SYM(Binding));
+  mrb_define_method_id(mrb, binding, MRB_SYM(eval), mrb_binding_eval, MRB_ARGS_ANY());
+}
+
+void
+mrb_mruby_eval_gem_final(mrb_state* mrb)
+{
+}
+
+/* ======== mruby-eval: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+// #include <mruby.h> - in amalgam header
+void mrb_mruby_eval_gem_init(mrb_state *mrb);
+void mrb_mruby_eval_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_eval_gem_init(mrb_state *mrb) {
+  mrb_mruby_eval_gem_init(mrb);
+}
+
+void GENERATED_TMP_mrb_mruby_eval_gem_final(mrb_state *mrb) {
+  mrb_mruby_eval_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-eval to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
+/* ======== mruby-method: src/method.c ======== */
+// #include <mruby.h> - in amalgam header
+// #include <mruby/array.h> - in amalgam header
+// #include <mruby/class.h> - in amalgam header
+// #include <mruby/variable.h> - in amalgam header
+// #include <mruby/proc.h> - in amalgam header
+// #include <mruby/string.h> - in amalgam header
+// #include <mruby/internal.h> - in amalgam header
+
+// Defined by mruby-proc-ext on which mruby-method depends
+mrb_value mrb_proc_parameters(mrb_state *mrb, mrb_value proc);
+mrb_value mrb_proc_source_location(mrb_state *mrb, const struct RProc *p);
+
+static mrb_value
+args_shift(mrb_state *mrb)
+{
+  mrb_callinfo *ci = mrb->c->ci;
+  mrb_value *argv = ci->stack + 1;
+
+  if (ci->n < 15) {
+    if (ci->n == 0) { goto argerr; }
+    mrb_assert(ci->nk == 0 || ci->nk == 15);
+    mrb_value obj = argv[0];
+    int count = ci->n + (ci->nk == 0 ? 0 : 1) + 1 /* block */ - 1 /* first value */;
+    memmove(argv, argv + 1, count * sizeof(mrb_value));
+    ci->n--;
+    return obj;
+  }
+  else if (RARRAY_LEN(*argv) > 0) {
+    return mrb_ary_shift(mrb, *argv);
+  }
+  else {
+  argerr:
+    mrb_argnum_error(mrb, 0, 1, -1);
+    return mrb_undef_value(); /* not reached */
+  }
+}
+
+static void
+args_unshift(mrb_state *mrb, mrb_value obj)
+{
+  mrb_callinfo *ci = mrb->c->ci;
+  mrb_value *argv = ci->stack + 1;
+
+  if (ci->n < 15) {
+    mrb_assert(ci->nk == 0 || ci->nk == 15);
+    mrb_value args = mrb_ary_new_from_values(mrb, ci->n, argv);
+    if (ci->nk == 0) {
+      mrb_value block = argv[ci->n];
+      argv[0] = args;
+      argv[1] = block;
+    }
+    else {
+      mrb_value keyword = argv[ci->n];
+      mrb_value block = argv[ci->n + 1];
+      argv[0] = args;
+      argv[1] = keyword;
+      argv[2] = block;
+    }
+    ci->n = 15;
+  }
+
+  mrb_ary_unshift(mrb, *argv, obj);
+}
+
+static const struct RProc*
+method_missing_prepare(mrb_state *mrb, mrb_sym *mid, mrb_value recv, struct RClass **tc)
+{
+  const mrb_sym id_method_missing = MRB_SYM(method_missing);
+  mrb_callinfo *ci = mrb->c->ci;
+
+  if (*mid == id_method_missing) {
+  method_missing: ;
+    int n = ci->n;
+    mrb_value *argv = ci->stack + 1;
+    mrb_value args = (n == 15) ? argv[0] : mrb_ary_new_from_values(mrb, n, argv);
+    mrb_method_missing(mrb, id_method_missing, recv, args);
+  }
+
+  *tc = mrb_class(mrb, recv);
+  mrb_method_t m = mrb_method_search_vm(mrb, tc, id_method_missing);
+  if (MRB_METHOD_UNDEF_P(m)) {
+    goto method_missing;
+  }
+
+  const struct RProc *proc;
+  if (MRB_METHOD_FUNC_P(m)) {
+    struct RProc *p = mrb_proc_new_cfunc(mrb, MRB_METHOD_FUNC(m));
+    MRB_PROC_SET_TARGET_CLASS(p, *tc);
+    proc = p;
+  }
+  else {
+    proc = MRB_METHOD_PROC(m);
+  }
+
+  args_unshift(mrb, mrb_symbol_value(*mid));
+  *mid = id_method_missing;
+
+  return proc;
+}
+
+static struct RObject *
+method_object_alloc(mrb_state *mrb, struct RClass *mclass)
+{
+  return MRB_OBJ_ALLOC(mrb, MRB_TT_OBJECT, mclass);
+}
+
+static const struct RProc*
+method_extract_proc(mrb_state *mrb, mrb_value self)
+{
+  mrb_value obj = mrb_iv_get(mrb, self, MRB_SYM(_proc));
+  if (mrb_nil_p(obj)) {
+    return NULL;
+  }
+  else {
+    mrb_check_type(mrb, obj, MRB_TT_PROC);
+    return mrb_proc_ptr(obj);
+  }
+}
+
+static mrb_value
+method_extract_receiver(mrb_state *mrb, mrb_value self)
+{
+  return mrb_iv_get(mrb, self, MRB_SYM(_recv));
+}
+
+static mrb_sym
+method_extract_mid(mrb_state *mrb, mrb_value self)
+{
+  mrb_value obj = mrb_iv_get(mrb, self, MRB_SYM(_name));
+  mrb_check_type(mrb, obj, MRB_TT_SYMBOL);
+  return mrb_symbol(obj);
+}
+
+static struct RClass*
+method_extract_owner(mrb_state *mrb, mrb_value self)
+{
+  mrb_value obj = mrb_iv_get(mrb, self, MRB_SYM(_owner));
+  switch (mrb_type(obj)) {
+    case MRB_TT_CLASS:
+    case MRB_TT_MODULE:
+    case MRB_TT_SCLASS:
+      break;
+    default:
+      mrb_raise(mrb, E_TYPE_ERROR, "not class/module as owner of method object");
+  }
+  return mrb_class_ptr(obj);
+}
+
+static void
+bind_check(mrb_state *mrb, mrb_value recv, mrb_value owner)
+{
+  if (!mrb_module_p(owner) &&
+      mrb_class_ptr(owner) != mrb_obj_class(mrb, recv) &&
+      !mrb_obj_is_kind_of(mrb, recv, mrb_class_ptr(owner))) {
+    if (mrb_sclass_p(owner)) {
+      mrb_raise(mrb, E_TYPE_ERROR, "singleton method called for a different object");
+    }
+    else {
+      mrb_raisef(mrb, E_TYPE_ERROR, "bind argument must be an instance of %v", owner);
+    }
+  }
+}
+
+/*
+ *  call-seq:
+ *     unbound_method.bind(obj) -> method
+ *
+ *  Bind unbound_method to obj. If Klass was the class
+ *  from which unbound_method was obtained,
+ *  obj.kind_of?(Klass) must be true.
+ *
+ *     class A
+ *       def test
+ *         puts "In A"
+ *       end
+ *     end
+ *     class B < A
+ *     end
+ *     um = B.instance_method(:test)
+ *     bm = um.bind(B.new)
+ *     bm.call
+ *     bm = um.bind(A.new)
+ *     bm.call
+ *
+ *  produces:
+ *
+ *     In A
+ *     In A
+ */
+
+static mrb_value
+unbound_method_bind(mrb_state *mrb, mrb_value self)
+{
+  mrb_value owner = mrb_iv_get(mrb, self, MRB_SYM(_owner));
+  mrb_value name = mrb_iv_get(mrb, self, MRB_SYM(_name));
+  mrb_value proc = mrb_iv_get(mrb, self, MRB_SYM(_proc));
+  mrb_value klass = mrb_iv_get(mrb, self, MRB_SYM(_klass));
+  mrb_value recv = mrb_get_arg1(mrb);
+
+  bind_check(mrb, recv, owner);
+
+  struct RObject *me = method_object_alloc(mrb, mrb_class_get_id(mrb, MRB_SYM(Method)));
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_owner), owner);
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_recv), recv);
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_name), name);
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_proc), proc);
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_klass), klass);
+
+  return mrb_obj_value(me);
+}
+
+static mrb_bool
+method_p(mrb_state *mrb, struct RClass *c, mrb_value proc)
+{
+  if (mrb_type(proc) != MRB_TT_OBJECT) return FALSE;
+  if (!mrb_obj_is_instance_of(mrb, proc, c)) return FALSE;
+
+  struct RObject *p = mrb_obj_ptr(proc);
+  if (!mrb_obj_iv_defined(mrb, p, MRB_SYM(_owner))) return FALSE;
+  if (!mrb_obj_iv_defined(mrb, p, MRB_SYM(_recv))) return FALSE;
+  if (!mrb_obj_iv_defined(mrb, p, MRB_SYM(_name))) return FALSE;
+  if (!mrb_obj_iv_defined(mrb, p, MRB_SYM(_proc))) return FALSE;
+  if (!mrb_obj_iv_defined(mrb, p, MRB_SYM(_klass))) return FALSE;
+  return TRUE;
+}
+
+#define IV_GET(value, name) mrb_iv_get(mrb, value, name)
+/*
+ *  call-seq:
+ *     method == other_method  -> true or false
+ *     method.eql?(other_method)  -> true or false
+ *
+ *  Two method objects are equal if they are bound to the same
+ *  object and refer to the same method definition and their owners are the
+ *  same class or module.
+ *
+ *     a = "cat"
+ *     b = "cat"
+ *     p a.method(:upcase) == a.method(:upcase)    #=> true
+ *     p a.method(:upcase) == b.method(:upcase)    #=> false
+ */
+
+static mrb_value
+method_eql(mrb_state *mrb, mrb_value self)
+{
+  mrb_value other = mrb_get_arg1(mrb);
+  mrb_value orig_proc, other_proc;
+
+  if (!method_p(mrb, mrb_class(mrb, self), other))
+    return mrb_false_value();
+
+  if (mrb_class_ptr(IV_GET(self, MRB_SYM(_owner))) != mrb_class_ptr(IV_GET(other, MRB_SYM(_owner))))
+    return mrb_false_value();
+
+  if (!mrb_obj_equal(mrb, IV_GET(self, MRB_SYM(_recv)), IV_GET(other, MRB_SYM(_recv))))
+    return mrb_false_value();
+
+  orig_proc = IV_GET(self, MRB_SYM(_proc));
+  other_proc = IV_GET(other, MRB_SYM(_proc));
+  if (mrb_nil_p(orig_proc) && mrb_nil_p(other_proc) &&
+      mrb_symbol(IV_GET(self, MRB_SYM(_name))) == mrb_symbol(IV_GET(other, MRB_SYM(_name)))) {
+    return mrb_true_value();
+  }
+  if (mrb_nil_p(orig_proc) || mrb_nil_p(other_proc)) {
+    return mrb_false_value();
+  }
+  return mrb_bool_value(mrb_proc_eql(mrb, orig_proc, other_proc));
+}
+
+#undef IV_GET
+
+static mrb_value
+mcall(mrb_state *mrb, mrb_value self, mrb_value recv)
+{
+  const struct RProc *proc = method_extract_proc(mrb, self);
+  mrb_sym mid = method_extract_mid(mrb, self);
+  struct RClass *tc = method_extract_owner(mrb, self);
+
+  if (mrb_undef_p(recv)) {
+    recv = method_extract_receiver(mrb, self);
+  }
+  else {
+    bind_check(mrb, recv, mrb_obj_value(tc));
+  }
+
+  if (!proc) {
+    proc = method_missing_prepare(mrb, &mid, recv, &tc);
+  }
+  mrb->c->ci->mid = mid;
+  mrb->c->ci->u.target_class = tc;
+
+  return mrb_exec_irep(mrb, recv, proc);
+}
+
+/*
+ *  call-seq:
+ *     method.call(args, ...)    -> obj
+ *     method[args, ...]         -> obj
+ *
+ *  Invokes the method with the specified arguments, returning the
+ *  method's return value.
+ *
+ *     m = 12.method("+")
+ *     m.call(3)    #=> 15
+ *     m.call(20)   #=> 32
+ */
+
+static mrb_value
+method_call(mrb_state *mrb, mrb_value self)
+{
+  return mcall(mrb, self, mrb_undef_value());
+}
+
+/*
+ *  call-seq:
+ *     unbound_method.bind_call(obj, args, ...)  -> result
+ *
+ *  Bind unbound_method to obj and then invoke the method with the
+ *  specified arguments. This is semantically equivalent to
+ *  unbound_method.bind(obj).call(args, ...).
+ *
+ *     class A
+ *       def test
+ *         puts "In A"
+ *       end
+ *     end
+ *     class B < A
+ *     end
+ *     um = B.instance_method(:test)
+ *     um.bind_call(B.new)
+ *
+ *  produces:
+ *
+ *     In A
+ */
+
+static mrb_value
+method_bcall(mrb_state *mrb, mrb_value self)
+{
+  mrb_value recv = args_shift(mrb);
+  mrb_gc_protect(mrb, recv);
+  return mcall(mrb, self, recv);
+}
+
+/*
+ *  call-seq:
+ *     method.unbind    -> unbound_method
+ *
+ *  Dissociates method from its current receiver. The resulting
+ *  UnboundMethod can subsequently be bound to a new object
+ *  of the same class (see UnboundMethod).
+ *
+ *     class A
+ *       def test
+ *         puts "In A"
+ *       end
+ *     end
+ *     a = A.new
+ *     m = a.method(:test)
+ *     um = m.unbind
+ *     um.bind(A.new).call
+ *
+ *  produces:
+ *
+ *     In A
+ */
+
+static mrb_value
+method_unbind(mrb_state *mrb, mrb_value self)
+{
+  mrb_value owner = mrb_iv_get(mrb, self, MRB_SYM(_owner));
+  mrb_value name = mrb_iv_get(mrb, self, MRB_SYM(_name));
+  mrb_value proc = mrb_iv_get(mrb, self, MRB_SYM(_proc));
+  mrb_value klass = mrb_iv_get(mrb, self, MRB_SYM(_klass));
+
+  struct RObject *ume = method_object_alloc(mrb, mrb_class_get_id(mrb, MRB_SYM(UnboundMethod)));
+  mrb_obj_iv_set(mrb, ume, MRB_SYM(_owner), owner);
+  mrb_obj_iv_set(mrb, ume, MRB_SYM(_recv), mrb_nil_value());
+  mrb_obj_iv_set(mrb, ume, MRB_SYM(_name), name);
+  mrb_obj_iv_set(mrb, ume, MRB_SYM(_proc), proc);
+  mrb_obj_iv_set(mrb, ume, MRB_SYM(_klass), klass);
+
+  return mrb_obj_value(ume);
+}
+
+static const struct RProc *
+method_search_vm(mrb_state *mrb, struct RClass **cp, mrb_sym mid)
+{
+  mrb_method_t m = mrb_method_search_vm(mrb, cp, mid);
+  if (MRB_METHOD_UNDEF_P(m))
+    return NULL;
+  if (MRB_METHOD_PROC_P(m))
+    return MRB_METHOD_PROC(m);
+
+  struct RProc *proc = mrb_proc_new_cfunc(mrb, MRB_METHOD_FUNC(m));
+  if (MRB_MT_ASPEC(m.flags) == 0) {
+    proc->flags |= MRB_PROC_NOARG;
+  }
+  return proc;
+}
+
+/*
+ *  call-seq:
+ *     method.super_method  -> method
+ *
+ *  Returns a Method representing the method in the superclass
+ *  of the method's class.  Returns nil if there is no
+ *  superclass method.
+ *
+ *     class A
+ *       def test
+ *         puts "In A"
+ *       end
+ *     end
+ *     class B < A
+ *       def test
+ *         puts "In B"
+ *       end
+ *     end
+ *     obj = B.new
+ *     obj.method(:test).super_method.call   #=> "In A"
+ */
+
+static mrb_value
+method_super_method(mrb_state *mrb, mrb_value self)
+{
+  mrb_value recv = mrb_iv_get(mrb, self, MRB_SYM(_recv));
+  mrb_value klass = mrb_iv_get(mrb, self, MRB_SYM(_klass));
+  mrb_value owner = mrb_iv_get(mrb, self, MRB_SYM(_owner));
+  mrb_value name = mrb_iv_get(mrb, self, MRB_SYM(_name));
+  struct RClass *super, *rklass;
+
+  if (mrb_type(owner) == MRB_TT_MODULE) {
+    struct RClass *m = mrb_class_ptr(owner);
+    rklass = mrb_class_ptr(klass)->super;
+    while (rklass && rklass->c != m) {
+      rklass = rklass->super;
+    }
+    if (!rklass) return mrb_nil_value();
+    super = rklass->super;
+  }
+  else {
+    super = mrb_class_ptr(owner)->super;
+  }
+
+  const struct RProc *proc = method_search_vm(mrb, &super, mrb_symbol(name));
+  if (!proc) return mrb_nil_value();
+
+  if (!super) return mrb_nil_value();
+  super = mrb_class_real(super);
+
+  struct RObject *me = method_object_alloc(mrb, mrb_obj_class(mrb, self));
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_owner), mrb_obj_value(super));
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_recv), recv);
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_name), name);
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_proc), mrb_obj_value((void*)proc));
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_klass), mrb_obj_value(super));
+
+  return mrb_obj_value(me);
+}
+
+/*
+ *  call-seq:
+ *     method.arity    -> integer
+ *
+ *  Returns an indication of the number of arguments accepted by a
+ *  method. Returns a nonnegative integer for methods that take a fixed
+ *  number of arguments. For Ruby methods that take a variable number of
+ *  arguments, returns -n-1, where n is the number of required
+ *  arguments. Keyword arguments will be considered as a single additional
+ *  argument, that argument being mandatory if any keyword argument is
+ *  mandatory. For methods written in C, returns -1 if the call takes a
+ *  variable number of arguments.
+ *
+ *     class C
+ *       def one;    end
+ *       def two(a); end
+ *       def three(*a);  end
+ *       def four(a, b); end
+ *       def five(a, b, *c);    end
+ *       def six(a, b, *c, &d); end
+ *     end
+ *     c = C.new
+ *     c.method(:one).arity     #=> 0
+ *     c.method(:two).arity     #=> 1
+ *     c.method(:three).arity   #=> -1
+ *     c.method(:four).arity    #=> 2
+ *     c.method(:five).arity    #=> -3
+ *     c.method(:six).arity     #=> -3
+ */
+
+static mrb_value
+method_arity(mrb_state *mrb, mrb_value self)
+{
+  mrb_value proc = mrb_iv_get(mrb, self, MRB_SYM(_proc));
+  mrb_int arity = mrb_nil_p(proc) ? -1 : mrb_proc_arity(mrb_proc_ptr(proc));
+  return mrb_fixnum_value(arity);
+}
+
+/*
+ *  call-seq:
+ *     method.source_location  -> [String, Integer] or nil
+ *
+ *  Returns the Ruby source filename and line number containing this method
+ *  or nil if this method was not defined in Ruby (i.e. native).
+ *
+ *     def foo; end
+ *     method(:foo).source_location   #=> ["test.rb", 1]
+ *
+ *  Note: You need to enable debug option in your build configuration to use
+ *  this method.
+ */
+
+static mrb_value
+method_source_location(mrb_state *mrb, mrb_value self)
+{
+  mrb_value proc = mrb_iv_get(mrb, self, MRB_SYM(_proc));
+
+  if (mrb_nil_p(proc))
+    return mrb_nil_value();
+
+  return mrb_proc_source_location(mrb, mrb_proc_ptr(proc));
+}
+
+/*
+ *  call-seq:
+ *     method.parameters  -> array
+ *
+ *  Returns the parameter information of this method.
+ *
+ *     def foo(bar); end
+ *     method(:foo).parameters #=> [[:req, :bar]]
+ *
+ *     def foo(bar, baz, *qux); end
+ *     method(:foo).parameters #=> [[:req, :bar], [:req, :baz], [:rest, :qux]]
+ *
+ *     def foo(bar, baz, qux: 42); end
+ *     method(:foo).parameters #=> [[:req, :bar], [:req, :baz], [:keyreq, :qux]]
+ */
+
+static mrb_value
+method_parameters(mrb_state *mrb, mrb_value self)
+{
+  mrb_value proc = mrb_iv_get(mrb, self, MRB_SYM(_proc));
+
+  if (mrb_nil_p(proc)) {
+    mrb_value rest = mrb_symbol_value(MRB_SYM(rest));
+    mrb_value arest = mrb_ary_new_from_values(mrb, 1, &rest);
+    return mrb_ary_new_from_values(mrb, 1, &arest);
+  }
+
+  return mrb_proc_parameters(mrb, proc);
+}
+
+/*
+ *  call-seq:
+ *     method.to_s      -> string
+ *     method.inspect   -> string
+ *
+ *  Returns the name of the underlying method.
+ *
+ *     "cat".method(:count).inspect   #=> "#<Method: String#count>"
+ */
+
+static mrb_value
+method_to_s(mrb_state *mrb, mrb_value self)
+{
+  mrb_value owner = mrb_iv_get(mrb, self, MRB_SYM(_owner));
+  mrb_value klass = mrb_iv_get(mrb, self, MRB_SYM(_klass));
+  mrb_value name = mrb_iv_get(mrb, self, MRB_SYM(_name));
+  mrb_value str = mrb_str_new_lit(mrb, "#<");
+  mrb_value proc = mrb_iv_get(mrb, self, MRB_SYM(_proc));
+
+  mrb_str_cat_cstr(mrb, str, mrb_obj_classname(mrb, self));
+  mrb_str_cat_lit(mrb, str, ": ");
+  if (mrb_type(owner) == MRB_TT_SCLASS) {
+    mrb_value recv = mrb_iv_get(mrb, self, MRB_SYM(_recv));
+    if (!mrb_nil_p(recv)) {
+      mrb_str_concat(mrb, str, recv);
+      mrb_str_cat_lit(mrb, str, ".");
+      mrb_str_concat(mrb, str, name);
+      goto finish;
+    }
+  }
+  {
+    struct RClass *ok = mrb_class_ptr(owner);
+    struct RClass *rk = mrb_class_ptr(klass);
+    struct RClass *rklass = mrb_class_real(rk); /* skip internal class */
+    if (ok == rk || ok == rklass) {
+      mrb_str_concat(mrb, str, owner);
+      mrb_str_cat_lit(mrb, str, "#");
+      mrb_str_concat(mrb, str, name);
+    }
+    else {
+      mrb_str_concat(mrb, str, mrb_obj_value(rklass));
+      mrb_str_cat_lit(mrb, str, "(");
+      mrb_str_concat(mrb, str, owner);
+      mrb_str_cat_lit(mrb, str, ")#");
+      mrb_str_concat(mrb, str, name);
+    }
+  }
+ finish:;
+  if (!mrb_nil_p(proc)) {
+    const struct RProc *p = mrb_proc_ptr(proc);
+    if (MRB_PROC_ALIAS_P(p)) {
+      mrb_sym mid;
+      while (MRB_PROC_ALIAS_P(p)) {
+        mid = p->body.mid;
+        p = p->upper;
+      }
+      mrb_str_cat_lit(mrb, str, "(");
+      mrb_str_concat(mrb, str, mrb_symbol_value(mid));
+      mrb_str_cat_lit(mrb, str, ")");
+    }
+  }
+  mrb_value loc = method_source_location(mrb, self);
+  if (mrb_array_p(loc) && RARRAY_LEN(loc) == 2) {
+    mrb_str_cat_lit(mrb, str, " ");
+    mrb_str_concat(mrb, str, RARRAY_PTR(loc)[0]);
+    mrb_str_cat_lit(mrb, str, ":");
+    mrb_str_concat(mrb, str, RARRAY_PTR(loc)[1]);
+  }
+  mrb_str_cat_lit(mrb, str, ">");
+  return str;
+}
+
+static mrb_bool
+search_method_owner(mrb_state *mrb, struct RClass *c, mrb_value obj, mrb_sym name, struct RClass **owner, const struct RProc **proc, mrb_bool unbound)
+{
+  *owner = c;
+  *proc = method_search_vm(mrb, owner, name);
+  if (!*proc) {
+    if (unbound) {
+      return FALSE;
+    }
+    if (!mrb_respond_to(mrb, obj, MRB_SYM_Q(respond_to_missing))) {
+      return FALSE;
+    }
+    mrb_value ret = mrb_funcall_id(mrb, obj, MRB_SYM_Q(respond_to_missing), 2, mrb_symbol_value(name), mrb_true_value());
+    if (!mrb_test(ret)) {
+      return FALSE;
+    }
+    *owner = c;
+  }
+  return TRUE;
+}
+
+static mrb_noreturn void
+singleton_method_error(mrb_state *mrb, mrb_sym name, mrb_value obj)
+{
+  mrb_raisef(mrb, E_NAME_ERROR, "undefined singleton method '%n' for '%!v'", name, obj);
+}
+
+static mrb_value
+method_alloc(mrb_state *mrb, struct RClass *c, mrb_value obj, mrb_sym name, mrb_bool unbound, mrb_bool singleton)
+{
+  struct RClass *owner;
+  const struct RProc *proc;
+
+  if (!search_method_owner(mrb, c, obj, name, &owner, &proc, unbound)) {
+    if (singleton) {
+      singleton_method_error(mrb, name, obj);
+    }
+    else {
+      mrb_raisef(mrb, E_NAME_ERROR, "undefined method '%n' for class '%C'", name, c);
+    }
+  }
+  if (singleton && (owner->tt != MRB_TT_SCLASS && owner->tt != MRB_TT_ICLASS)) {
+    singleton_method_error(mrb, name, obj);
+  }
+  while ((owner)->tt == MRB_TT_ICLASS)
+    owner = (owner)->c;
+
+  struct RObject *me = method_object_alloc(mrb, mrb_class_get_id(mrb, unbound ? MRB_SYM(UnboundMethod) : MRB_SYM(Method)));
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_owner), mrb_obj_value(owner));
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_recv), unbound ? mrb_nil_value() : obj);
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_name), mrb_symbol_value(name));
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_proc), proc ? mrb_obj_value((void*)proc) : mrb_nil_value());
+  mrb_obj_iv_set(mrb, me, MRB_SYM(_klass), mrb_obj_value(c));
+
+  return mrb_obj_value(me);
+}
+
+/*
+ *  call-seq:
+ *     obj.method(sym)    -> method
+ *
+ *  Looks up the named method as a receiver in obj, returning a
+ *  Method object (or raising NameError). The
+ *  Method object acts as a closure in obj's object
+ *  instance, so instance variables and the value of self
+ *  remain available.
+ *
+ *     class Demo
+ *       def initialize(n)
+ *         @iv = n
+ *       end
+ *       def hello()
+ *         "Hello, @iv = #{@iv}"
+ *       end
+ *     end
+ *
+ *     k = Demo.new(99)
+ *     m = k.method(:hello)
+ *     m.call   #=> "Hello, @iv = 99"
+ *
+ *     l = Demo.new('Fred')
+ *     m = l.method("hello")
+ *     m.call   #=> "Hello, @iv = Fred"
+ */
+
+static mrb_value
+mrb_kernel_method(mrb_state *mrb, mrb_value self)
+{
+  mrb_sym name;
+
+  mrb_get_args(mrb, "n", &name);
+  return method_alloc(mrb, mrb_class(mrb, self), self, name, FALSE, FALSE);
+}
+
+/*
+ *  call-seq:
+ *     obj.singleton_method(sym)    -> method
+ *
+ *  Similar to method, searches singleton method only.
+ *
+ *     class Demo
+ *       def initialize(n)
+ *         @iv = n
+ *       end
+ *       def hello()
+ *         "Hello, @iv = #{@iv}"
+ *       end
+ *     end
+ *
+ *     k = Demo.new(99)
+ *     def k.hi
+ *       "Hi, @iv = #{@iv}"
+ *     end
+ *     m = k.singleton_method(:hi)
+ *     m.call   #=> "Hi, @iv = 99"
+ *     m = k.singleton_method(:hello) #=> NameError
+ */
+
+static mrb_value
+mrb_kernel_singleton_method(mrb_state *mrb, mrb_value self)
+{
+  mrb_sym name;
+
+  mrb_get_args(mrb, "n", &name);
+
+  struct RClass *c = mrb_class(mrb, self);
+  return method_alloc(mrb, c, self, name, FALSE, TRUE);
+}
+
+/*
+ *  call-seq:
+ *     mod.instance_method(symbol)   -> unbound_method
+ *
+ *  Returns an UnboundMethod representing the given
+ *  instance method in mod.
+ *
+ *     class Interpreter
+ *       def do_a() print "there, "; end
+ *       def do_d() print "Hello ";  end
+ *       def do_e() print "!\n";     end
+ *       def do_v() print "world";   end
+ *     end
+ *     Interpreter.instance_method(:do_a).bind(Interpreter.new).call
+ *     Interpreter.instance_method(:do_d).bind(Interpreter.new).call
+ *     Interpreter.instance_method(:do_v).bind(Interpreter.new).call
+ *     Interpreter.instance_method(:do_e).bind(Interpreter.new).call
+ *
+ *  produces:
+ *
+ *     there, Hello world!
+ */
+
+static mrb_value
+mrb_module_instance_method(mrb_state *mrb, mrb_value self)
+{
+  mrb_sym name;
+
+  mrb_get_args(mrb, "n", &name);
+  return method_alloc(mrb, mrb_class_ptr(self), self, name, TRUE, FALSE);
+}
+
+/*
+ *  call-seq:
+ *     method.owner    -> class_or_module
+ *
+ *  Returns the class or module that defines the method.
+ *
+ *     (1..3).method(:map).owner #=> Enumerable
+ */
+
+static mrb_value
+method_owner(mrb_state *mrb, mrb_value self)
+{
+  return mrb_iv_get(mrb, self, MRB_SYM(_owner));
+}
+
+/*
+ *  call-seq:
+ *     method.receiver    -> object
+ *
+ *  Returns the bound receiver of the method.
+ *
+ *     "hello".method(:upcase).receiver  #=> "hello"
+ */
+
+static mrb_value
+method_receiver(mrb_state *mrb, mrb_value self)
+{
+  return mrb_iv_get(mrb, self, MRB_SYM(_recv));
+}
+
+/*
+ *  call-seq:
+ *     method.name    -> symbol
+ *
+ *  Returns the name of the method.
+ *
+ *     "hello".method(:upcase).name  #=> :upcase
+ */
+
+static mrb_value
+method_name(mrb_state *mrb, mrb_value self)
+{
+  return mrb_iv_get(mrb, self, MRB_SYM(_name));
+}
+
+/* ---------------------------*/
+static const mrb_mt_entry method_ubm_rom_entries[] = {
+  MRB_MT_ENTRY(unbound_method_bind,  MRB_SYM(bind), MRB_ARGS_REQ(1)),
+  MRB_MT_ENTRY(method_super_method,  MRB_SYM(super_method), MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_eql,           MRB_OPSYM(eq), MRB_ARGS_REQ(1)),
+  MRB_MT_ENTRY(method_eql,           MRB_SYM_Q(eql), MRB_ARGS_REQ(1)),
+  MRB_MT_ENTRY(method_to_s,          MRB_SYM(to_s),         MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_to_s,          MRB_SYM(inspect),      MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_arity,         MRB_SYM(arity),        MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_source_location, MRB_SYM(source_location), MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_parameters,    MRB_SYM(parameters),   MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_bcall,         MRB_SYM(bind_call), MRB_ARGS_REQ(1)|MRB_ARGS_ANY()),
+  MRB_MT_ENTRY(method_owner,         MRB_SYM(owner),        MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_name,          MRB_SYM(name),         MRB_ARGS_NONE()),
+};
+
+static const mrb_mt_entry method_mtd_rom_entries[] = {
+  MRB_MT_ENTRY(method_eql,            MRB_OPSYM(eq), MRB_ARGS_REQ(1)),
+  MRB_MT_ENTRY(method_eql,            MRB_SYM_Q(eql), MRB_ARGS_REQ(1)),
+  MRB_MT_ENTRY(method_to_s,           MRB_SYM(to_s),         MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_to_s,           MRB_SYM(inspect),      MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_call,           MRB_SYM(call), MRB_ARGS_ANY()),
+  MRB_MT_ENTRY(method_call,           MRB_OPSYM(aref), MRB_ARGS_ANY()),
+  MRB_MT_ENTRY(method_unbind,         MRB_SYM(unbind),       MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_super_method,   MRB_SYM(super_method), MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_arity,          MRB_SYM(arity),        MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_source_location, MRB_SYM(source_location), MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_parameters,     MRB_SYM(parameters),   MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_owner,          MRB_SYM(owner),        MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_receiver,       MRB_SYM(receiver),     MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(method_name,           MRB_SYM(name),         MRB_ARGS_NONE()),
+};
+
+void
+mrb_mruby_method_gem_init(mrb_state* mrb)
+{
+  struct RClass *unbound_method = mrb_define_class_id(mrb, MRB_SYM(UnboundMethod), mrb->object_class);
+  struct RClass *method = mrb_define_class_id(mrb, MRB_SYM(Method), mrb->object_class);
+
+  MRB_SET_INSTANCE_TT(unbound_method, MRB_TT_OBJECT);
+  MRB_UNDEF_ALLOCATOR(unbound_method);
+  mrb_undef_class_method_id(mrb, unbound_method, MRB_SYM(new));
+  MRB_MT_INIT_ROM(mrb, unbound_method, method_ubm_rom_entries);
+
+  MRB_SET_INSTANCE_TT(method, MRB_TT_OBJECT);
+  MRB_UNDEF_ALLOCATOR(method);
+  mrb_undef_class_method_id(mrb, method, MRB_SYM(new));
+  MRB_MT_INIT_ROM(mrb, method, method_mtd_rom_entries);
+  mrb_define_method_id(mrb, mrb->kernel_module, MRB_SYM(method), mrb_kernel_method, MRB_ARGS_REQ(1));
+  mrb_define_method_id(mrb, mrb->kernel_module, MRB_SYM(singleton_method), mrb_kernel_singleton_method, MRB_ARGS_REQ(1));
+  mrb_define_method_id(mrb, mrb->module_class, MRB_SYM(instance_method), mrb_module_instance_method, MRB_ARGS_REQ(1));
+}
+
+void
+mrb_mruby_method_gem_final(mrb_state* mrb)
+{
+}
+
+/* ======== mruby-method: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+#include <stdlib.h>
+// #include <mruby.h> - in amalgam header
+// #include <mruby/irep.h> - in amalgam header
+// #include <mruby/debug.h> - in amalgam header
+// #include <mruby/proc.h> - in amalgam header
+
+#define mrb_BRACED(...) {__VA_ARGS__}
+#define mrb_DEFINE_SYMS_VAR(name, len, syms, qualifier) \
+  static qualifier mrb_sym name[len] = mrb_BRACED syms
+
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_syms_5, 1, (MRB_SYM(call), ), const);
+static const mrb_code gem_mrblib_mruby_method_proc_iseq_5[35] = {
+0x39,0x00,0x10,0x03,0x01,0x04,0x03,0x21,0x05,0x02,0x00,0x11,0x06,0x01,0x07,0x01,0x54,0x06,0x5e,0x07,
+0x00,0x01,0x08,0x02,0x60,0x07,0x01,0x08,0x04,0x34,0x05,0x00,0xff,0x3d,0x05,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_lv_5, 4, (MRB_SYM(args), MRB_SYM(opts), 0,MRB_SYM(b), ), const);
+static const mrb_irep gem_mrblib_mruby_method_proc_irep_5 = {
+  5,9,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_method_proc_iseq_5,
+  NULL,gem_mrblib_mruby_method_proc_syms_5,NULL,
+  gem_mrblib_mruby_method_proc_lv_5,
+  NULL,					/* debug_info */
+  35,0,1,0,0
+};
+static const mrb_irep *gem_mrblib_mruby_method_proc_reps_2[1] = {
+  &gem_mrblib_mruby_method_proc_irep_5,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_syms_2, 1, (MRB_SYM(lambda), ), const);
+static const mrb_code gem_mrblib_mruby_method_proc_iseq_2[15] = {
+0x39,0x00,0x00,0x00,0x12,0x02,0x62,0x04,0x00,0x31,0x03,0x00,0x00,0x3d,0x03,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_lv_2, 2, (0,MRB_SYM(m), ), const);
+static const mrb_irep gem_mrblib_mruby_method_proc_irep_2 = {
+  3,5,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_method_proc_iseq_2,
+  NULL,gem_mrblib_mruby_method_proc_syms_2,gem_mrblib_mruby_method_proc_reps_2,
+  gem_mrblib_mruby_method_proc_lv_2,
+  NULL,					/* debug_info */
+  15,0,1,1,0
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_syms_9, 1, (MRB_SYM(call), ), const);
+static const mrb_code gem_mrblib_mruby_method_proc_iseq_9[39] = {
+0x39,0x00,0x10,0x03,0x01,0x04,0x03,0x21,0x06,0x01,0x00,0x11,0x07,0x01,0x08,0x01,0x54,0x07,0x5e,0x08,
+0x00,0x01,0x09,0x02,0x60,0x08,0x01,0x09,0x04,0x34,0x06,0x00,0xff,0x2f,0x05,0x00,0x01,0x3d,0x05,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_lv_9, 4, (MRB_SYM(args), MRB_SYM(opts), 0,MRB_SYM(block), ), const);
+static const mrb_irep gem_mrblib_mruby_method_proc_irep_9 = {
+  5,10,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_method_proc_iseq_9,
+  NULL,gem_mrblib_mruby_method_proc_syms_9,NULL,
+  gem_mrblib_mruby_method_proc_lv_9,
+  NULL,					/* debug_info */
+  39,0,1,0,0
+};
+static const mrb_irep *gem_mrblib_mruby_method_proc_reps_3[1] = {
+  &gem_mrblib_mruby_method_proc_irep_9,
+};
+static const mrb_code gem_mrblib_mruby_method_proc_iseq_3[9] = {
+0x39,0x04,0x00,0x00,0x61,0x03,0x00,0x3d,0x03,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_lv_3, 2, (MRB_SYM(other), 0,), const);
+static const mrb_irep gem_mrblib_mruby_method_proc_irep_3 = {
+  3,4,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_method_proc_iseq_3,
+  NULL,NULL,gem_mrblib_mruby_method_proc_reps_3,
+  gem_mrblib_mruby_method_proc_lv_3,
+  NULL,					/* debug_info */
+  9,0,0,1,0
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_syms_13, 1, (MRB_SYM(call), ), const);
+static const mrb_code gem_mrblib_mruby_method_proc_iseq_13[39] = {
+0x39,0x00,0x10,0x03,0x01,0x04,0x03,0x21,0x05,0x01,0x00,0x11,0x07,0x01,0x08,0x01,0x54,0x07,0x5e,0x08,
+0x00,0x01,0x09,0x02,0x60,0x08,0x01,0x09,0x04,0x31,0x06,0x00,0xff,0x32,0x05,0x00,0x01,0x3d,0x05,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_lv_13, 4, (MRB_SYM(args), MRB_SYM(opts), 0,MRB_SYM(block), ), const);
+static const mrb_irep gem_mrblib_mruby_method_proc_irep_13 = {
+  5,10,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_method_proc_iseq_13,
+  NULL,gem_mrblib_mruby_method_proc_syms_13,NULL,
+  gem_mrblib_mruby_method_proc_lv_13,
+  NULL,					/* debug_info */
+  39,0,1,0,0
+};
+static const mrb_irep *gem_mrblib_mruby_method_proc_reps_4[1] = {
+  &gem_mrblib_mruby_method_proc_irep_13,
+};
+static const mrb_code gem_mrblib_mruby_method_proc_iseq_4[9] = {
+0x39,0x04,0x00,0x00,0x61,0x03,0x00,0x3d,0x03,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_lv_4, 2, (MRB_SYM(other), 0,), const);
+static const mrb_irep gem_mrblib_mruby_method_proc_irep_4 = {
+  3,4,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_method_proc_iseq_4,
+  NULL,NULL,gem_mrblib_mruby_method_proc_reps_4,
+  gem_mrblib_mruby_method_proc_lv_4,
+  NULL,					/* debug_info */
+  9,0,0,1,0
+};
+static const mrb_irep *gem_mrblib_mruby_method_proc_reps_1[3] = {
+  &gem_mrblib_mruby_method_proc_irep_2,
+  &gem_mrblib_mruby_method_proc_irep_3,
+  &gem_mrblib_mruby_method_proc_irep_4,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_syms_1, 3, (MRB_SYM(to_proc), MRB_OPSYM(lshift), MRB_OPSYM(rshift), ), const);
+static const mrb_code gem_mrblib_mruby_method_proc_iseq_1[14] = {
+0x6b,0x01,0x00,0x00,0x6b,0x01,0x01,0x01,0x6b,0x01,0x02,0x02,0x3d,0x01,};
+static const mrb_irep gem_mrblib_mruby_method_proc_irep_1 = {
+  1,2,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_method_proc_iseq_1,
+  NULL,gem_mrblib_mruby_method_proc_syms_1,gem_mrblib_mruby_method_proc_reps_1,
+  NULL,					/* lv */
+  NULL,					/* debug_info */
+  14,0,3,3,0
+};
+static const mrb_irep *gem_mrblib_mruby_method_proc_reps_0[1] = {
+  &gem_mrblib_mruby_method_proc_irep_1,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_method_proc_syms_0, 1, (MRB_SYM(Method), ), const);
+static const mrb_code gem_mrblib_mruby_method_proc_iseq_0[13] = {
+0x11,0x01,0x11,0x02,0x67,0x01,0x00,0x69,0x01,0x00,0x3d,0x01,0x76,};
+static const mrb_irep gem_mrblib_mruby_method_proc_irep_0 = {
+  1,3,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_method_proc_iseq_0,
+  NULL,gem_mrblib_mruby_method_proc_syms_0,gem_mrblib_mruby_method_proc_reps_0,
+  NULL,					/* lv */
+  NULL,					/* debug_info */
+  13,0,1,1,0
+};
+static
+const struct RProc gem_mrblib_mruby_method_proc[] = {{
+NULL,MRB_TT_PROC,MRB_GC_RED,MRB_OBJ_IS_FROZEN,0,{&gem_mrblib_mruby_method_proc_irep_0},NULL,{NULL},
+}};
+static void
+gem_mrblib_mruby_method_proc_init_syms(mrb_state *mrb)
+{
+}
+void mrb_mruby_method_gem_init(mrb_state *mrb);
+void mrb_mruby_method_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_method_gem_init(mrb_state *mrb) {
+  gem_mrblib_mruby_method_proc_init_syms(mrb);
+  mrb_mruby_method_gem_init(mrb);
+  mrb_load_proc(mrb, gem_mrblib_mruby_method_proc);
+}
+
+void GENERATED_TMP_mrb_mruby_method_gem_final(mrb_state *mrb) {
+  mrb_mruby_method_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-method to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
 /* ======== gem_init.c ======== */
 /*
  * This file contains a list of all
@@ -97376,6 +102512,20 @@ void GENERATED_TMP_mrb_mruby_metaprog_gem_init(mrb_state*);
 void GENERATED_TMP_mrb_mruby_metaprog_gem_final(mrb_state*);
 void GENERATED_TMP_mrb_mruby_errno_gem_init(mrb_state*);
 void GENERATED_TMP_mrb_mruby_errno_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_time_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_time_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_strftime_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_strftime_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_random_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_random_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_exit_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_exit_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_binding_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_binding_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_eval_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_eval_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_method_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_method_gem_final(mrb_state*);
 
 static const struct {
   void (*init)(mrb_state*);
@@ -97409,6 +102559,13 @@ static const struct {
   { GENERATED_TMP_mrb_mruby_pack_gem_init, GENERATED_TMP_mrb_mruby_pack_gem_final },
   { GENERATED_TMP_mrb_mruby_metaprog_gem_init, GENERATED_TMP_mrb_mruby_metaprog_gem_final },
   { GENERATED_TMP_mrb_mruby_errno_gem_init, GENERATED_TMP_mrb_mruby_errno_gem_final },
+  { GENERATED_TMP_mrb_mruby_time_gem_init, GENERATED_TMP_mrb_mruby_time_gem_final },
+  { GENERATED_TMP_mrb_mruby_strftime_gem_init, GENERATED_TMP_mrb_mruby_strftime_gem_final },
+  { GENERATED_TMP_mrb_mruby_random_gem_init, GENERATED_TMP_mrb_mruby_random_gem_final },
+  { GENERATED_TMP_mrb_mruby_exit_gem_init, GENERATED_TMP_mrb_mruby_exit_gem_final },
+  { GENERATED_TMP_mrb_mruby_binding_gem_init, GENERATED_TMP_mrb_mruby_binding_gem_final },
+  { GENERATED_TMP_mrb_mruby_eval_gem_init, GENERATED_TMP_mrb_mruby_eval_gem_final },
+  { GENERATED_TMP_mrb_mruby_method_gem_init, GENERATED_TMP_mrb_mruby_method_gem_final },
 };
 
 #define NUM_GEMS ((int)(sizeof(gem_funcs) / sizeof(gem_funcs[0])))

@@ -204,7 +204,7 @@ fi
 # ---------------------------------------------------------------- includes
 echo "system headers"
 # Headers 9front has natively, or that port9/ shims.
-known=" assert.h ctype.h errno.h float.h inttypes.h limits.h malloc.h math.h setjmp.h stdarg.h stddef.h stdint.h stdio.h stdlib.h string.h sys/types.h unistd.h alloca.h "
+known=" assert.h ctype.h errno.h float.h inttypes.h limits.h malloc.h math.h setjmp.h stdarg.h stddef.h stdint.h stdio.h stdlib.h string.h sys/time.h sys/types.h time.h unistd.h alloca.h "
 # Headers that only exist behind a platform/feature guard 9front never enters
 # (_WIN32, __MINGW32__, __SSE2__, YYENABLE_NLS, MRB_USE_MALLOC_TRIM, ...).
 guarded=" windows.h BaseTsd.h osreldate.h mach-o/getsect.h crt_externs.h io.h _mingw.h emmintrin.h libintl.h "
