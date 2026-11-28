@@ -31,4 +31,11 @@ void	mrb9_errno_init(mrb_state *mrb);
 void	mrb9_seterrno(void);
 char*	mrb9_errmsg(void);
 
+/*
+ * IO/File layer (io9.c).  Call after mrb9_errno_init(), since its error paths
+ * go through mrb_sys_fail().  Defines IO, File, IOError/EOFError, $stdout,
+ * $stderr and Kernel#puts/print/p.
+ */
+void	mrb9_io_init(mrb_state *mrb);
+
 #endif

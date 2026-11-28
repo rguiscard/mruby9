@@ -132,6 +132,7 @@ main(void)
 	}
 	/* no-op unless mruby-errno is linked; see port9/include/port9.h */
 	mrb9_errno_init(mrb);
+	mrb9_io_init(mrb);
 
 	section("basics");
 	check(mrb, "map",	"[1,2,3].map { |x| x * 2 }",		"[2, 4, 6]");
@@ -274,6 +275,53 @@ main(void)
 	check(mrb, "metaprog.class_eval",
 		"S4 = Class.new; S4.class_eval { def hi; \"hi\"; end }; S4.new.hi",
 		"\"hi\"");
+
+	section("io (port9/io9.c)");
+	/*
+	 * Redirect $stdout to a file, so the whole chain is exercised: write(2),
+	 * the Ruby sugar for puts/print/p, $stdout reassignment, and reading the
+	 * result back with File.read.
+	 */
+	check(mrb, "io.puts",
+		"f = IO.open(\"/tmp/port9.io1\", \"w\");"
+		" old = $stdout; $stdout = f;"
+		" puts \"a\"; print \"b\"; p 1;"
+		" $stdout = old; f.close;"
+		" File.read(\"/tmp/port9.io1\")",
+		"\"a\\nb1\\n\"");
+	check(mrb, "io.puts.args",
+		"f = IO.open(\"/tmp/port9.io2\", \"w\");"
+		" old = $stdout; $stdout = f;"
+		" puts [1, [2, 3]], nil, \"x\\n\"; $stdout = old; f.close;"
+		" File.read(\"/tmp/port9.io2\")",
+		"\"1\\n2\\n3\\n\\nx\\n\"");
+	check(mrb, "io.file",
+		"File.write(\"/tmp/port9.io3\", \"hello\");"
+		" r = [File.exist?(\"/tmp/port9.io3\"), File.size(\"/tmp/port9.io3\"),"
+		"      File.file?(\"/tmp/port9.io3\"), File.directory?(\"/tmp\"),"
+		"      File.read(\"/tmp/port9.io3\")];"
+		" File.delete(\"/tmp/port9.io3\");"
+		" r << File.exist?(\"/tmp/port9.io3\")",
+		"[true, 5, true, true, \"hello\", false]");
+	check(mrb, "io.block",
+		"File.write(\"/tmp/port9.io4\", \"abcd\");"
+		" n = File.open(\"/tmp/port9.io4\", \"r\") { |f| f.read.size };"
+		" File.delete(\"/tmp/port9.io4\"); n",
+		"4");
+	/*
+	 * The full error chain: open() fails -> mrb9_seterrno() reads errstr()
+	 * -> mrb_sys_fail() -> Errno::ENOENT via the resolved table.
+	 */
+	check(mrb, "io.enoent",
+		"begin; File.read(\"/tmp/port9.nonexistent\"); rescue => e;"
+		" [e.class.to_s, e.errno]; end",
+		"[\"Errno::ENOENT\", 2]");
+	check(mrb, "io.closed",
+		"f = IO.open(\"/tmp/port9.io5\", \"w\"); f.close;"
+		" r = [f.closed?, f.fileno];"
+		" begin; f.write(\"x\"); rescue => e; r << e.class.to_s; end;"
+		" File.delete(\"/tmp/port9.io5\"); r",
+		"[true, -1, \"IOError\"]");
 
 	section("gc");
 	check(mrb, "gc.cycle",	"a = []; 100.times { a = [a, {k: a}] }; GC.start; a.size", "2");

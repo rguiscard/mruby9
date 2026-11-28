@@ -1,21 +1,45 @@
+/*
+ * port9/hello.c -- smoke test: does the amalgamation run on 9front?
+ *
+ * The Ruby program prints its own result through the port's IO layer
+ * (io9.c: Kernel#puts, $stdout on fd 1, string interpolation), so a
+ * successful run also proves IO/$stdout work, not just the VM.
+ *
+ *   mk && ./hello
+ *   Result: [2, 4, 6]
+ *
+ * Everything else -- loading, parsing, codegen, GC -- is mruby's; this file
+ * only calls mrb_open(), the two port initialisers, and mrb_load_string().
+ */
+#include <u.h>
+#include <libc.h>
 #include "mruby.h"
+#include "port9.h"
 
-int main(void) {
-  mrb_state *mrb = mrb_open();
-//  mrb_value res = mrb_load_string(mrb, "puts 'Hello from mruby!'");
-  mrb_value res = mrb_load_string(mrb, "[1, 2, 3].map { |x| x * 2 }");
+static char *code =
+	"result = [1, 2, 3].map { |x| x * 2 }\n"
+	"puts \"Result: #{result.inspect}\"\n"
+	"result\n";
 
-// Check for Ruby exceptions before reading the result
-if (mrb->exc) {
-  mrb_value exc_str = mrb_funcall(mrb, mrb_obj_value(mrb->exc), "inspect", 0);
-  printf("Ruby Error: %s\n", mrb_str_to_cstr(mrb, exc_str));
-  mrb->exc = NULL;
-} else {
-  // Convert any object to a Ruby String via .inspect (or .to_s)
-  mrb_value str = mrb_funcall(mrb, res, "inspect", 0);
-  printf("Result: %s\n", mrb_str_to_cstr(mrb, str));
-}
+void
+main(void)
+{
+	mrb_state *mrb;
 
-  mrb_close(mrb);
-  return 0;
+	mrb = mrb_open();
+	if(mrb == NULL)
+		exits("mrb_open");
+
+	/* errno table first: the IO error paths go through mrb_sys_fail() */
+	mrb9_errno_init(mrb);
+	mrb9_io_init(mrb);
+
+	mrb_load_string(mrb, code);
+	if(mrb->exc){
+		mrb_print_error(mrb);
+		mrb_close(mrb);
+		exits("mruby");
+	}
+	mrb_close(mrb);
+	exits(0);
 }

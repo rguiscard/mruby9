@@ -1,10 +1,12 @@
 # mruby on 9front — port layer (prototype, arm64)
 
-`mruby.c`, `mruby.h` and `hello.c` are the **unmodified** amalgamation
+`mruby.c` and `mruby.h` are the **unmodified** amalgamation
 (generated on macOS/arm64), copied into this directory.  This directory adds
 everything needed to build them with the 9front toolchain (`7c`/`7l`).
 Nothing here edits the generated files: all adaptation happens through `-D`
-flags, shadowing headers on the `-I` path, and two extra object files.
+flags, shadowing headers on the `-I` path, and four extra object files.
+`hello.c` is ours (a 20-line smoke test, now printing through the port's IO
+layer); `selftest.c` is the regression suite.
 
 > **Maintaining this against a new mruby release:** read `PORTING.md` and run
 > `./check-port.sh mruby.c mruby.h` after regenerating the amalgamation.  The
@@ -209,7 +211,7 @@ Design notes:
 
 ```
 mk selftest
-./selftest        # 80 cases, 1 failed (the kencc bug in PORTING.md 4.13)
+./selftest        # 86 cases, 1 failed (the kencc bug in PORTING.md 4.13)
 ```
 
 Self-checking: each case compares `result.inspect` against an expected string,
@@ -226,6 +228,7 @@ Coverage is aimed at the parts the port had to touch:
 | parser | 1 | a 2000-statement program — the only thing that grows Bison's stack past `YYINITDEPTH` and so exercises `alloca()` |
 | fiber/enumerator/blocks | 13 | VM stack switching, `Enumerator#next`, lazy enumerators, `define_method`, `method_missing`, `&:sym` |
 | gems (phase 1) | 17 | `sprintf`/`format`/`String#%` (incl. `%*d`, `%.3s`, `%{name}`), `Struct` (members, `==`, `to_a`, `to_h`, subclass with a method), `pack`/`unpack` (`C*`, `N`/`V` endianness, `f`/`d`, `a5`, `U`), metaprog (`const_get`/`const_set`, `define_method`, `instance_variable_*`, `class_eval`) |
+| io (`io9.c`) | 6 | `puts`/`print`/`p` with `$stdout` redirected to a real file, `puts` flattening arrays and handling `nil`, `File.write`/`read`/`size`/`exist?`/`file?`/`directory?`/`delete`, `File.open` with a block, the full `open`→`errstr`→`mrb9_seterrno`→`Errno::ENOENT` chain, and `IOError` on a closed stream |
 
 Each snippet runs under `mrb_protect()`, because an unprotected `raise`
 longjmps to `mrb->jmp == NULL` and `exc_throw()` calls `mrb_print_error()` +
@@ -233,12 +236,13 @@ longjmps to `mrb->jmp == NULL` and `exc_throw()` calls `mrb_print_error()` +
 
 ## Status
 
-Working on 9front/arm64: `hello` prints `Result: [2, 4, 6]` and
-`mk selftest` passes 79 of 80 — the single failure is the kencc bug in
-`PORTING.md` §4.13, kept on purpose — covering `rescue`/`ensure`/`retry`/`throw`,
-`Set`, `Rational`, `Complex`, mruby-bigint boundaries, every `math9.c`
-fill-in, fibers, enumerators, three GC stress loops, and the phase-1 gems
-(`sprintf`, `Struct`, `pack`, `metaprog`).
+Working on 9front/arm64: `hello` prints `Result: [2, 4, 6]` (from Ruby, via the
+port's `puts`) and `mk selftest` passes 85 of 86 — the single failure is the
+kencc bug in `PORTING.md` §4.13, kept on purpose — covering
+`rescue`/`ensure`/`retry`/`throw`, `Set`, `Rational`, `Complex`, mruby-bigint
+boundaries, every `math9.c` fill-in, fibers, enumerators, three GC stress
+loops, the phase-1 gems (`sprintf`, `Struct`, `pack`, `metaprog`), and the
+`io9.c` layer.
 
 The questions that shaped the port are all answered:
 
@@ -256,7 +260,7 @@ The questions that shaped the port are all answered:
 ## Suggested next steps
 
 Done: `mruby.7` compiles, `hello` links and prints `Result: [2, 4, 6]`, and
-`mk selftest` passes 79 of 80 (the one failure is §4.13).
+`mk selftest` passes 85 of 86 (the one failure is §4.13).
 
 See `PORTING.md` §10 for the full list.  In short:
 

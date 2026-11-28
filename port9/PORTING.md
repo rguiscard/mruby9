@@ -53,14 +53,16 @@ port9/
     stdio.h ctype.h       wrappers + the few missing declarations
     stddef stdint inttypes limits float errno assert string stdlib
     setjmp stdarg unistd sys/types math mruby9 port9
+  io9.c                   IO/File layer: Kernel#puts/print/p, $stdout/$stderr,
+                          IO on an fd, File.read/write/exist?/size/delete
   compat.c                errno (+ 9front errstr mapping), exit, isatty,
                           alloca, strndup, mrb_protect
   math9.c                 C99 libm functions Plan 9 lacks
   rodata.c                mrb_ro_data_p() + one-shot layout check
-  selftest.c              80-case regression test (exceptions, gems, GC, math, parser)
+  selftest.c              86-case regression test (exceptions, gems, io, GC, math, parser)
 ```
 
-Total ≈1,250 lines against 90k lines of generated code.
+Total ≈1,700 lines against 97k lines of generated code.
 
 ---
 
@@ -246,6 +248,11 @@ source line), **neutralisation**, **re-check**.
   `ary_fill_with_nil`), `*ptr++ = nil`, `NEW_NODE(nil, NODE_NIL)`.
 * Neutralisation: `#undef nil` at the end of `include/libc.h`. Nothing in
   `libc.h`/`stdio.h`/`ctype.h` uses the macro.
+* **Consequence for the port layer:** `nil` is not available as a null
+  pointer in any file that includes `include/libc.h` — write `NULL` (or `0`)
+  in `port9/*.c`. Symptom when you forget: `name not declared: nil` at the
+  `d == nil` test, with the reported line pointing at `#include <stdio.h>`
+  rather than at the real line.
 * Re-check: `check-port.sh`.
 
 ### 4.7 Guarded `u.h` shadow
@@ -434,7 +441,7 @@ the two bugs is in play.
 3. **`mk clean && mk`** — compile errors will point at the shims; use §8.
    Note that `mk` cannot see flag changes, which is why `mkfile` and every
    header in `$HFILES` are prerequisites of the objects.
-4. **`mk selftest && ./selftest`** — expect `80 cases, 1 failed`: the known
+4. **`mk selftest && ./selftest`** — expect `86 cases, 1 failed`: the known
    kencc bug in §4.13. The most
    informative cases are `rescue.multi`/`ensure.break` (catch-handler
    table), `bigint`/`int.edge` (pool path) and `gc`/`gc.strings` (heap-copied
@@ -507,9 +514,11 @@ blast radius.
 | phase | gems | libc surface | effort |
 |---|---|---|---|
 | 1 | `mruby-sprintf`, `mruby-struct`, `mruby-pack`, `mruby-metaprog` | none — done, see below | none |
-| 2 | `mruby-sleep`, `mruby-random`, `mruby-time` + `mruby-strftime`, `mruby-exit` | `sleep`, `srand`/`rand`/`nrand`/`truerand`, `time`/`localtime`/`gmtime`/`tm2sec`/`nsec`, `exits` — all present | small shims, mostly `Tm` ↔ `struct tm` |
-| 3 | `mruby-errno` → `mruby-dir` | `errstr`, `dirread`, `dirstat`/`dirfstat`, `chdir`, `getwd`, `create(DMDIR)` | medium: the errno design in 7.3 |
-| 4 | `mruby-io` + a `hal-9front-io` | see 7.4 | the real work |
+| 3 | `mruby-errno` | done — see 7.3 | done |
+| 4a | *(no gem)* `port9/io9.c`: `puts`, `$stdout`, `File.read/write/exist?/size` | `open`/`create`/`read`/`write`/`seek`/`dirstat`/`remove` — all present | done, see 7.2a |
+| 4b | *(no gem)* `io9.c` step 2: `IO#gets`/`each_line`/`seek`/`pos`/`eof?`, `File::Stat` from `dirfstat` | `dirfstat`, `dirread` | medium |
+| 2 | `mruby-sleep`, `mruby-random`, `mruby-time` + `mruby-strftime`, `mruby-exit` | `sleep` (**milliseconds** on 9front!), `srand`/`rand`/`nrand`/`truerand`, `time`/`localtime`/`gmtime`/`tm2sec`/`nsec`, `exits` — all present | small shims, mostly `Tm` ↔ `struct tm`; 32-bit `time_t` |
+| — | `mruby-io`, `mruby-dir`, `hal-posix-*` | see 7.4 | **not used**: native libc cannot satisfy the POSIX HAL |
 | — | `mruby-socket` | **no BSD sockets in native libc at all** | not a port: 9front networking is `/net` + `dial()`/`announce()`. Would be a new gem |
 | — | `mruby-task`, `mruby-bin-debugger` | `libthread`, ptrace-ish | out of scope |
 
@@ -539,6 +548,40 @@ and `selftest` grew 17 cases (`sprintf.*`, `struct.*`, `pack.*`,
 * **`mrb_p`/`mrb_print`** stay defined by core (no `HAVE_MRUBY_IO_GEM`), and
   they call `isatty(fileno(stdout))` — which is why `compat.c`'s `isatty`
   matters even though no io gem is linked.
+
+### 7.2a `io9.c`: the IO layer we wrote instead of `mruby-io`
+
+Step 1 (done) gives `Kernel#puts`/`print`/`p`, `$stdout`/`$stderr`, `IO` on a
+file descriptor, `IO.open`/`File.open` (with block form), and
+`File.read`/`write`/`exist?`/`size`/`file?`/`directory?`/`delete`.  No gem, no
+regeneration, no new libc surface: `open`, `create`, `read`, `write`, `seek`,
+`dirstat`, `remove` are all in native libc.
+
+Shape of the code, which is what to keep in mind when extending it:
+
+* The descriptor lives in `@fd` as a Fixnum (`-1` once closed).  No
+  `mrb_data_type`, no finaliser: nothing to get wrong at GC time.
+* C provides the primitives (`write`, `read`, `close`, `fileno`, `closed?`,
+  `__open`); the *argument handling* (`puts` flattening arrays and `nil`,
+  `print`, `p`, the block form of `open`) is a Ruby string loaded once with
+  `mrb_load_string`.  The compiler is already linked, so that is one small
+  parse at startup, and it keeps the fiddly semantics in Ruby.
+* Every failure goes `mrb9_seterrno()` → `mrb_sys_fail(mrb, path)`, so
+  `File.read("/nope")` raises `Errno::ENOENT` with the 9front wording
+  ("file does not exist - /nope") rather than "Success".
+* `Kernel#print`/`p` are **redefined** in the sugar so that all output goes
+  through `write(2)` like `puts`.  Leaving core's versions in place would mix
+  libstdio buffering with unbuffered `write`, and the two would interleave
+  wrongly when stdout is redirected.
+
+Deliberate differences from CRuby, all of which the guide should keep honest:
+
+| difference | reason |
+|---|---|
+| writes are unbuffered; `#flush`/`#sync` are no-ops | 9front `write(2)` is the norm and is unbuffered |
+| `"a"` mode seeks to the end once, not per write | no `O_APPEND`; append-only is a file property (`DMAPPEND`) set at create time |
+| no `IO.select`, `read_nonblock`, `File.symlink`, `File.truncate` | no `select`/`fcntl`/symlinks/`ftruncate` in native libc |
+| `File.mtime` not yet available | wants `mruby-time`; `File::Stat` arrives in step 2 |
 
 ### 7.3 `errno`: 9front has none, but APE has the table
 

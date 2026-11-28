@@ -236,6 +236,30 @@ else
 	chk "could not find gem_funcs[] -- the gem table format changed"
 fi
 
+# ------------------------------------------------------- the port layer itself
+echo "port9/ self-check"
+# Only the port's own sources: mruby.c legitimately uses `nil' as a C
+# identifier, which is exactly why libc.h #undefs it.
+nilbad=0
+for f in io9.c compat.c math9.c rodata.c selftest.c; do
+	[ -f "$DIR/$f" ] || continue
+	# neutralise escaped quotes, then strip string literals: the Ruby sugar
+	# legitimately says "nil"
+	if sed 's/\\"/QQ/g; s/"[^"]*"//g' "$DIR/$f" |
+	   grep -qE '(^|[^A-Za-z0-9_])nil([^A-Za-z0-9_]|$)'; then
+		chk "$f uses nil as a null pointer -- libc.h #undefs it, write NULL (4.6)"
+		nilbad=1
+	fi
+done
+[ "$nilbad" -eq 0 ] && ok "no nil used as a null pointer in the port's own sources"
+for f in "$DIR"/*.c "$DIR"/include/*.h "$DIR"/include/sys/*.h; do
+	[ -f "$f" ] || continue
+	case "$f" in *mruby.c|*mruby.h) continue ;; esac
+	if sed 's/"[^"]*"//g' "$f" | grep -qE 'mruby\.(c|h):[0-9]+'; then
+		info "$(basename "$f") cites mruby.c/mruby.h line numbers -- re-sync after a regeneration"
+	fi
+done
+
 echo
 if [ "$bad" -eq 0 ]; then
 	echo "port9/ assumptions all hold."

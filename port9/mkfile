@@ -2,7 +2,8 @@
 
 # mruby on 9front -- prototype build.
 #
-# mruby.c, mruby.h and hello.c live in this directory (unmodified amalgam).
+# mruby.c and mruby.h live in this directory (unmodified amalgam); hello.c and
+# selftest.c are the port's own host programs.
 # Nothing in this directory patches them.
 #
 #   mk            build ./hello  (7c/7l on arm64)
@@ -60,7 +61,7 @@
 # so recipes use plain $var, which rc expands from the environment mk exports.
 
 TARG=hello
-CORE=mruby.$O rodata.$O math9.$O compat.$O
+CORE=mruby.$O rodata.$O math9.$O compat.$O io9.$O
 OFILES=$CORE hello.$O
 SELFTEST=selftest
 SELFTESTOFILES=$CORE selftest.$O
@@ -121,6 +122,9 @@ rodata.$O: rodata.c mruby.h $HFILES mkfile
 
 math9.$O: math9.c $HFILES mkfile
 	$CC $CFLAGS $XCFLAGS -o $target math9.c
+
+io9.$O: io9.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target io9.c
 
 compat.$O: compat.c mruby.h $HFILES mkfile
 	$CC $CFLAGS $XCFLAGS -o $target compat.c
