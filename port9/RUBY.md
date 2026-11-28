@@ -40,7 +40,7 @@ Note that `mruby -` already consumes stdin for the script itself, so pick one:
 either run a file and read stdin, or pipe the script in and take parameters
 from `ARGV`.
 
-`t/hello.rb` is a small example that prints `$0`, `ARGV`, `Dir.pwd` and a
+`examples/hello.rb` is a small example that prints `$0`, `ARGV`, `Dir.pwd` and a
 directory listing. It lists `.` rather than `/tmp`, because some harnesses give
 each command a fresh `/tmp`, which is then legitimately empty.
 
