@@ -44,12 +44,12 @@ exports.  Using `${TARG}` in a recipe gives `token '{': syntax error`.
 |---|---|
 | `-p` | **Required.** kencc's built-in preprocessor (`cmd/cc/macbody`, `mactab[]`) understands only `#ifdef`, `#ifndef`, `#else`, `#endif`. There is no `#if <expr>` and no `#elif`. `mruby.h` is full of `#if`, so `/bin/cpp` must preprocess. |
 | `-B` | `mrb_noreturn` expands to nothing under kencc (no `__STDC_VERSION__`, no `__GNUC__`), so functions ending in `mrb_raise()` look like they fall off the end. `-B` turns `no return at end of function` into a warning (`cmd/cc/pgen.c:79`) and suppresses `function not declared` (`cmd/cc/com.c:621`). |
-| `-DMRB_LINK_TIME_RO_DATA_P` | mruby.h:1541 has `#ifndef MRB_LINK_TIME_RO_DATA_P` / `#define mrb_ro_data_p(p) FALSE` **outside** the `MRB_USE_CUSTOM_RO_DATA_P` branch, so without this our own definition is rewritten into `mrb_bool FALSE {`. |
+| `-DMRB_LINK_TIME_RO_DATA_P` | mruby.h:1542 has `#ifndef MRB_LINK_TIME_RO_DATA_P` / `#define mrb_ro_data_p(p) FALSE` **outside** the `MRB_USE_CUSTOM_RO_DATA_P` branch, so without this our own definition is rewritten into `mrb_bool FALSE {`. |
 | `-DMRB_USE_CUSTOM_RO_DATA_P` | Turns `mrb_ro_data_p()` into an external symbol we provide (`rodata.c`). |
-| `-DMRB_USE_VM_SWITCH_DISPATCH` | Redundant: `mruby.c:28031` already selects switch dispatch when `__GNUC__`/`__clang__`/`__INTEL_COMPILER` are absent. Kept explicit. |
+| `-DMRB_USE_VM_SWITCH_DISPATCH` | Redundant: `mruby.c:28112` already selects switch dispatch when `__GNUC__`/`__clang__`/`__INTEL_COMPILER` are absent. Kept explicit. |
 | `-DMRB_64BIT` | Skips `mruby.h:156`'s `#if UINT64_MAX == SIZE_MAX` probe. |
 | `-DMRB_BIGINT_POOL_SIZE=0` | The pool path (default 512) needs a compound literal with designated initialisers in `MPZ_CTX_INIT`; kencc's `tcom()` has no `OELEM` case (`cmd/cc/com.c:81` → `unknown op in type complex: ELEM`). Setting 0 selects the plain `mrb_state*` path. |
-| `-DMRB9_BIGINT_FWD` (mruby.c only) | Setting the pool size to 0 also drops the bigint forward declarations (`mruby.c:83199-83204`), because they sit inside the `#else` branch, so calls before the definitions become implicit `int` declarations (`external redeclaration of: mpz_mul`). `include/mruby9.h` re-declares the five affected functions K&R-style, for that one compile only. |
+| `-DMRB9_BIGINT_FWD` (mruby.c only) | Setting the pool size to 0 also drops the bigint forward declarations (`mruby.c:83280-83284`), because they sit inside the `#else` branch, so calls before the definitions become implicit `int` declarations (`external redeclaration of: mpz_mul`). `include/mruby9.h` re-declares the five affected functions K&R-style, for that one compile only. |
 
 Deliberately **not** using the bigint pool path: it needs a compound literal
 with designated initialisers, which kencc parses (`cc.y:675`, `cc.y:302-312`)
@@ -148,8 +148,8 @@ Design notes:
   (`!isinf && !isnan`), since mruby.h only defines it for old MSVC.
 * `compat.c` — `errno`, `exit(int)`, `isatty(int)`, `alloca()`, a
   `strndup` fallback, and `mrb_protect()`.  The last one is declared in
-  `mruby.h:6342` but never defined by the amalgamation (only
-  `mrb_protect_error()`, `mruby.c:27030`, is emitted), so it is built on top
+  `mruby.h:6382` but never defined by the amalgamation (only
+  `mrb_protect_error()`, `mruby.c:27110`, is emitted), so it is built on top
   of that.  Remove it if a future amalgam starts emitting `mrb_protect()` —
   it would then be a duplicate symbol.
 
@@ -168,7 +168,7 @@ Design notes:
    path it matches libstdio's own test, otherwise it returns 0 and the extra
    `fflush` is skipped.
 6. **`alloca()` is `malloc()`.** Bison's skeleton hardcodes
-   `#define YYSTACK_USE_ALLOCA 1` (mruby.c:46723) and its `#define
+   `#define YYSTACK_USE_ALLOCA 1` (mruby.c:46803) and its `#define
    YYSTACK_ALLOC alloca` cannot be overridden by `-D`, while `YYSTACK_FREE`
    is a no-op in that path. The initial parse stack is a local array, so this
    only triggers on inputs that grow it; those leak a few hundred bytes per
@@ -178,7 +178,7 @@ Design notes:
    size up to 8 bytes (`Asu2`, `cmd/7c/swt.c:595` → `w = SZ_VLONG`), so
    `sizeof(struct mrb_irep_catch_handler)` is 16 rather than the 13 the RITE
    format fixes. Every in-memory use of the table goes through that
-   `sizeof` — codegen allocates/packs with it (`mruby.c:46545`, `:46559`),
+   `sizeof` — codegen allocates/packs with it (`mruby.c:46625`, `:46639`),
    irep copy uses it (`:46428`), and the VM walks the table with struct
    pointer arithmetic (`:27914`, `:28748`) — so `rescue`/`ensure` are
    consistent and correct. Only `mrb_dump_irep`/`mrb_load_irep` disagree with
@@ -194,7 +194,7 @@ Design notes:
    `-256`… are fine (different opcodes). See `PORTING.md` §4.13 for the repro
    and the two fixes; `selftest`'s `diag.mag` shows the pattern directly.
 9. **`Float#to_s` prints 15 significant digits and does not round-trip.**
-   `mrb_float_to_str` (`mruby.c:21838`) calls mruby's own
+   `mrb_float_to_str` (`mruby.c:21918`) calls mruby's own
    `mrb_format_float(…, 'g', 15, …)` — no libc involved — so
    `(1.0/3).to_s.to_f != 1.0/3` on any platform, not just this one. The
    port-relevant direction, `String#to_f` → libc `strtod`, is covered by
@@ -204,7 +204,7 @@ Design notes:
 
 ```
 mk selftest
-./selftest        # 61 cases, 1 failed (the kencc bug in PORTING.md 4.13)
+./selftest        # 78 cases, 1 failed (the kencc bug in PORTING.md 4.13)
 ```
 
 Self-checking: each case compares `result.inspect` against an expected string,
@@ -220,18 +220,20 @@ Coverage is aimed at the parts the port had to touch:
 | gc | 3 | cycles, 3000 short strings, 20000 objects |
 | parser | 1 | a 2000-statement program — the only thing that grows Bison's stack past `YYINITDEPTH` and so exercises `alloca()` |
 | fiber/enumerator/blocks | 13 | VM stack switching, `Enumerator#next`, lazy enumerators, `define_method`, `method_missing`, `&:sym` |
+| gems (phase 1) | 17 | `sprintf`/`format`/`String#%` (incl. `%*d`, `%.3s`, `%{name}`), `Struct` (members, `==`, `to_a`, `to_h`, subclass with a method), `pack`/`unpack` (`C*`, `N`/`V` endianness, `f`/`d`, `a5`, `U`), metaprog (`const_get`/`const_set`, `define_method`, `instance_variable_*`, `class_eval`) |
 
 Each snippet runs under `mrb_protect()`, because an unprotected `raise`
 longjmps to `mrb->jmp == NULL` and `exc_throw()` calls `mrb_print_error()` +
-`abort()` (`mruby.c:25468`) before the host can inspect the exception.
+`abort()` (`mruby.c:25552`) before the host can inspect the exception.
 
 ## Status
 
 Working on 9front/arm64: `hello` prints `Result: [2, 4, 6]` and
-`mk selftest` passes 60 of 61 — the single failure is the kencc bug in
+`mk selftest` passes 77 of 78 — the single failure is the kencc bug in
 `PORTING.md` §4.13, kept on purpose — covering `rescue`/`ensure`/`retry`/`throw`,
 `Set`, `Rational`, `Complex`, mruby-bigint boundaries, every `math9.c`
-fill-in, fibers, enumerators, and three GC stress loops.
+fill-in, fibers, enumerators, three GC stress loops, and the phase-1 gems
+(`sprintf`, `Struct`, `pack`, `metaprog`).
 
 The questions that shaped the port are all answered:
 
@@ -249,7 +251,7 @@ The questions that shaped the port are all answered:
 ## Suggested next steps
 
 Done: `mruby.7` compiles, `hello` links and prints `Result: [2, 4, 6]`, and
-`mk selftest` passes 60 of 61 (the one failure is §4.13).
+`mk selftest` passes 77 of 78 (the one failure is §4.13).
 
 See `PORTING.md` §10 for the full list.  In short:
 

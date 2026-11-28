@@ -154,6 +154,24 @@ else
 	info "-DMRB_BIGINT_POOL_SIZE=0.  If the build reports 'unknown op in type complex:"
 	info "ELEM', a new one has appeared outside that branch."
 fi
+# Positional compound literals ARE supported: cc.y:675 parses them as OSTRUCT,
+# tcomx() type-checks each field, and cmd/7c/cgen.c:952 emits the stores.
+# mruby-sprintf and mruby-pack rely on this, so it is not an error -- only a
+# number worth knowing when a new gem brings more of them.
+n=$(grep -cE '\(\s*[A-Za-z_][A-Za-z0-9_]*\s*\)\s*\{[^.]' "$C")
+if [ "$n" -gt 0 ]; then
+	info "$n positional compound literal(s), e.g. (T){a,b,c} -- supported"
+	info "(OSTRUCT: cmd/cc/cc.y:675, tcomx(), cmd/7c/cgen.c:952)"
+fi
+# Bounded string writers only appear when MRB_NO_STDIO is off, which is how
+# the 9front build is configured; they come from libstdio, not libc.
+if grep -qE '^\s*snprintf\(' "$C"; then
+	if grep -q 'snprintf' include/stdio.h 2>/dev/null; then
+		ok "snprintf() used and include/stdio.h exposes it"
+	else
+		chk "mruby calls snprintf() but include/stdio.h does not expose it"
+	fi
+fi
 if grep -q '__int128' "$C"; then
 	if grep -q '__SIZEOF_INT128__' "$C"; then
 		ok "__int128 is behind __SIZEOF_INT128__ (kencc does not define it)"

@@ -4,16 +4,16 @@
  * The bigint forward declarations in mruby.c sit in the wrong preprocessor
  * branch:
  *
- *     83151 #if MRB_BIGINT_POOL_SIZE == 0
- *     83152     #define mpz_ctx_t mrb_state        ...
- *     83158 #else
+ *     83231 #if MRB_BIGINT_POOL_SIZE == 0
+ *     83232     #define mpz_ctx_t mrb_state        ...
+ *     83239 #else
  *     ...
- *     83199     /* Forward declarations *\/
- *     83200     static void mpz_mul_2exp(mpz_ctx_t *ctx, ...);
- *     83204     static void mpz_mul(mpz_ctx_t *ctx, ...);
+ *     83279     /* Forward declarations *\/
+ *     83280     static void mpz_mul_2exp(mpz_ctx_t *ctx, ...);
+ *     83284     static void mpz_mul(mpz_ctx_t *ctx, ...);
  *
  * so compiling with MRB_BIGINT_POOL_SIZE=0 drops them, and the calls that
- * precede the definitions (e.g. mruby.c:85385 -> mpz_mul at :85440) become
+ * precede the definitions (e.g. mruby.c:85465 -> mpz_mul at :85520) become
  * implicit `int' declarations.  kencc then reports
  *
  *     external redeclaration of: mpz_mul

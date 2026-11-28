@@ -4,7 +4,7 @@ How `port9/` adapts the generated `mruby.c`/`mruby.h` amalgamation to 9front,
 what to re-check when the amalgamation is regenerated (new mruby release, new
 gem set), and what to do when a new gem such as `mruby-io` arrives.
 
-Tested with: mruby amalgamation built on macOS/arm64 (23 gems, `MRB_INT64`,
+Tested with: mruby amalgamation built on macOS/arm64 (27 gems, `MRB_INT64`,
 word boxing), 9front arm64, kencc `7c`/`7l`.
 
 | Document | Contents |
@@ -56,7 +56,7 @@ port9/
   compat.c                errno, exit, isatty, alloca, strndup, mrb_protect
   math9.c                 C99 libm functions Plan 9 lacks
   rodata.c                mrb_ro_data_p() + one-shot layout check
-  selftest.c              61-case regression test (exceptions, gems, GC, math, parser)
+  selftest.c              78-case regression test (exceptions, gems, GC, math, parser)
 ```
 
 Total ≈1,250 lines against 90k lines of generated code.
@@ -121,7 +121,7 @@ supports `#elif`, `#eval`, variadic macros (`cmd/cpp/macro.c:483`) and passes
 So `struct mrb_irep_catch_handler` (1 + 4 + 4 + 4 = 13 bytes) is **16** here.
 
 Every in-memory use of the catch-handler table goes through that `sizeof`
-(codegen `mruby.c:46545`, packing `:46559`, irep copy `:46428`, VM walk
+(codegen `mruby.c:46625`, packing `:46639`, irep copy `:46508`, VM walk
 `:27914`, `:28748`), so `rescue`/`ensure` are correct. Only the RITE binary
 format — which fixes the entry stride at 13 — disagrees, so
 `mrb_dump_irep`/`mrb_load_irep` do not interoperate with other mruby builds.
@@ -191,7 +191,7 @@ source line), **neutralisation**, **re-check**.
 
 * Symptom: `syntax error, last name: 0` in `rodata.c`, i.e. our
   `mrb_bool mrb_ro_data_p(const char *p)` rewritten into `mrb_bool FALSE {`.
-* Cause: mruby.h:1541 puts
+* Cause: mruby.h:1542 puts
   `#ifndef MRB_LINK_TIME_RO_DATA_P` / `# define mrb_ro_data_p(p) FALSE`
   **outside** the `MRB_USE_CUSTOM_RO_DATA_P` branch, so defining only
   `MRB_USE_CUSTOM_RO_DATA_P` still macro-rewrites the name. It also means
@@ -210,7 +210,7 @@ source line), **neutralisation**, **re-check**.
 * Symptom B: `external redeclaration of: mpz_mul` (and friends), with
   `GLOBL FUNC INT` vs `STATIC FUNC(...) VOID`.
 * Cause B: the bigint forward declarations sit **inside** the
-  `#if MRB_BIGINT_POOL_SIZE == 0 … #else` branch (mruby.c:83151-83204), so
+  `#if MRB_BIGINT_POOL_SIZE == 0 … #else` branch (mruby.c:83226-83298), so
   setting the size to 0 drops them; calls that precede the definitions then
   become implicit `int` declarations, and the later `static void` definition
   conflicts (`cmd/cc/dcl.c:1389`).
@@ -241,7 +241,7 @@ source line), **neutralisation**, **re-check**.
 
 * Symptom: `syntax error, last name: void`.
 * Cause: `<u.h>` defines `nil` as `((void*)0)`, but mruby uses `nil` as a
-  plain C identifier: `mrb_value nil = mrb_nil_value();` (mruby.c:12757,
+  plain C identifier: `mrb_value nil = mrb_nil_value();` (mruby.c:12836,
   `ary_fill_with_nil`), `*ptr++ = nil`, `NEW_NODE(nil, NODE_NIL)`.
 * Neutralisation: `#undef nil` at the end of `include/libc.h`. Nothing in
   `libc.h`/`stdio.h`/`ctype.h` uses the macro.
@@ -289,8 +289,8 @@ source line), **neutralisation**, **re-check**.
 
 * Symptom: `undefined: mrb_protect` when a host program (or `selftest.c`) uses
   the documented API.
-* Cause: mruby.h:6342 declares it, but the amalgamation only emits
-  `mrb_protect_error` (mruby.c:27030).
+* Cause: mruby.h:6382 declares it, but the amalgamation only emits
+  `mrb_protect_error` (mruby.c:27110).
 * Neutralisation: `compat.c` implements `mrb_protect` as a trampoline over
   `mrb_protect_error`. **Remove it** if a future amalgam starts emitting
   `mrb_protect()` — it would be a duplicate symbol.
@@ -300,8 +300,8 @@ source line), **neutralisation**, **re-check**.
 
 * Symptom: `undefined: alloca`.
 * Cause: Bison's skeleton hardcodes `#define YYSTACK_USE_ALLOCA 1`
-  (mruby.c:46723) and, with no `__GNUC__`, expands `YYSTACK_ALLOC` to plain
-  `alloca()` (mruby.c:50268). `-DYYSTACK_USE_ALLOCA=0` cannot win (the
+  (mruby.c:46803) and, with no `__GNUC__`, expands `YYSTACK_ALLOC` to plain
+  `alloca()` (mruby.c:50348). `-DYYSTACK_USE_ALLOCA=0` cannot win (the
   `#define` is later) and `YYSTACK_ALLOC` is redefined unconditionally.
 * Neutralisation: `compat.c` provides `alloca()` backed by `malloc()`,
   declared in `include/stdlib.h` (an implicit declaration would truncate the
@@ -414,7 +414,7 @@ the two bugs is in play.
 3. **`mk clean && mk`** — compile errors will point at the shims; use §8.
    Note that `mk` cannot see flag changes, which is why `mkfile` and every
    header in `$HFILES` are prerequisites of the objects.
-4. **`mk selftest && ./selftest`** — expect `61 cases, 1 failed`: the known
+4. **`mk selftest && ./selftest`** — expect `78 cases, 1 failed`: the known
    kencc bug in §4.13. The most
    informative cases are `rescue.multi`/`ensure.break` (catch-handler
    table), `bigint`/`int.edge` (pool path) and `gc`/`gc.strings` (heap-copied
@@ -459,7 +459,7 @@ Exit status 1 means "review the CHECK lines". It is not a build substitute —
 
 ---
 
-## 7. Adding a gem: `mruby-io` worked example
+## 7. Adding a gem, and the road to `mruby-io`
 
 ### 7.1 What changes in the amalgamation
 
@@ -468,50 +468,172 @@ by the gem's C and mrblib, and `mruby.h` may gain declarations. Run
 `check-port.sh` afterwards: the gem list and the include set will tell you what
 moved.
 
-### 7.2 `errno` stops being decorative
+Two things are worth knowing before choosing *which* gem:
 
-Today `errno` is a plain `int` that libc never writes, which is harmless
-because nothing in the current gem set reports system errors. **`mruby-io`
-changes that**: `mrb_sys_fail` (mruby.c:25865) formats `errno` with
-`strerror`-like semantics, and `IO`/`File` errors would otherwise read
-"Success".
+* **The compiler is already in.** The current build has `mruby-compiler`
+  (`minimal.rb` asks for it explicitly) because `hello` uses
+  `mrb_load_string`. So `mruby-eval`, `mruby-binding` and `mruby-proc-binding`
+  cost almost nothing — they only expose what is already linked.
+* **Cost is set by libc surface, not by gem size.** `mruby-pack` is 2000 lines
+  of pure bit shuffling; `mruby-sleep` is 20 lines and one syscall.
 
-Work needed:
-* a `mrb9_seterrno()` that reads `errstr(buf, sizeof buf)` after a failed
-  syscall and maps the message to an `errno` value ("file does not exist" →
-  `ENOENT`, "permission denied" → `EACCES`, …),
-* `strerror(int)` returning a static table entry (or the last `errstr`),
-* every shim in `posix9.c` calling `mrb9_seterrno()` on failure.
+### 7.2 Suggested order
+
+Cheap gems first — not because `mruby-io` is hard (it is), but because adding
+any gem changes the amalgamation, and the port layer's real job is to survive
+that. Each cheap gem is a rehearsal of the regeneration workflow with a small
+blast radius.
+
+| phase | gems | libc surface | effort |
+|---|---|---|---|
+| 1 | `mruby-sprintf`, `mruby-struct`, `mruby-pack`, `mruby-metaprog` | none — done, see below | none |
+| 2 | `mruby-sleep`, `mruby-random`, `mruby-time` + `mruby-strftime`, `mruby-exit` | `sleep`, `srand`/`rand`/`nrand`/`truerand`, `time`/`localtime`/`gmtime`/`tm2sec`/`nsec`, `exits` — all present | small shims, mostly `Tm` ↔ `struct tm` |
+| 3 | `mruby-errno` → `mruby-dir` | `errstr`, `dirread`, `dirstat`/`dirfstat`, `chdir`, `getwd`, `create(DMDIR)` | medium: the errno design in 7.3 |
+| 4 | `mruby-io` + a `hal-9front-io` | see 7.4 | the real work |
+| — | `mruby-socket` | **no BSD sockets in native libc at all** | not a port: 9front networking is `/net` + `dial()`/`announce()`. Would be a new gem |
+| — | `mruby-task`, `mruby-bin-debugger` | `libthread`, ptrace-ish | out of scope |
+
+Phase 2 is where `mruby-time` pays off twice: `File::Stat#mtime` in phase 4
+wants it, and `Tm` maps onto `struct tm` field for field (see 7.5), so
+`mruby-strftime` needs no new formatting code.
+
+**Phase 1 result (done).** Those four gems added ~5.4k lines to `mruby.c` as
+one contiguous block, and cost the port layer *nothing*: no new system
+headers, no new libc functions, no new shims. `check-port.sh` still exits 0
+and `selftest` grew 17 cases (`sprintf.*`, `struct.*`, `pack.*`,
+`metaprog.*`). What they did exercise, and what to know:
+
+* **Compound literals** — `mruby-sprintf` returns `(fmt_spec_t){FMT_LITERAL,0,0}`
+  from a `static inline` helper, and `mruby-pack` does the same with
+  `(format_info_t){...}`: 90 occurrences. kencc supports the *positional*
+  form end to end (`cc.y:675` parses it as `OSTRUCT`, `tcomx()` type-checks
+  each field, `cmd/7c/cgen.c:952` emits the stores). Only *designated*
+  initialisers (`.field =`) fail, because `tcom()` has no `OELEM` case — so
+  the bigint pool remains the only offender, and `check-port.sh` now counts
+  both kinds separately.
+* **`snprintf`** — three call sites (`pack`'s integer-to-string helpers) are
+  inside `#ifdef MRB_NO_STDIO`'s `#else`, so they are live in this build.
+  libstdio provides `snprintf`/`vsnprintf`, and 9front's `fmt` handles `ll`
+  (`FMT_VLONG`), so `%llu`/`%lld` work. Nothing to shim; `check-port.sh`
+  asserts the declaration is reachable.
+* **`mrb_p`/`mrb_print`** stay defined by core (no `HAVE_MRUBY_IO_GEM`), and
+  they call `isatty(fileno(stdout))` — which is why `compat.c`'s `isatty`
+  matters even though no io gem is linked.
+
+### 7.3 `errno`: 9front has none, but APE has the table
+
+Native libc never writes `errno`; errors travel through `errstr(buf, n)`.
+`mrb_sys_fail` (`mruby.c:25941`) does
+
+```c
+mrb_int no = (mrb_int)errno;
+mrb_funcall_id(mrb, mrb_obj_value(sce), MRB_SYM(_sys_fail), 2,
+               mrb_fixnum_value(no), mrb_str_new_cstr(mrb, mesg));
+```
+
+so `errno` must hold a number that matches an `Errno::E*` class, and the
+message text comes from `mruby-errno`'s mrblib. **Do not invent a mapping** —
+9front ships one, in `ape/lib/ap/plan9/_errno.c`: a `{num, "message fragment"}`
+table matched with `strstr()` against `errstr()` output. Port it verbatim into
+`compat.c` as
+
+```c
+void
+mrb9_seterrno(void)          /* call only when the syscall returned -1 */
+{
+	char err[ERRMAX];
+	int i;
+
+	err[0] = 0;
+	errstr(err, sizeof err);
+	errno = EPLAN9;
+	for(i = 0; i < nelem(errmap); i++)
+		if(strstr(err, errmap[i].ename)){
+			errno = errmap[i].num;
+			break;
+		}
+}
+```
+
+Note the fragments are *substrings*: `"file does not exist"` matches
+`"does not exist"` → `ENOENT`. Cover at least: `does not exist` (ENOENT),
+`permission denied` (EACCES/EPERM), `file exists` (EEXIST), `file is a
+directory` (EISDIR), `not a directory` (ENOTDIR), `fd out of range` (EBADF),
+`no free file descriptors` (EMFILE), `seek on a stream` (ESPIPE), `directory
+not empty` (ENOTEMPTY), `file system full` (ENOSPC), `file system read only`
+(EROFS), `interrupted` (EINTR), `i/o on hungup channel` (ESHUTDOWN).
+
+**Cross-compilation hazard:** the *numbers* in `mruby-errno` are baked in at
+generation time from the **generator host's** `errno.h` (macOS here), not from
+9front's. They agree for the common cases (`ENOENT`=2, `EACCES`=13, `EISDIR`=21)
+and disagree for others (`ETIMEDOUT` is 60 on macOS, 110 on Linux;
+`ENOTEMPTY` 66 vs 39). So `port9/include/errno.h` must use the **generator
+host's** values, and `selftest` should assert a few of them
+(`Errno::ENOENT::Errno == 2`, `Errno::ETIMEDOUT::Errno == 60`) so a change of
+generator host fails loudly instead of silently mislabelling errors.
 
 Keep the existing behaviour for `readint`/`readfloat` (they set `errno = 0`
 and check `ERANGE`); Plan 9's `strtod` does not report overflow that way, so
 those checks stay inert.
 
-### 7.3 The POSIX surface mruby-io wants
+### 7.4 The POSIX surface `mruby-io` wants (verified against 9front source)
 
-| mruby-io needs | 9front native | action |
+From `/sys/include/libc.h` and `libc/9syscall/sys.h` in the 9front tree:
+
+| mruby-io wants | 9front native | action |
 |---|---|---|
-| `open(path, flags[, mode])` | `open(char*, int)` — 2 args, Plan 9 flags (`OREAD`, `OWRITE`, `ORDWR`, `OTRUNC`, `OCEXEC`, `ORCLOSE`, `OCREATE`) | shim: translate POSIX `O_*` to Plan 9 flags, ignore `mode` (set it with `dirwstat` after create) |
-| `close read write pread pwrite` | ✓ | — |
+| `open(path, flags[, mode])` | `open(char*, int)` — **2 args, no mode** | shim: if `O_CREAT` → `create(path, p9flags, mode)`; else `open(path, p9flags)` |
+| POSIX `O_*` | `OREAD` 0, `OWRITE` 1, `ORDWR` 2, `OEXEC` 3, `OTRUNC` 16, `OCEXEC` 32, `ORCLOSE` 64, `OEXCL` 0x1000 | translate in the shim; `O_APPEND` has **no** open flag (`DMAPPEND` is a file property set at create) — emulate by seeking to end before each write, or document |
+| `close read write pread pwrite` | ✓ (all four, `pread`/`pwrite` take a `vlong` offset) | — |
 | `lseek(fd, off, whence)` | `seek(fd, vlong, int)` | `#define lseek seek` (same `SEEK_*` values) |
-| `fstat(fd, &st)` | `fstat(int, uchar*, int)` is the raw 9P stat; `dirfstat(fd)` → `Dir*` | shim: fill `struct stat` from `Dir` |
-| `stat(path, &st)` | `dirstat(path)` → `Dir*` | shim |
-| `struct stat`, `S_ISDIR` etc. | none | `include/sys/stat.h` with `st_mode`/`st_size`/`st_mtime`/… and `S_IF*`/`S_IS*` derived from `Dir.mode` (`DMDIR`, `DMAPPEND`, `DMEXCL`, `DMTMP`, permission bits) |
-| `fcntl(fd, F_GETFL/F_SETFL)` | ✗ | stub returning sane flags, or raise `NotImplementedError` |
-| `select` (for `IO.select`) | ✗ (libthread has `alt()`) | either implement over `alt()` (links `libthread`) or raise `NotImplementedError` |
-| `isatty` | ✗ (libstdio's is static) | ✓ `compat.c` |
-| `dup`, `dup2` | `dup(int, int)` | `#define dup2(a, b) dup(a, b)` |
-| `pipe` | ✓ | — |
-| `chmod`, `mkdir`, `rename`, `umask` | ✗ (APE only) | implement over `dirwstat`/`create`/`remove` |
-| `unlink` | `remove()` | `#define unlink remove` |
-| `getpid`, `getenv`, `access` | ✓ | — |
-| `time`, `localtime`, `gmtime`, `tm2sec` | ✓ | — |
-| `mktime`, `strftime` | ✗ (APE only) | needed by `mruby-time` (`File::Stat#mtime`); shim or accept a failure there |
+| `dup`, `dup2` | `dup(int old, int new)` — 2 args | `#define dup2(a,b) dup(a,b)`; `dup(fd, -1)` is plain dup |
+| `pipe` | `pipe(int*)` | — |
+| `unlink` | `remove(char*)` | `#define unlink remove` |
+| `mkdir` | ✗ | `create(path, OREAD, DMDIR|perm)` |
+| `chmod` | ✗ | `dirwstat(path, &d)` with `d.mode` |
+| `rename` | ✗ | `dirwstat(old, &d)` with `d.name = basename(new)` — **same directory only** |
+| `umask` | ✗ (no per-process umask) | no-op; pass the mode explicitly |
+| `stat`/`lstat` | `dirstat(path)` → `Dir*`; `dirfstat(fd)` → `Dir*` (both allocate) | shim to `struct stat` (7.5); `lstat` = `stat` (no symlinks) |
+| `fstat(fd, &st)` | `fstat(int, uchar*, int)` is the raw 9P buffer — use `dirfstat` | shim |
+| `ftruncate` | ✗ | none; `File.truncate` must raise |
+| `fsync` | ✗ | `IO#fsync` no-op |
+| `fcntl` (`F_SETFL` non-blocking, `FD_CLOEXEC`) | ✗ (`OCEXEC` at open time only) | stub or raise `NotImplementedError` |
+| `select`/`poll` | ✗ | `IO.select` raises `NotImplementedError` (or implement over libthread's `alt()`, at the cost of `libthread.a`) |
+| `symlink`/`readlink` | ✗ (no symlinks in 9P) | raise |
+| `isatty` | ✗ (libstdio's is `static`) | already in `compat.c` |
+| `getcwd` | `getwd(char*, int)` | `#define getcwd(b,n) getwd(b,n)` |
+| `getpid getenv access remove` | ✓ | — |
+| `time localtime gmtime tm2sec` | ✓ (`Tm`, not `struct tm`) | `mktime` = `tm2sec(&tm)`; `strftime` comes from `mruby-strftime` |
+| `nsec()` | ✓ `vlong nsec(void)` — nanoseconds since epoch | `Time.now` needs no `gettimeofday` |
 
-`mruby-io` also expects `mruby-time` for `File::Stat#mtime/atime/ctime`, so
-plan for `time.h` shims (`time_t`, `struct tm` from `Tm`) at the same time.
+`mruby-io` also needs `mruby-time` for `File::Stat#mtime/atime/ctime`, so plan
+for the `time.h` shim at the same time.
 
-### 7.4 Structure: `posix9.c` and the macro-after-include pattern
+### 7.5 `Dir` → `struct stat`, and `File::Constants`
+
+`Dir` (`libc.h:712`) is `{type, dev, qid{path,vers,type}, mode, atime, mtime,
+length, name, uid, gid, muid}`. Mapping for `File::Stat`:
+
+| `struct stat` | from `Dir` | note |
+|---|---|---|
+| `st_size` | `length` | `vlong` |
+| `st_mode` | `mode` | `DMDIR` 0x80000000, `DMAPPEND` 0x40000000, `DMEXCL` 0x20000000, `DMTMP` 0x04000000; permission bits are the low 9 |
+| `st_mtime`, `st_atime` | `mtime`, `atime` | seconds |
+| `st_ctime` | `mtime` | no ctime in 9P; document |
+| `st_ino` | `qid.path` | |
+| `st_dev` | `dev` | |
+| `st_uid`, `st_gid` | `uid`, `gid` | **strings**, but Ruby wants integers: return 0 (or a 9front extension returning the names) |
+| `st_nlink` | 1 | |
+| `st_blksize`, `st_blocks`, `st_rdev` | `512`, `(length+511)/512`, 0 | invented but consistent |
+
+`S_ISDIR(m)` → `(m & DMDIR) != 0`; `S_ISREG` → `!S_ISDIR`; `S_ISLNK` → always
+false. `mruby-io` only needs `S_ISREG`/`S_ISDIR`/`S_ISFIFO`/`S_ISSOCK`.
+
+`File::Constants` must be redefined, not reused: `RDONLY`→`OREAD`,
+`WRONLY`→`OWRITE`, `RDWR`→`ORDWR`, `CREAT`→`create()`, `TRUNC`→`OTRUNC`,
+`EXCL`→`OEXCL`, `NONBLOCK`→unsupported (0).
+
+### 7.6 Structure: `posix9.c` and the macro-after-include pattern
 
 Put the shims in a new `port9/posix9.c` with headers
 `include/sys/stat.h`, `include/fcntl.h`, `include/time.h`.
@@ -555,15 +677,14 @@ int mrb9_open(const char*, int, ...);
 Add the new headers to the mkfile's `HFILES`, the new `.c` to `CORE`, and if
 you use `alt()` add `/$objtype/lib/libthread.a` to `LIBS`.
 
-### 7.5 Testing the new gem
+### 7.7 Testing the new gem
 
 Extend `selftest.c` before believing anything: write/read a file under
 `/tmp`, `File.size`, `File.exist?`, an `IO.pipe` round trip, `IO#gets`/`each_line`,
-`IO.select` (or the documented failure), `File.open { … }` block form, and one
-deliberate failure (opening a missing file) to check the `errno`/`strerror`
-path produces a sensible message.
-
----
+`File.open { … }` block form, `File.rename`, and one deliberate failure
+(opening a missing file) to check that the `errno`/`strerror` path produces
+`Errno::ENOENT` rather than "Success". Add the `Errno::E*` number assertions
+from 7.3 at the same time.
 
 ## 8. Debugging playbook
 
@@ -636,3 +757,7 @@ catch table, `bigint` the pool workaround, `gc` the heap-copied literals.
    mruby's `test/` tree against this build or keep extending `selftest.c`
    (Fiber, `Enumerable`, `Struct`, `sprintf`-free formatting, larger GC
    pressure).
+8. **More gems** — see §7.2 for the order: phase 1 is free (pure C), phase 2
+   is small shims (`Tm` ↔ `struct tm`), phase 3 is `mruby-errno`/`mruby-dir`,
+   phase 4 is `mruby-io` + a `hal-9front-io`. `mruby-socket` is not a port
+   (native libc has no sockets; 9front uses `/net` + `dial`/`announce`).

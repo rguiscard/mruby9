@@ -501,6 +501,7 @@ static const uint16_t presym_length_table[] = {
   4,	/* odd? */
   4,	/* one? */
   4,	/* opts */
+  4,	/* pack */
   4,	/* peek */
   4,	/* plen */
   4,	/* proc */
@@ -508,6 +509,7 @@ static const uint16_t presym_length_table[] = {
   4,	/* real */
   4,	/* rect */
   4,	/* rest */
+  4,	/* send */
   4,	/* sinh */
   4,	/* size */
   4,	/* sort */
@@ -575,6 +577,7 @@ static const uint16_t presym_length_table[] = {
   5,	/* even? */
   5,	/* expm1 */
   5,	/* fetch */
+  5,	/* field */
   5,	/* first */
   5,	/* floor */
   5,	/* force */
@@ -632,6 +635,7 @@ static const uint16_t presym_length_table[] = {
   6,	/* Object */
   6,	/* Regexp */
   6,	/* String */
+  6,	/* Struct */
   6,	/* Symbol */
   6,	/* T_CPTR */
   6,	/* T_DATA */
@@ -660,6 +664,7 @@ static const uint16_t presym_length_table[] = {
   6,	/* except */
   6,	/* extend */
   6,	/* filter */
+  6,	/* format */
   6,	/* freeze */
   6,	/* grep_v */
   6,	/* ifnone */
@@ -698,6 +703,7 @@ static const uint16_t presym_length_table[] = {
   6,	/* to_int */
   6,	/* to_str */
   6,	/* to_sym */
+  6,	/* unpack */
   6,	/* upcase */
   6,	/* update */
   6,	/* value? */
@@ -750,9 +756,12 @@ static const uint16_t presym_length_table[] = {
   7,	/* lstrip! */
   7,	/* max_cmp */
   7,	/* member? */
+  7,	/* members */
   7,	/* message */
+  7,	/* methods */
   7,	/* min_cmp */
   7,	/* modules */
+  7,	/* nesting */
   7,	/* new_key */
   7,	/* nobits? */
   7,	/* numeric */
@@ -772,11 +781,13 @@ static const uint16_t presym_length_table[] = {
   7,	/* sep_len */
   7,	/* setbyte */
   7,	/* sort_by */
+  7,	/* sprintf */
   7,	/* squeeze */
   7,	/* subset? */
   7,	/* to_enum */
   7,	/* to_hash */
   7,	/* to_proc */
+  7,	/* unpack1 */
   7,	/* unshift */
   7,	/* upcase! */
   7,	/* yielder */
@@ -854,6 +865,7 @@ static const uint16_t presym_length_table[] = {
   9,	/* conjugate */
   9,	/* const_get */
   9,	/* const_set */
+  9,	/* constants */
   9,	/* delete_at */
   9,	/* delete_if */
   9,	/* disjoint? */
@@ -950,6 +962,7 @@ static const uint16_t presym_length_table[] = {
   11,	/* SyntaxError */
   11,	/* T_EXCEPTION */
   11,	/* __fill_exec */
+  11,	/* __members__ */
   11,	/* ascii_only? */
   11,	/* attr_reader */
   11,	/* attr_writer */
@@ -966,6 +979,7 @@ static const uint16_t presym_length_table[] = {
   11,	/* other_begin */
   11,	/* peek_values */
   11,	/* permutation */
+  11,	/* public_send */
   11,	/* rectangular */
   11,	/* respond_to? */
   11,	/* start_with? */
@@ -989,6 +1003,7 @@ static const uint16_t presym_length_table[] = {
   12,	/* include_any? */
   12,	/* instance_of? */
   12,	/* intersection */
+  12,	/* keyword_init */
   12,	/* method_added */
   12,	/* remove_const */
   12,	/* reverse_each */
@@ -1013,6 +1028,7 @@ static const uint16_t presym_length_table[] = {
   13,	/* in_lower_half */
   13,	/* instance_eval */
   13,	/* instance_exec */
+  13,	/* remove_method */
   13,	/* set_backtrace */
   14,	/* LocalJumpError */
   14,	/* __do_with_enum */
@@ -1030,16 +1046,21 @@ static const uint16_t presym_length_table[] = {
   14,	/* method_removed */
   14,	/* paragraph_mode */
   14,	/* proper_subset? */
+  14,	/* public_methods */
   14,	/* transform_keys */
   15,	/* MRUBY_COPYRIGHT */
   15,	/* SystemCallError */
   15,	/* append_as_bytes */
   15,	/* attached_object */
+  15,	/* class_variables */
   15,	/* each_with_index */
   15,	/* initialize_copy */
   15,	/* interval_ratio= */
+  15,	/* local_variables */
   15,	/* method_defined? */
   15,	/* module_function */
+  15,	/* private_methods */
+  15,	/* singleton_class */
   15,	/* source_location */
   15,	/* transform_keys! */
   16,	/* FloatDomainError */
@@ -1048,22 +1069,31 @@ static const uint16_t presym_length_table[] = {
   16,	/* __fill_parse_arg */
   16,	/* deconstruct_keys */
   16,	/* each_with_object */
+  16,	/* global_variables */
+  16,	/* included_modules */
+  16,	/* instance_methods */
   16,	/* method_undefined */
   16,	/* normalized_index */
   16,	/* proper_superset? */
   16,	/* singleton_class? */
   16,	/* transform_values */
+  17,	/* @__keyword_init__ */
   17,	/* MRUBY_DESCRIPTION */
   17,	/* ZeroDivisionError */
   17,	/* __normalize_index */
   17,	/* generational_mode */
+  17,	/* protected_methods */
+  17,	/* singleton_methods */
   17,	/* transform_values! */
   18,	/* MRUBY_RELEASE_DATE */
   18,	/* UncaughtThrowError */
   18,	/* __combination_init */
   18,	/* __combination_next */
   18,	/* __product_generate */
+  18,	/* class_variable_get */
+  18,	/* class_variable_set */
   18,	/* generational_mode= */
+  18,	/* instance_variables */
   19,	/* NotImplementedError */
   19,	/* RUBY_ENGINE_VERSION */
   19,	/* __method_recursive? */
@@ -1071,13 +1101,23 @@ static const uint16_t presym_length_table[] = {
   20,	/* repeated_combination */
   20,	/* repeated_permutation */
   21,	/* __coerce_step_counter */
+  21,	/* instance_variable_get */
+  21,	/* instance_variable_set */
+  21,	/* remove_class_variable */
   22,	/* NoMatchingPatternError */
   22,	/* __repeated_combination */
   22,	/* singleton_method_added */
   23,	/* __enumerator_block_call */
+  23,	/* class_variable_defined? */
+  23,	/* define_singleton_method */
+  23,	/* public_instance_methods */
+  24,	/* private_instance_methods */
   24,	/* remove_instance_variable */
   24,	/* singleton_method_removed */
+  26,	/* instance_variable_defined? */
+  26,	/* protected_instance_methods */
   26,	/* singleton_method_undefined */
+  26,	/* undefined_instance_methods */
 };
 
 static const char * const presym_name_table[] = {
@@ -1281,6 +1321,7 @@ static const char * const presym_name_table[] = {
   "odd?",
   "one?",
   "opts",
+  "pack",
   "peek",
   "plen",
   "proc",
@@ -1288,6 +1329,7 @@ static const char * const presym_name_table[] = {
   "real",
   "rect",
   "rest",
+  "send",
   "sinh",
   "size",
   "sort",
@@ -1355,6 +1397,7 @@ static const char * const presym_name_table[] = {
   "even?",
   "expm1",
   "fetch",
+  "field",
   "first",
   "floor",
   "force",
@@ -1412,6 +1455,7 @@ static const char * const presym_name_table[] = {
   "Object",
   "Regexp",
   "String",
+  "Struct",
   "Symbol",
   "T_CPTR",
   "T_DATA",
@@ -1440,6 +1484,7 @@ static const char * const presym_name_table[] = {
   "except",
   "extend",
   "filter",
+  "format",
   "freeze",
   "grep_v",
   "ifnone",
@@ -1478,6 +1523,7 @@ static const char * const presym_name_table[] = {
   "to_int",
   "to_str",
   "to_sym",
+  "unpack",
   "upcase",
   "update",
   "value?",
@@ -1530,9 +1576,12 @@ static const char * const presym_name_table[] = {
   "lstrip!",
   "max_cmp",
   "member?",
+  "members",
   "message",
+  "methods",
   "min_cmp",
   "modules",
+  "nesting",
   "new_key",
   "nobits?",
   "numeric",
@@ -1552,11 +1601,13 @@ static const char * const presym_name_table[] = {
   "sep_len",
   "setbyte",
   "sort_by",
+  "sprintf",
   "squeeze",
   "subset?",
   "to_enum",
   "to_hash",
   "to_proc",
+  "unpack1",
   "unshift",
   "upcase!",
   "yielder",
@@ -1634,6 +1685,7 @@ static const char * const presym_name_table[] = {
   "conjugate",
   "const_get",
   "const_set",
+  "constants",
   "delete_at",
   "delete_if",
   "disjoint?",
@@ -1730,6 +1782,7 @@ static const char * const presym_name_table[] = {
   "SyntaxError",
   "T_EXCEPTION",
   "__fill_exec",
+  "__members__",
   "ascii_only?",
   "attr_reader",
   "attr_writer",
@@ -1746,6 +1799,7 @@ static const char * const presym_name_table[] = {
   "other_begin",
   "peek_values",
   "permutation",
+  "public_send",
   "rectangular",
   "respond_to?",
   "start_with?",
@@ -1769,6 +1823,7 @@ static const char * const presym_name_table[] = {
   "include_any?",
   "instance_of?",
   "intersection",
+  "keyword_init",
   "method_added",
   "remove_const",
   "reverse_each",
@@ -1793,6 +1848,7 @@ static const char * const presym_name_table[] = {
   "in_lower_half",
   "instance_eval",
   "instance_exec",
+  "remove_method",
   "set_backtrace",
   "LocalJumpError",
   "__do_with_enum",
@@ -1810,16 +1866,21 @@ static const char * const presym_name_table[] = {
   "method_removed",
   "paragraph_mode",
   "proper_subset?",
+  "public_methods",
   "transform_keys",
   "MRUBY_COPYRIGHT",
   "SystemCallError",
   "append_as_bytes",
   "attached_object",
+  "class_variables",
   "each_with_index",
   "initialize_copy",
   "interval_ratio=",
+  "local_variables",
   "method_defined?",
   "module_function",
+  "private_methods",
+  "singleton_class",
   "source_location",
   "transform_keys!",
   "FloatDomainError",
@@ -1828,22 +1889,31 @@ static const char * const presym_name_table[] = {
   "__fill_parse_arg",
   "deconstruct_keys",
   "each_with_object",
+  "global_variables",
+  "included_modules",
+  "instance_methods",
   "method_undefined",
   "normalized_index",
   "proper_superset?",
   "singleton_class?",
   "transform_values",
+  "@__keyword_init__",
   "MRUBY_DESCRIPTION",
   "ZeroDivisionError",
   "__normalize_index",
   "generational_mode",
+  "protected_methods",
+  "singleton_methods",
   "transform_values!",
   "MRUBY_RELEASE_DATE",
   "UncaughtThrowError",
   "__combination_init",
   "__combination_next",
   "__product_generate",
+  "class_variable_get",
+  "class_variable_set",
   "generational_mode=",
+  "instance_variables",
   "NotImplementedError",
   "RUBY_ENGINE_VERSION",
   "__method_recursive?",
@@ -1851,13 +1921,23 @@ static const char * const presym_name_table[] = {
   "repeated_combination",
   "repeated_permutation",
   "__coerce_step_counter",
+  "instance_variable_get",
+  "instance_variable_set",
+  "remove_class_variable",
   "NoMatchingPatternError",
   "__repeated_combination",
   "singleton_method_added",
   "__enumerator_block_call",
+  "class_variable_defined?",
+  "define_singleton_method",
+  "public_instance_methods",
+  "private_instance_methods",
   "remove_instance_variable",
   "singleton_method_removed",
+  "instance_variable_defined?",
+  "protected_instance_methods",
   "singleton_method_undefined",
+  "undefined_instance_methods",
 };
 
 /* src/value_array.h */
@@ -89493,6 +89573,5362 @@ mrb_bint_abs(mrb_state *mrb, mrb_value x)
 #undef peek
 #endif
 
+/* ======== mruby-sprintf: src/sprintf.c ======== */
+/*
+** sprintf.c - Kernel.#sprintf
+**
+** See Copyright Notice in mruby.h
+*/
+
+// #include <mruby.h> - in amalgam header
+// #include <mruby/string.h> - in amalgam header
+// #include <mruby/hash.h> - in amalgam header
+// #include <mruby/numeric.h> - in amalgam header
+// #include <mruby/internal.h> - in amalgam header
+#include <string.h>
+#include <ctype.h>
+
+#define BIT_DIGITS(N)   (((N)*146)/485 + 1)  /* log2(10) =~ 146/485 */
+#define BITSPERDIG MRB_INT_BIT
+#define EXTENDSIGN(n, l) (((~0U << (n)) >> (((n)*(l)) % BITSPERDIG)) & ~(~0U << (n)))
+
+mrb_value mrb_bint_2comp(mrb_state *mrb, mrb_value x);
+
+static char*
+remove_sign_bits(char *str, int base)
+{
+  char *t;
+
+  t = str;
+  if (base == 16) {
+    while (*t == 'f') {
+      t++;
+    }
+  }
+  else if (base == 8) {
+    *t |= EXTENDSIGN(3, strlen(t));
+    while (*t == '7') {
+      t++;
+    }
+  }
+  else if (base == 2) {
+    while (*t == '1') {
+      t++;
+    }
+  }
+
+  return t;
+}
+
+static char *
+mrb_uint_to_cstr(char *buf, size_t len, mrb_int num, int base)
+{
+  char *b = buf + len - 1;
+  const int mask = base-1;
+  int shift;
+  mrb_uint val = (uint64_t)num;
+
+  if (num == 0) {
+    buf[0] = '0'; buf[1] = '\0';
+    return buf;
+  }
+  switch (base) {
+  case 16: shift = 4; break;
+  case 8:  shift = 3; break;
+  case 2:  shift = 1; break;
+  default: return NULL;
+  }
+  *--b = '\0';
+  do {
+    *--b = mrb_digitmap[(int)(val & mask)];
+  } while (val >>= shift);
+
+  if (num < 0) {
+    b = remove_sign_bits(b, base);
+  }
+
+  return b;
+}
+
+#define FNONE  0
+#define FSHARP 1
+#define FMINUS 2
+#define FPLUS  4
+#define FZERO  8
+#define FSPACE 16
+#define FWIDTH 32
+#define FPREC  64
+#define FPREC0 128
+
+/* Format specifier types for lookup table */
+#define FMT_INVALID   0
+#define FMT_FLAG      1  /* space, #, +, -, 0 */
+#define FMT_DIGIT     2  /* 1-9 for width */
+#define FMT_NAMED     3  /* < { for named args */
+#define FMT_WIDTH     4  /* * for width from arg */
+#define FMT_PREC      5  /* . for precision */
+#define FMT_LITERAL   6  /* % \n \0 */
+#define FMT_CHAR      7  /* c */
+#define FMT_STRING    8  /* s p */
+#define FMT_INTEGER   9  /* d i o x X b B u */
+#define FMT_FLOAT    10  /* f g G e E */
+
+/* Format specifier info structure */
+typedef struct {
+  int type;       /* FMT_* type */
+  int base;       /* number base for integers */
+  int subtype;    /* format-specific subtype */
+} fmt_spec_t;
+
+
+/* Get format specifier info for character c */
+static inline fmt_spec_t get_fmt_spec(unsigned char c) {
+  static const fmt_spec_t invalid = {FMT_INVALID, 0, 0};
+
+  switch (c) {
+    /* Control characters and whitespace */
+    case '\0': case '\n':
+      return (fmt_spec_t){FMT_LITERAL, 0, 0};
+
+    /* Flags */
+    case ' ':  return (fmt_spec_t){FMT_FLAG, 0, FSPACE};
+    case '#':  return (fmt_spec_t){FMT_FLAG, 0, FSHARP};
+    case '+':  return (fmt_spec_t){FMT_FLAG, 0, FPLUS};
+    case '-':  return (fmt_spec_t){FMT_FLAG, 0, FMINUS};
+    case '0':  return (fmt_spec_t){FMT_FLAG, 0, FZERO};
+
+    /* Width digits */
+    case '1':  return (fmt_spec_t){FMT_DIGIT, 0, 1};
+    case '2':  return (fmt_spec_t){FMT_DIGIT, 0, 2};
+    case '3':  return (fmt_spec_t){FMT_DIGIT, 0, 3};
+    case '4':  return (fmt_spec_t){FMT_DIGIT, 0, 4};
+    case '5':  return (fmt_spec_t){FMT_DIGIT, 0, 5};
+    case '6':  return (fmt_spec_t){FMT_DIGIT, 0, 6};
+    case '7':  return (fmt_spec_t){FMT_DIGIT, 0, 7};
+    case '8':  return (fmt_spec_t){FMT_DIGIT, 0, 8};
+    case '9':  return (fmt_spec_t){FMT_DIGIT, 0, 9};
+
+    /* Width and precision */
+    case '*':  return (fmt_spec_t){FMT_WIDTH, 0, 0};
+    case '.':  return (fmt_spec_t){FMT_PREC, 0, 0};
+
+    /* Named arguments */
+    case '<':  return (fmt_spec_t){FMT_NAMED, 0, '<'};
+    case '{':  return (fmt_spec_t){FMT_NAMED, 0, '{'};
+
+    /* Literal percent */
+    case '%':  return (fmt_spec_t){FMT_LITERAL, 0, '%'};
+
+    /* Character formatting */
+    case 'c':  return (fmt_spec_t){FMT_CHAR, 0, 0};
+
+    /* String formatting */
+    case 's':  return (fmt_spec_t){FMT_STRING, 0, 0};
+    case 'p':  return (fmt_spec_t){FMT_STRING, 0, 1}; /* inspect format */
+
+    /* Integer formatting */
+    case 'd':  return (fmt_spec_t){FMT_INTEGER, 10, 1}; /* signed decimal */
+    case 'i':  return (fmt_spec_t){FMT_INTEGER, 10, 1}; /* signed decimal */
+    case 'u':  return (fmt_spec_t){FMT_INTEGER, 10, 1}; /* unsigned (same as signed in mruby) */
+    case 'o':  return (fmt_spec_t){FMT_INTEGER, 8,  0}; /* octal */
+    case 'x':  return (fmt_spec_t){FMT_INTEGER, 16, 0}; /* hex lowercase */
+    case 'X':  return (fmt_spec_t){FMT_INTEGER, 16, 1}; /* hex uppercase */
+    case 'b':  return (fmt_spec_t){FMT_INTEGER, 2,  0}; /* binary lowercase */
+    case 'B':  return (fmt_spec_t){FMT_INTEGER, 2,  1}; /* binary uppercase */
+
+    /* Float formatting */
+    case 'f':  return (fmt_spec_t){FMT_FLOAT, 0, 'f'};
+    case 'e':  return (fmt_spec_t){FMT_FLOAT, 0, 'e'};
+    case 'E':  return (fmt_spec_t){FMT_FLOAT, 0, 'E'};
+    case 'g':  return (fmt_spec_t){FMT_FLOAT, 0, 'g'};
+    case 'G':  return (fmt_spec_t){FMT_FLOAT, 0, 'G'};
+
+    default:
+      return invalid;
+  }
+}
+
+#ifndef MRB_NO_FLOAT
+static int
+fmt_float(char *buf, size_t buf_size, char fmt, int flags, int width, int prec, mrb_float f)
+{
+  char sign = '\0';
+  int left_align = 0;
+  int zero_pad = 0;
+
+  if (flags & FSHARP) fmt |= 0x80;
+  if (flags & FPLUS)  sign = '+';
+  if (flags & FMINUS) left_align = 1;
+  if (flags & FZERO)  zero_pad = 1;
+  if (flags & FSPACE) sign = ' ';
+
+  int len = mrb_format_float(f, buf, buf_size, fmt, prec, sign);
+
+  // buf[0] < '0' returns true if the first character is space, + or -
+  // buf[1] < '9' matches a digit, and doesn't match when we get back +nan or +inf
+  if (buf[0] < '0' && buf[1] <= '9' && zero_pad) {
+    buf++;
+    width--;
+    len--;
+  }
+  if (*buf < '0' || *buf >= '9') {
+    // For inf or nan, we don't want to zero pad.
+    zero_pad = 0;
+  }
+  if (len >= width) {
+    return len;
+  }
+  buf[width] = '\0';
+  if (left_align) {
+    memset(&buf[len], ' ', width - len);
+    return width;
+  }
+  memmove(&buf[width - len], buf, len);
+  if (zero_pad) {
+    memset(buf, '0', width - len);
+  }
+  else {
+    memset(buf, ' ', width - len);
+  }
+  return width;
+}
+#endif
+
+#define CHECK(l) do { \
+  if (blen+(l) >= bsiz) {\
+    while (blen+(l) >= bsiz) {\
+      if (bsiz > MRB_INT_MAX/2) mrb_raise(mrb, E_ARGUMENT_ERROR, "too big specifier");\
+      bsiz*=2;\
+    }\
+    mrb_str_resize(mrb, result, bsiz);\
+  }\
+  buf = RSTRING_PTR(result);\
+} while (0)
+
+#define PUSH(s, l) do { \
+  CHECK(l);\
+  memcpy(&buf[blen], s, l);\
+  blen += (mrb_int)(l);\
+} while (0)
+
+#define FILL(c, l) do { \
+  CHECK(l);\
+  memset(&buf[blen], c, l);\
+  blen += (l);\
+} while (0)
+
+static void
+check_next_arg(mrb_state *mrb, int posarg, int nextarg)
+{
+  switch (posarg) {
+  case -1:
+    mrb_raisef(mrb, E_ARGUMENT_ERROR, "unnumbered(%d) mixed with numbered", nextarg);
+    break;
+  case -2:
+    mrb_raisef(mrb, E_ARGUMENT_ERROR, "unnumbered(%d) mixed with named", nextarg);
+    break;
+  default:
+    break;
+  }
+}
+
+static void
+check_pos_arg(mrb_state *mrb, int posarg, mrb_int n)
+{
+  if (posarg > 0) {
+    mrb_raisef(mrb, E_ARGUMENT_ERROR, "numbered(%i) after unnumbered(%d)",
+               n, posarg);
+  }
+  if (posarg == -2) {
+    mrb_raisef(mrb, E_ARGUMENT_ERROR, "numbered(%i) after named", n);
+  }
+  if (n < 1) {
+    mrb_raisef(mrb, E_ARGUMENT_ERROR, "invalid index - %i$", n);
+  }
+}
+
+static void
+check_name_arg(mrb_state *mrb, int posarg, const char *name, size_t len)
+{
+  if (posarg > 0) {
+    mrb_raisef(mrb, E_ARGUMENT_ERROR, "named%l after unnumbered(%d)",
+               name, len, posarg);
+  }
+  if (posarg == -1) {
+    mrb_raisef(mrb, E_ARGUMENT_ERROR, "named%l after numbered", name, len);
+  }
+}
+
+#define GETNEXTARG() (\
+  check_next_arg(mrb, posarg, nextarg),\
+  (posarg = nextarg++, GETNTHARG(posarg)))
+
+#define GETARG() (!mrb_undef_p(nextvalue) ? nextvalue : GETNEXTARG())
+
+#define GETPOSARG(n) (\
+  check_pos_arg(mrb, posarg, n),\
+  (posarg = -1, GETNTHARG(n)))
+
+#define GETNTHARG(nth) \
+  ((nth >= argc) ? (mrb_raise(mrb, E_ARGUMENT_ERROR, "too few arguments"), mrb_undef_value()) : argv[nth])
+
+#define CHECKNAMEARG(name, len) (\
+  check_name_arg(mrb, posarg, name, len),\
+  posarg = -2)
+
+#define GETNUM(n, val) do { \
+  if (!(p = get_num(mrb, p, end, &(n)))) \
+    mrb_raise(mrb, E_ARGUMENT_ERROR, #val " too big"); \
+} while(0)
+
+#define GETASTER(num) do { \
+  mrb_value tmp_v; \
+  t = p++; \
+  GETNUM(n, val); \
+  if (*p == '$') { \
+    tmp_v = GETPOSARG(n); \
+  } \
+  else { \
+    tmp_v = GETNEXTARG(); \
+    p = t; \
+  } \
+  num = (int)mrb_as_int(mrb, tmp_v); \
+} while (0)
+
+static const char*
+get_num(mrb_state *mrb, const char *p, const char *end, int *valp)
+{
+  char *e;
+  mrb_int n;
+  if (!mrb_read_int(p, end, &e, &n) || INT_MAX < n) {
+    return NULL;
+  }
+  *valp = (int)n;
+  return e;
+}
+
+static void
+get_hash(mrb_state *mrb, mrb_value *hash, mrb_int argc, const mrb_value *argv)
+{
+  if (!mrb_undef_p(*hash)) return;
+  if (argc != 2) {
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "one hash required");
+  }
+  mrb_value tmp = mrb_check_hash_type(mrb, argv[1]);
+  if (mrb_nil_p(tmp)) {
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "one hash required");
+  }
+  *hash = tmp;
+}
+
+static mrb_value
+mrb_str_format(mrb_state *mrb, mrb_int argc, const mrb_value *argv, mrb_value fmt)
+{
+  const char *p, *end;
+  char *buf;
+  mrb_int blen;
+  mrb_int bsiz;
+  mrb_value result;
+  int n;
+  int width;
+  int prec;
+  int nextarg = 1;
+  int posarg = 0;
+  mrb_value nextvalue;
+  mrb_value str;
+  mrb_value hash = mrb_undef_value();
+
+#define CHECK_FOR_WIDTH(f)                                              \
+  if ((f) & FWIDTH) {                                                   \
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "width given twice");              \
+    }                                                                   \
+  if ((f) & FPREC0) {                                                   \
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "width after precision");          \
+  }
+#define CHECK_FOR_FLAGS(f)                                              \
+  if ((f) & FWIDTH) {                                                   \
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "flag after width");               \
+  }                                                                     \
+  if ((f) & FPREC0) {                                                   \
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "flag after precision");           \
+  }
+
+  argc++;
+  argv--;
+  mrb_ensure_string_type(mrb, fmt);
+  /* Duplicate the format string so that to_s/inspect callbacks invoked
+     during the loop cannot invalidate p/end by mutating the original
+     via String#replace or similar. mrb_str_dup shares the underlying
+     buffer, so this is O(1); String#replace on the original goes
+     through str_replace which decrements the shared refcount, leaving
+     our copy's buffer intact. */
+  fmt = mrb_str_dup(mrb, fmt);
+  p = RSTRING_PTR(fmt);
+  end = p + RSTRING_LEN(fmt);
+  blen = 0;
+  /* Estimate initial buffer size to reduce reallocations:
+   * - format string length (for literal text)
+   * - base headroom (120 bytes)
+   * - per-specifier headroom (24 bytes each)
+   * - capped at 4096 to prevent over-allocation
+   */
+  bsiz = (end - p) + 120;
+  for (const char *scan = p; scan < end; scan++) {
+    if (*scan == '%') bsiz += 24;
+  }
+  if (bsiz > 4096) bsiz = 4096;
+  result = mrb_str_new_capa(mrb, bsiz);
+  buf = RSTRING_PTR(result);
+  memset(buf, 0, bsiz);
+
+  int ai = mrb_gc_arena_save(mrb);
+  for (; p < end; p++) {
+    const char *t;
+    mrb_sym id = 0;
+    int flags = FNONE;
+
+    for (t = p; t < end && *t != '%'; t++)
+      ;
+    if (t + 1 == end) {
+      /* % at the bottom */
+      mrb_raise(mrb, E_ARGUMENT_ERROR, "incomplete format specifier; use %% (double %) instead");
+    }
+    PUSH(p, t - p);
+    if (t >= end)
+      goto sprint_exit; /* end of fmt string */
+
+    p = t + 1;    /* skip '%' */
+
+    width = prec = -1;
+    nextvalue = mrb_undef_value();
+
+retry:
+    if (p >= end) {
+      mrb_raise(mrb, E_ARGUMENT_ERROR, "malformed format string - unexpected end");
+    }
+    {
+      fmt_spec_t spec = get_fmt_spec(*p);
+
+      switch (spec.type) {
+        case FMT_INVALID:
+          mrb_raisef(mrb, E_ARGUMENT_ERROR, "malformed format string - %%%c", *p);
+          break;
+
+        case FMT_FLAG:
+          CHECK_FOR_FLAGS(flags);
+          flags |= spec.subtype;
+          p++;
+          goto retry;
+
+        case FMT_DIGIT:
+          GETNUM(n, width);
+          if (*p == '$') {
+            if (!mrb_undef_p(nextvalue)) {
+              mrb_raisef(mrb, E_ARGUMENT_ERROR, "value given twice - %i$", n);
+            }
+            nextvalue = GETPOSARG(n);
+            p++;
+            goto retry;
+          }
+          CHECK_FOR_WIDTH(flags);
+          width = n;
+          flags |= FWIDTH;
+          goto retry;
+
+        case FMT_NAMED: {
+          const char *start = p;
+          char term = (spec.subtype == '<') ? '>' : '}';
+
+          for (; p < end && *p != term; )
+            p++;
+          if (id) {
+            mrb_raisef(mrb, E_ARGUMENT_ERROR, "name%l after <%n>",
+                       start, p - start + 1, id);
+          }
+          CHECKNAMEARG(start, p - start + 1);
+          get_hash(mrb, &hash, argc, argv);
+          id = mrb_intern_check(mrb, start + 1, p - start - 1);
+          if (id) {
+            nextvalue = mrb_hash_fetch(mrb, hash, mrb_symbol_value(id), mrb_undef_value());
+          }
+          if (!id || mrb_undef_p(nextvalue)) {
+            mrb_raisef(mrb, E_KEY_ERROR, "key%l not found", start, p - start + 1);
+          }
+          if (term == '}') goto format_s;
+          p++;
+          goto retry;
+        }
+
+        case FMT_WIDTH:
+          CHECK_FOR_WIDTH(flags);
+          flags |= FWIDTH;
+          GETASTER(width);
+          if (width > INT16_MAX || INT16_MIN > width) {
+            mrb_raise(mrb, E_ARGUMENT_ERROR, "width too big");
+          }
+          if (width < 0) {
+            flags |= FMINUS;
+            width = -width;
+          }
+          p++;
+          goto retry;
+
+        case FMT_PREC:
+          if (flags & FPREC0) {
+            mrb_raise(mrb, E_ARGUMENT_ERROR, "precision given twice");
+          }
+          flags |= FPREC|FPREC0;
+
+          p++;
+          if (*p == '*') {
+            GETASTER(prec);
+            if (prec < 0) {  /* ignore negative precision */
+              flags &= ~FPREC;
+            }
+            p++;
+            goto retry;
+          }
+          GETNUM(prec, precision);
+          goto retry;
+
+        case FMT_LITERAL:
+          if (spec.subtype == 0) { /* \n or \0 */
+            p--;
+          }
+          if (flags != FNONE) {
+            mrb_raise(mrb, E_ARGUMENT_ERROR, "invalid format character - %");
+          }
+          PUSH("%", 1);
+          break;
+
+        case FMT_CHAR: {
+          /* CHARACTER FORMATTING (%c) */
+          mrb_value val = GETARG();
+          const char *c;
+          char cbuf[4];  /* stack buffer for character bytes */
+          int clen;
+
+          if (mrb_integer_p(val)) {
+            /* Integer: encode directly to stack buffer (no allocation) */
+            mrb_int code = mrb_integer(val);
+#ifdef MRB_UTF8_STRING
+            clen = (int)mrb_utf8_to_buf(cbuf, (uint32_t)code);
+            if (clen == 0) clen = 1;  /* invalid codepoint: write single byte */
+#else
+            cbuf[0] = (char)(code & 0xff);
+            clen = 1;
+#endif
+            c = cbuf;
+          }
+          else {
+            /* String: validate and use directly */
+            mrb_value tmp = mrb_check_string_type(mrb, val);
+            if (mrb_nil_p(tmp)) {
+              mrb_raise(mrb, E_ARGUMENT_ERROR, "invalid character");
+            }
+            if (RSTRING_LEN(tmp) != 1) {
+              mrb_raise(mrb, E_ARGUMENT_ERROR, "%c requires a character");
+            }
+            c = RSTRING_PTR(tmp);
+            clen = (int)RSTRING_LEN(tmp);
+          }
+
+          /* Format and output the character with width/alignment */
+          n = clen;
+          if (!(flags & FWIDTH)) {
+            PUSH(c, n);
+          }
+          else if ((flags & FMINUS)) {
+            PUSH(c, n);
+            if (width>0) FILL(' ', width-1);
+          }
+          else {
+            if (width>0) FILL(' ', width-1);
+            PUSH(c, n);
+          }
+        }
+        break;
+
+        case FMT_STRING:
+  format_s:
+        {
+          /* STRING FORMATTING (%s, %p) */
+          mrb_value arg = GETARG();
+          mrb_int len;
+          mrb_int slen;
+
+          /* Convert to string (with inspect for %p) */
+          if (spec.subtype == 1) arg = mrb_inspect(mrb, arg); /* 'p' format */
+          str = mrb_obj_as_string(mrb, arg);
+          len = RSTRING_LEN(str);
+
+          /* Update result string length for embedded strings */
+          if (RSTRING(result)->flags & MRB_STR_EMBED) {
+            mrb_int tmp_n = len;
+            RSTRING(result)->flags &= ~MRB_STR_EMBED_LEN_MASK;
+            RSTRING(result)->flags |= tmp_n << MRB_STR_EMBED_LEN_SHIFT;
+          }
+          else {
+            RSTRING(result)->as.heap.len = blen;
+          }
+
+          /* Handle precision and width formatting */
+          if (flags&(FPREC|FWIDTH)) {
+            slen = RSTRING_LEN(str);
+            if (slen < 0) {
+              mrb_raise(mrb, E_ARGUMENT_ERROR, "invalid mbstring sequence");
+            }
+            if ((flags&FPREC) && (prec < slen)) {
+              char *p = RSTRING_PTR(str) + prec;
+              slen = prec;
+              len = (mrb_int)(p - RSTRING_PTR(str));
+            }
+            /* Apply width formatting with padding */
+            if ((flags&FWIDTH) && (width > slen)) {
+              width -= (int)slen;
+              if (!(flags&FMINUS)) {
+                FILL(' ', width);
+              }
+              PUSH(RSTRING_PTR(str), len);
+              if (flags&FMINUS) {
+                FILL(' ', width);
+              }
+              break;
+            }
+          }
+          PUSH(RSTRING_PTR(str), len);
+          mrb_gc_arena_restore(mrb, ai);
+        }
+        break;
+
+        case FMT_INTEGER: {
+          /* INTEGER FORMATTING (%d, %i, %o, %x, %X, %b, %B, %u) */
+          mrb_value val = GETARG();
+          char nbuf[69], *s;
+          const char *prefix = NULL;
+          int sign = 0, dots = 0;
+          char sc = 0;
+          char fc = 0;
+          mrb_int v = 0;
+          int base;
+          int len;
+
+          /* Determine base and signedness from lookup table */
+          base = spec.base;
+          if (spec.subtype == 1) { /* signed formats: d, i, u */
+            sign = 1;
+          }
+
+          /* Set prefix for alternative format (#) */
+          if (flags & FSHARP) {
+            switch (base) {
+              case 8:  prefix = "0"; break;
+              case 16: prefix = (spec.subtype == 1) ? "0X" : "0x"; break;
+              case 2:  prefix = (spec.subtype == 1) ? "0B" : "0b"; break;
+              default: break;
+            }
+          }
+
+          /* Convert value to integer and format as string */
+  bin_retry:
+          switch (mrb_type(val)) {
+#ifndef MRB_NO_FLOAT
+          case MRB_TT_FLOAT:
+            val = mrb_float_to_integer(mrb, val);
+            goto bin_retry;
+#endif
+#ifdef MRB_USE_BIGINT
+          case MRB_TT_BIGINT:
+            {
+              mrb_int n = (mrb_bint_cmp(mrb, val, mrb_fixnum_value(0)));
+              mrb_bool need_dots = ((flags & FPLUS) == 0) && (base == 16 || base == 8 || base == 2) && n < 0;
+              if (need_dots) {
+                val = mrb_bint_2comp(mrb, val);
+                dots = 1;
+                v = -1;
+              }
+              mrb_value str = mrb_bint_to_s(mrb, val, base);
+              s = RSTRING_PTR(str);
+              len = (int)RSTRING_LEN(str);
+            }
+            goto str_skip;
+#endif
+          case MRB_TT_STRING:
+            val = mrb_str_to_integer(mrb, val, 0, TRUE);
+            goto bin_retry;
+          case MRB_TT_INTEGER:
+            v = mrb_integer(val);
+            break;
+          default:
+            v = mrb_as_int(mrb, val);
+            break;
+        }
+
+        if (sign) {
+          if (v >= 0) {
+            if (flags & FPLUS) {
+              sc = '+';
+              width--;
+            }
+            else if (flags & FSPACE) {
+              sc = ' ';
+              width--;
+            }
+          }
+          else {
+            sc = '-';
+            width--;
+          }
+          s = mrb_int_to_cstr(nbuf, sizeof(nbuf), v, base);
+          if (v < 0) s++;       /* skip minus sign */
+        }
+        else {
+          /* print as unsigned */
+          s = mrb_uint_to_cstr(nbuf, sizeof(nbuf), v, base);
+          if (v < 0) {
+            dots = 1;
+          }
+        }
+
+        {
+          size_t size = strlen(s);
+          /* PARANOID: assert(size <= MRB_INT_MAX) */
+          len = (int)size;
+        }
+
+#ifdef MRB_USE_BIGINT
+      str_skip:
+#endif
+        switch (base) {
+        case 16:
+          fc = 'f'; break;
+        case 8:
+          fc = '7'; break;
+        case 2:
+          fc = '1'; break;
+        }
+
+        if (dots) {
+          if (base == 8 && (*s == '1' || *s == '3')) {
+            s++; len--;
+          }
+          while (*s == fc) {
+            s++; len--;
+          }
+        }
+          /* Convert to uppercase for X, B formats */
+          if (spec.subtype == 1) { /* uppercase formats: X, B */
+            char *pp = s;
+            int c;
+            while ((c = (int)(unsigned char)*pp) != 0) {
+              *pp = toupper(c);
+              pp++;
+            }
+            if (base == 16) {
+              fc = 'F';
+            }
+          }
+
+        if (prefix && !prefix[1]) { /* octal */
+          if (dots) {
+            prefix = NULL;
+          }
+          else if (len == 1 && *s == '0') {
+            len = 0;
+            if (flags & FPREC) prec--;
+          }
+          else if ((flags & FPREC) && (prec > len)) {
+            prefix = NULL;
+          }
+        }
+        else if (len == 1 && *s == '0') {
+          prefix = NULL;
+        }
+
+        if (prefix) {
+          size_t size = strlen(prefix);
+          /* PARANOID: assert(size <= MRB_INT_MAX).
+           *  this check is absolutely paranoid. */
+          width -= (int)size;
+        }
+
+        if ((flags & (FZERO|FMINUS|FPREC)) == FZERO) {
+          prec = width;
+          width = 0;
+        }
+        else {
+          if (prec < len) {
+            if (!prefix && prec == 0 && len == 1 && *s == '0') len = 0;
+            prec = len;
+          }
+          width -= prec;
+        }
+
+        if (!(flags&FMINUS) && width > 0) {
+          FILL(' ', width);
+          width = 0;
+        }
+
+        if (sc) PUSH(&sc, 1);
+
+        if (prefix) {
+          int plen = (int)strlen(prefix);
+          PUSH(prefix, plen);
+        }
+        if (dots) {
+          prec -= 2;
+          width -= 2;
+          PUSH("..", 2);
+          if (*s != fc) {
+            FILL(fc, 1);
+            prec--; width--;
+          }
+        }
+
+        if (prec > len) {
+          CHECK(prec - len);
+          if ((flags & (FMINUS|FPREC)) != FMINUS) {
+            char c = '0';
+            FILL(c, prec - len);
+          }
+          else if (v < 0) {
+            FILL(fc, prec - len);
+          }
+        }
+          PUSH(s, len);
+          if (width > 0) {
+            FILL(' ', width);
+          }
+        }
+        break;
+
+        case FMT_FLOAT: {
+          /* FLOAT FORMATTING (%f, %g, %G, %e, %E) */
+#ifdef MRB_NO_FLOAT
+          mrb_raisef(mrb, E_ARGUMENT_ERROR, "%%%c not supported with MRB_NO_FLOAT defined", spec.subtype);
+#else
+          mrb_value val = GETARG();
+        double fval;
+        mrb_int need = 6;
+
+        fval = mrb_as_float(mrb, val);
+        if (!isfinite(fval)) {
+          const char *expr;
+          const int elen = 3;
+          char sign = '\0';
+
+          if (isnan(fval)) {
+            expr = "NaN";
+          }
+          else {
+            expr = "Inf";
+          }
+          need = elen;
+          if (!isnan(fval) && fval < 0.0)
+            sign = '-';
+          else if (flags & (FPLUS|FSPACE))
+            sign = (flags & FPLUS) ? '+' : ' ';
+          if (sign)
+            need++;
+          if ((flags & FWIDTH) && need < width)
+            need = width;
+
+          if (need < 0) {
+            mrb_raise(mrb, E_ARGUMENT_ERROR, "width too big");
+          }
+          FILL(' ', need);
+          if (flags & FMINUS) {
+            if (sign)
+              buf[blen - need--] = sign;
+            memcpy(&buf[blen - need], expr, elen);
+          }
+          else {
+            if (sign)
+              buf[blen - elen - 1] = sign;
+            memcpy(&buf[blen - elen], expr, (size_t)elen);
+          }
+          break;
+        }
+
+        need = 0;
+        if (*p != 'e' && *p != 'E') {
+          int i;
+          frexp(fval, &i);
+          if (i > 0)
+            need = BIT_DIGITS(i);
+        }
+        if (need > MRB_INT_MAX - ((flags&FPREC) ? prec : 6)) {
+        too_big_width_prec:
+          mrb_raise(mrb, E_ARGUMENT_ERROR,
+                    (width > prec ? "width too big" : "prec too big"));
+        }
+        need += (flags&FPREC) ? prec : 6;
+        if ((flags&FWIDTH) && need < width)
+          need = width;
+        if ((mrb_int)need > MRB_INT_MAX - 20) {
+          goto too_big_width_prec;
+        }
+        need += 20;
+
+        CHECK(need);
+          n = fmt_float(&buf[blen], need, spec.subtype, flags, width, prec, fval);
+        if (n < 0 || n >= need) {
+          mrb_raise(mrb, E_RUNTIME_ERROR, "formatting error");
+        }
+          blen += n;
+#endif
+        }
+        break;
+      }
+    }
+  }
+
+  sprint_exit:
+  mrb_str_resize(mrb, result, blen);
+
+  return result;
+}
+
+/*
+ *  call-seq:
+ *     format(format_string [, arguments...] )   -> string
+ *     sprintf(format_string [, arguments...] )  -> string
+ *
+ *  Returns the string resulting from applying *format_string* to
+ *  any additional arguments.  Within the format string, any characters
+ *  other than format sequences are copied to the result.
+ *
+ *  The syntax of a format sequence is follows.
+ *
+ *    %[flags][width][.precision]type
+ *
+ *  A format
+ *  sequence consists of a percent sign, followed by optional flags,
+ *  width, and precision indicators, then terminated with a field type
+ *  character.  The field type controls how the corresponding
+ *  `sprintf` argument is to be interpreted, while the flags
+ *  modify that interpretation.
+ *
+ *  The field type characters are:
+ *
+ *      Field |  Integer Format
+ *      ------+--------------------------------------------------------------
+ *        b   | Convert argument as a binary number.
+ *            | Negative numbers will be displayed as a two's complement
+ *            | prefixed with '..1'.
+ *        B   | Equivalent to 'b', but uses an uppercase 0B for prefix
+ *            | in the alternative format by #.
+ *        d   | Convert argument as a decimal number.
+ *        i   | Identical to 'd'.
+ *        o   | Convert argument as an octal number.
+ *            | Negative numbers will be displayed as a two's complement
+ *            | prefixed with '..7'.
+ *        u   | Identical to 'd'.
+ *        x   | Convert argument as a hexadecimal number.
+ *            | Negative numbers will be displayed as a two's complement
+ *            | prefixed with '..f' (representing an infinite string of
+ *            | leading 'ff's).
+ *        X   | Equivalent to 'x', but uses uppercase letters.
+ *
+ *      Field |  Float Format
+ *      ------+--------------------------------------------------------------
+ *        e   | Convert floating-point argument into exponential notation
+ *            | with one digit before the decimal point as [-]d.dddddde[+-]dd.
+ *            | The precision specifies the number of digits after the decimal
+ *            | point (defaulting to six).
+ *        E   | Equivalent to 'e', but uses an uppercase E to indicate
+ *            | the exponent.
+ *        f   | Convert floating-point argument as [-]ddd.dddddd,
+ *            | where the precision specifies the number of digits after
+ *            | the decimal point.
+ *        g   | Convert a floating-point number using exponential form
+ *            | if the exponent is less than -4 or greater than or
+ *            | equal to the precision, or in dd.dddd form otherwise.
+ *            | The precision specifies the number of significant digits.
+ *        G   | Equivalent to 'g', but use an uppercase 'E' in exponent form.
+ *
+ *      Field |  Other Format
+ *      ------+--------------------------------------------------------------
+ *        c   | Argument is the numeric code for a single character or
+ *            | a single character string itself.
+ *        p   | The valuing of argument.inspect.
+ *        s   | Argument is a string to be substituted.  If the format
+ *            | sequence contains a precision, at most that many characters
+ *            | will be copied.
+ *        %   | A percent sign itself will be displayed.  No argument taken.
+ *
+ *  The flags modifies the behavior of the formats.
+ *  The flag characters are:
+ *
+ *    Flag     | Applies to    | Meaning
+ *    ---------+---------------+-----------------------------------------
+ *    space    | bBdiouxX      | Leave a space at the start of
+ *             | aAeEfgG       | non-negative numbers.
+ *             | (numeric fmt) | For 'o', 'x', 'X', 'b' and 'B', use
+ *             |               | a minus sign with absolute value for
+ *             |               | negative values.
+ *    ---------+---------------+-----------------------------------------
+ *    (digit)$ | all           | Specifies the absolute argument number
+ *             |               | for this field.  Absolute and relative
+ *             |               | argument numbers cannot be mixed in a
+ *             |               | sprintf string.
+ *    ---------+---------------+-----------------------------------------
+ *     #       | bBoxX         | Use an alternative format.
+ *             | aAeEfgG       | For the conversions 'o', increase the precision
+ *             |               | until the first digit will be '0' if
+ *             |               | it is not formatted as complements.
+ *             |               | For the conversions 'x', 'X', 'b' and 'B'
+ *             |               | on non-zero, prefix the result with "0x",
+ *             |               | "0X", "0b" and "0B", respectively.
+ *             |               | For 'e', 'E', 'f', 'g', and 'G',
+ *             |               | force a decimal point to be added,
+ *             |               | even if no digits follow.
+ *             |               | For 'g' and 'G', do not remove trailing zeros.
+ *    ---------+---------------+-----------------------------------------
+ *    +        | bBdiouxX      | Add a leading plus sign to non-negative
+ *             | aAeEfgG       | numbers.
+ *             | (numeric fmt) | For 'o', 'x', 'X', 'b' and 'B', use
+ *             |               | a minus sign with absolute value for
+ *             |               | negative values.
+ *    ---------+---------------+-----------------------------------------
+ *    -        | all           | Left-justify the result of this conversion.
+ *    ---------+---------------+-----------------------------------------
+ *    0 (zero) | bBdiouxX      | Pad with zeros, not spaces.
+ *             | aAeEfgG       | For 'o', 'x', 'X', 'b' and 'B', radix-1
+ *             | (numeric fmt) | is used for negative numbers formatted as
+ *             |               | complements.
+ *    ---------+---------------+-----------------------------------------
+ *    *        | all           | Use the next argument as the field width.
+ *             |               | If negative, left-justify the result. If the
+ *             |               | asterisk is followed by a number and a dollar
+ *             |               | sign, use the indicated argument as the width.
+ *
+ *  Examples of flags:
+ *
+ *   # '+' and space flag specifies the sign of non-negative numbers.
+ *   sprintf("%d", 123)  #=> "123"
+ *   sprintf("%+d", 123) #=> "+123"
+ *   sprintf("% d", 123) #=> " 123"
+ *
+ *   # '#' flag for 'o' increases number of digits to show '0'.
+ *   # '+' and space flag changes format of negative numbers.
+ *   sprintf("%o", 123)   #=> "173"
+ *   sprintf("%#o", 123)  #=> "0173"
+ *   sprintf("%+o", -123) #=> "-173"
+ *   sprintf("%o", -123)  #=> "..7605"
+ *   sprintf("%#o", -123) #=> "..7605"
+ *
+ *   # '#' flag for 'x' add a prefix '0x' for non-zero numbers.
+ *   # '+' and space flag disables complements for negative numbers.
+ *   sprintf("%x", 123)   #=> "7b"
+ *   sprintf("%#x", 123)  #=> "0x7b"
+ *   sprintf("%+x", -123) #=> "-7b"
+ *   sprintf("%x", -123)  #=> "..f85"
+ *   sprintf("%#x", -123) #=> "0x..f85"
+ *   sprintf("%#x", 0)    #=> "0"
+ *
+ *   # '#' for 'X' uses the prefix '0X'.
+ *   sprintf("%X", 123)  #=> "7B"
+ *   sprintf("%#X", 123) #=> "0X7B"
+ *
+ *   # '#' flag for 'b' add a prefix '0b' for non-zero numbers.
+ *   # '+' and space flag disables complements for negative numbers.
+ *   sprintf("%b", 123)   #=> "1111011"
+ *   sprintf("%#b", 123)  #=> "0b1111011"
+ *   sprintf("%+b", -123) #=> "-1111011"
+ *   sprintf("%b", -123)  #=> "..10000101"
+ *   sprintf("%#b", -123) #=> "0b..10000101"
+ *   sprintf("%#b", 0)    #=> "0"
+ *
+ *   # '#' for 'B' uses the prefix '0B'.
+ *   sprintf("%B", 123)  #=> "1111011"
+ *   sprintf("%#B", 123) #=> "0B1111011"
+ *
+ *   # '#' for 'e' forces to show the decimal point.
+ *   sprintf("%.0e", 1)  #=> "1e+00"
+ *   sprintf("%#.0e", 1) #=> "1.e+00"
+ *
+ *   # '#' for 'f' forces to show the decimal point.
+ *   sprintf("%.0f", 1234)  #=> "1234"
+ *   sprintf("%#.0f", 1234) #=> "1234."
+ *
+ *   # '#' for 'g' forces to show the decimal point.
+ *   # It also disables stripping lowest zeros.
+ *   sprintf("%g", 123.4)   #=> "123.4"
+ *   sprintf("%#g", 123.4)  #=> "123.400"
+ *   sprintf("%g", 123456)  #=> "123456"
+ *   sprintf("%#g", 123456) #=> "123456."
+ *
+ *  The field width is an optional integer, followed optionally by a
+ *  period and a precision.  The width specifies the minimum number of
+ *  characters that will be written to the result for this field.
+ *
+ *  Examples of width:
+ *
+ *   # padding is done by spaces,       width=20
+ *   # 0 or radix-1.             <------------------>
+ *   sprintf("%20d", 123)   #=> "                 123"
+ *   sprintf("%+20d", 123)  #=> "                +123"
+ *   sprintf("%020d", 123)  #=> "00000000000000000123"
+ *   sprintf("%+020d", 123) #=> "+0000000000000000123"
+ *   sprintf("% 020d", 123) #=> " 0000000000000000123"
+ *   sprintf("%-20d", 123)  #=> "123                 "
+ *   sprintf("%-+20d", 123) #=> "+123                "
+ *   sprintf("%- 20d", 123) #=> " 123                "
+ *   sprintf("%020x", -123) #=> "..ffffffffffffffff85"
+ *
+ *  For
+ *  numeric fields, the precision controls the number of decimal places
+ *  displayed.  For string fields, the precision determines the maximum
+ *  number of characters to be copied from the string.  (Thus, the format
+ *  sequence `%10.10s` will always contribute exactly ten
+ *  characters to the result.)
+ *
+ *  Examples of precisions:
+ *
+ *   # precision for 'd', 'o', 'x' and 'b' is
+ *   # minimum number of digits               <------>
+ *   sprintf("%20.8d", 123)  #=> "            00000123"
+ *   sprintf("%20.8o", 123)  #=> "            00000173"
+ *   sprintf("%20.8x", 123)  #=> "            0000007b"
+ *   sprintf("%20.8b", 123)  #=> "            01111011"
+ *   sprintf("%20.8d", -123) #=> "           -00000123"
+ *   sprintf("%20.8o", -123) #=> "            ..777605"
+ *   sprintf("%20.8x", -123) #=> "            ..ffff85"
+ *   sprintf("%20.8b", -11)  #=> "            ..110101"
+ *
+ *   # "0x" and "0b" for '#x' and '#b' is not counted for
+ *   # precision but "0" for '#o' is counted.  <------>
+ *   sprintf("%#20.8d", 123)  #=> "            00000123"
+ *   sprintf("%#20.8o", 123)  #=> "            00000173"
+ *   sprintf("%#20.8x", 123)  #=> "          0x0000007b"
+ *   sprintf("%#20.8b", 123)  #=> "          0b01111011"
+ *   sprintf("%#20.8d", -123) #=> "           -00000123"
+ *   sprintf("%#20.8o", -123) #=> "            ..777605"
+ *   sprintf("%#20.8x", -123) #=> "          0x..ffff85"
+ *   sprintf("%#20.8b", -11)  #=> "          0b..110101"
+ *
+ *   # precision for 'e' is number of
+ *   # digits after the decimal point           <------>
+ *   sprintf("%20.8e", 1234.56789) #=> "      1.23456789e+03"
+ *
+ *   # precision for 'f' is number of
+ *   # digits after the decimal point               <------>
+ *   sprintf("%20.8f", 1234.56789) #=> "       1234.56789000"
+ *
+ *   # precision for 'g' is number of
+ *   # significant digits                          <------->
+ *   sprintf("%20.8g", 1234.56789) #=> "           1234.5679"
+ *
+ *   #                                         <------->
+ *   sprintf("%20.8g", 123456789)  #=> "       1.2345679e+08"
+ *
+ *   # precision for 's' is
+ *   # maximum number of characters                    <------>
+ *   sprintf("%20.8s", "string test") #=> "            string t"
+ *
+ *  Examples:
+ *
+ *     sprintf("%d %04x", 123, 123)               #=> "123 007b"
+ *     sprintf("%08b '%4s'", 123, 123)            #=> "01111011 ' 123'"
+ *     sprintf("%1$*2$s %2$d %1$s", "hello", 8)   #=> "   hello 8 hello"
+ *     sprintf("%1$*2$s %2$d", "hello", -8)       #=> "hello    -8"
+ *     sprintf("%+g:% g:%-g", 1.23, 1.23, 1.23)   #=> "+1.23: 1.23:1.23"
+ *     sprintf("%u", -123)                        #=> "-123"
+ *
+ *  For more complex formatting, Ruby supports a reference by name.
+ *  %<name>s style uses format style, but %{name} style doesn't.
+ *
+ *  Examples:
+ *    sprintf("%<foo>d : %<bar>f", { :foo => 1, :bar => 2 })
+ *      #=> 1 : 2.000000
+ *    sprintf("%{foo}f", { :foo => 1 })
+ *      # => "1f"
+ */
+
+static mrb_value
+mrb_f_sprintf(mrb_state *mrb, mrb_value obj)
+{
+  mrb_int argc;
+  const mrb_value *argv;
+
+  mrb_get_args(mrb, "*", &argv, &argc);
+
+  if (argc <= 0) {
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "too few arguments");
+    return mrb_nil_value();
+  }
+  else {
+    return mrb_str_format(mrb, argc - 1, argv + 1, argv[0]);
+  }
+}
+
+void
+mrb_mruby_sprintf_gem_init(mrb_state *mrb)
+{
+  struct RClass *krn = mrb->kernel_module;
+  mrb_define_module_function_id(mrb, krn, MRB_SYM(sprintf), mrb_f_sprintf, MRB_ARGS_ANY());
+  mrb_define_module_function_id(mrb, krn, MRB_SYM(format),  mrb_f_sprintf, MRB_ARGS_ANY());
+}
+
+void
+mrb_mruby_sprintf_gem_final(mrb_state *mrb)
+{
+}
+
+/* ======== mruby-sprintf: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+#include <stdlib.h>
+// #include <mruby.h> - in amalgam header
+// #include <mruby/irep.h> - in amalgam header
+// #include <mruby/debug.h> - in amalgam header
+// #include <mruby/proc.h> - in amalgam header
+
+#define mrb_BRACED(...) {__VA_ARGS__}
+#define mrb_DEFINE_SYMS_VAR(name, len, syms, qualifier) \
+  static qualifier mrb_sym name[len] = mrb_BRACED syms
+
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_sprintf_proc_syms_2, 3, (MRB_SYM(Array), MRB_SYM_Q(is_a), MRB_SYM(sprintf), ), const);
+static const mrb_code gem_mrblib_mruby_sprintf_proc_iseq_2[46] = {
+0x39,0x04,0x00,0x00,0x01,0x03,0x01,0x1d,0x04,0x00,0x32,0x03,0x01,0x01,0x28,0x03,0x00,0x11,0x12,0x04,
+0x52,0x04,0x01,0x01,0x05,0x01,0x54,0x04,0x2f,0x03,0x02,0x0f,0x26,0x00,0x09,0x12,0x04,0x01,0x05,0x01,
+0x2f,0x03,0x02,0x02,0x3d,0x03,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_sprintf_proc_lv_2, 2, (MRB_SYM(args), 0,), const);
+static const mrb_irep gem_mrblib_mruby_sprintf_proc_irep_2 = {
+  3,7,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_sprintf_proc_iseq_2,
+  NULL,gem_mrblib_mruby_sprintf_proc_syms_2,NULL,
+  gem_mrblib_mruby_sprintf_proc_lv_2,
+  NULL,					/* debug_info */
+  46,0,3,0,0
+};
+static const mrb_irep *gem_mrblib_mruby_sprintf_proc_reps_1[1] = {
+  &gem_mrblib_mruby_sprintf_proc_irep_2,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_sprintf_proc_syms_1, 1, (MRB_OPSYM(mod), ), const);
+static const mrb_code gem_mrblib_mruby_sprintf_proc_iseq_1[6] = {
+0x6b,0x01,0x00,0x00,0x3d,0x01,};
+static const mrb_irep gem_mrblib_mruby_sprintf_proc_irep_1 = {
+  1,2,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_sprintf_proc_iseq_1,
+  NULL,gem_mrblib_mruby_sprintf_proc_syms_1,gem_mrblib_mruby_sprintf_proc_reps_1,
+  NULL,					/* lv */
+  NULL,					/* debug_info */
+  6,0,1,1,0
+};
+static const mrb_irep *gem_mrblib_mruby_sprintf_proc_reps_0[1] = {
+  &gem_mrblib_mruby_sprintf_proc_irep_1,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_sprintf_proc_syms_0, 1, (MRB_SYM(String), ), const);
+static const mrb_code gem_mrblib_mruby_sprintf_proc_iseq_0[13] = {
+0x11,0x01,0x11,0x02,0x67,0x01,0x00,0x69,0x01,0x00,0x3d,0x01,0x76,};
+static const mrb_irep gem_mrblib_mruby_sprintf_proc_irep_0 = {
+  1,3,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_sprintf_proc_iseq_0,
+  NULL,gem_mrblib_mruby_sprintf_proc_syms_0,gem_mrblib_mruby_sprintf_proc_reps_0,
+  NULL,					/* lv */
+  NULL,					/* debug_info */
+  13,0,1,1,0
+};
+static
+const struct RProc gem_mrblib_mruby_sprintf_proc[] = {{
+NULL,MRB_TT_PROC,MRB_GC_RED,MRB_OBJ_IS_FROZEN,0,{&gem_mrblib_mruby_sprintf_proc_irep_0},NULL,{NULL},
+}};
+static void
+gem_mrblib_mruby_sprintf_proc_init_syms(mrb_state *mrb)
+{
+}
+void mrb_mruby_sprintf_gem_init(mrb_state *mrb);
+void mrb_mruby_sprintf_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_sprintf_gem_init(mrb_state *mrb) {
+  gem_mrblib_mruby_sprintf_proc_init_syms(mrb);
+  mrb_mruby_sprintf_gem_init(mrb);
+  mrb_load_proc(mrb, gem_mrblib_mruby_sprintf_proc);
+}
+
+void GENERATED_TMP_mrb_mruby_sprintf_gem_final(mrb_state *mrb) {
+  mrb_mruby_sprintf_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-sprintf to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
+/* ======== mruby-struct: src/struct.c ======== */
+/*
+** struct.c - Struct class
+**
+** See Copyright Notice in mruby.h
+*/
+
+#include <string.h>
+// #include <mruby.h> - in amalgam header
+// #include <mruby/array.h> - in amalgam header
+// #include <mruby/string.h> - in amalgam header
+// #include <mruby/class.h> - in amalgam header
+// #include <mruby/variable.h> - in amalgam header
+// #include <mruby/hash.h> - in amalgam header
+// #include <mruby/range.h> - in amalgam header
+// #include <mruby/proc.h> - in amalgam header
+// #include <mruby/internal.h> - in amalgam header
+
+#define RSTRUCT_LEN(st) RARRAY_LEN(st)
+#define RSTRUCT_PTR(st) RARRAY_PTR(st)
+
+#define mrb_struct_p(o) (mrb_type(o) == MRB_TT_STRUCT)
+
+static struct RClass *
+struct_class(mrb_state *mrb)
+{
+  return mrb_class_get_id(mrb, MRB_SYM(Struct));
+}
+
+static void
+struct_corrupted(mrb_state *mrb)
+{
+  mrb_raise(mrb, E_TYPE_ERROR, "corrupted struct");
+}
+
+static mrb_value
+struct_s_members(mrb_state *mrb, struct RClass *c)
+{
+  struct RClass* sclass = struct_class(mrb);
+
+  for (;;) {
+    mrb_value members = mrb_iv_get(mrb, mrb_obj_value(c), MRB_SYM(__members__));
+
+    if (!mrb_nil_p(members)) {
+      if (!mrb_array_p(members)) {
+        struct_corrupted(mrb);
+      }
+      return members;
+    }
+    c = c->super;
+    if (c == sclass || c == 0) {
+      mrb_raise(mrb, E_TYPE_ERROR, "uninitialized struct");
+    }
+  }
+}
+
+static mrb_value
+struct_members(mrb_state *mrb, mrb_value s)
+{
+  if (!mrb_struct_p(s)) {
+    struct_corrupted(mrb);
+  }
+  mrb_value members = struct_s_members(mrb, mrb_obj_class(mrb, s));
+  mrb_int len = RSTRUCT_LEN(s);
+  mrb_int mlen = RARRAY_LEN(members);
+  if (len > 0 && len != mlen) {
+    mrb_raisef(mrb, E_TYPE_ERROR,
+               "struct size differs (%i required %i given)",
+               mlen, len);
+  }
+  return members;
+}
+
+static mrb_value
+mrb_struct_s_members_m(mrb_state *mrb, mrb_value klass)
+{
+  mrb_value members = struct_s_members(mrb, mrb_class_ptr(klass));
+  mrb_value ary = mrb_ary_new_capa(mrb, RARRAY_LEN(members));
+  mrb_ary_replace(mrb, ary, members);
+  return ary;
+}
+
+#define mrb_struct_modify(mrb,s) mrb_check_frozen((mrb), mrb_basic_ptr(s))
+
+/* 15.2.18.4.6  */
+/*
+ *  call-seq:
+ *     struct.members    -> array
+ *
+ *  Returns an array of strings representing the names of the instance
+ *  variables.
+ *
+ *     Customer = Struct.new(:name, :address, :zip)
+ *     joe = Customer.new("Joe Smith", "123 Maple, Anytown NC", 12345)
+ *     joe.members   #=> [:name, :address, :zip]
+ */
+
+static mrb_value
+mrb_struct_members(mrb_state *mrb, mrb_value obj)
+{
+  return mrb_struct_s_members_m(mrb, mrb_obj_value(mrb_obj_class(mrb, obj)));
+}
+
+static mrb_int
+num_members(mrb_state *mrb, mrb_value self)
+{
+  mrb_value members = struct_members(mrb, self);
+  return RARRAY_LEN(members);
+}
+
+static mrb_value
+mrb_struct_ref(mrb_state *mrb, mrb_value obj)
+{
+  mrb_int argc = mrb_get_argc(mrb);
+  if (argc != 0) {
+    mrb_argnum_error(mrb, argc, 0, 0);
+  }
+  mrb_int i = mrb_integer(mrb_proc_cfunc_env_get(mrb, 0));
+  mrb_int len = num_members(mrb, obj);
+  mrb_value *ptr = RSTRUCT_PTR(obj);
+
+  if (!ptr || len <= i) return mrb_nil_value();
+  return ptr[i];
+}
+
+static mrb_sym
+mrb_id_attrset(mrb_state *mrb, mrb_sym id)
+{
+#define ONSTACK_ALLOC_MAX 32
+#define ONSTACK_STRLEN_MAX (ONSTACK_ALLOC_MAX - 1) /* '=' character */
+
+  char *buf;
+  mrb_int len;
+  char onstack[ONSTACK_ALLOC_MAX];
+
+  const char *name = mrb_sym_name_len(mrb, id, &len);
+  if (len > ONSTACK_STRLEN_MAX) {
+    buf = (char*)mrb_malloc(mrb, (size_t)len+1);
+  }
+  else {
+    buf = onstack;
+  }
+  memcpy(buf, name, (size_t)len);
+  buf[len] = '=';
+
+  mrb_sym mid = mrb_intern(mrb, buf, len+1);
+  if (buf != onstack) {
+    mrb_free(mrb, buf);
+  }
+  return mid;
+}
+
+static mrb_value
+mrb_struct_set_m(mrb_state *mrb, mrb_value obj)
+{
+  mrb_int i = mrb_integer(mrb_proc_cfunc_env_get(mrb, 0));
+  mrb_value val = mrb_get_arg1(mrb);
+
+  mrb_ary_set(mrb, obj, i, val);
+  return val;
+}
+
+static void
+make_struct_define_accessors(mrb_state *mrb, mrb_value members, struct RClass *c)
+{
+  const mrb_value *ptr_members = RARRAY_PTR(members);
+  mrb_int len = RARRAY_LEN(members);
+  int ai = mrb_gc_arena_save(mrb);
+
+  for (mrb_int i=0; i<len; i++) {
+    mrb_sym id = mrb_symbol(ptr_members[i]);
+    mrb_method_t m;
+    mrb_value at = mrb_fixnum_value(i);
+    struct RProc *aref = mrb_proc_new_cfunc_with_env(mrb, mrb_struct_ref, 1, &at);
+    struct RProc *aset = mrb_proc_new_cfunc_with_env(mrb, mrb_struct_set_m, 1, &at);
+    MRB_METHOD_FROM_PROC(m, aref);
+    mrb_define_method_raw(mrb, c, id, m);
+    MRB_METHOD_FROM_PROC(m, aset);
+    mrb_define_method_raw(mrb, c, mrb_id_attrset(mrb, id), m);
+    mrb_gc_arena_restore(mrb, ai);
+  }
+}
+
+static mrb_value
+make_struct(mrb_state *mrb, mrb_value name, mrb_value members, struct RClass *klass)
+{
+  struct RClass *c;
+
+  if (mrb_nil_p(name)) {
+    c = mrb_class_new(mrb, klass);
+  }
+  else {
+    /* old style: should we warn? */
+    mrb_ensure_string_type(mrb, name);
+
+    mrb_sym id = mrb_obj_to_sym(mrb, name);
+    if (!mrb_const_name_p(mrb, RSTRING_PTR(name), RSTRING_LEN(name))) {
+      mrb_name_error(mrb, id, "identifier %v needs to be constant", name);
+    }
+    if (mrb_const_defined_at(mrb, mrb_obj_value(klass), id)) {
+      mrb_warn(mrb, "redefining constant Struct::%v", name);
+      mrb_const_remove(mrb, mrb_obj_value(klass), id);
+    }
+    c = mrb_define_class_under_id(mrb, klass, id, klass);
+  }
+  MRB_SET_INSTANCE_TT(c, MRB_TT_STRUCT);
+  MRB_DEFINE_ALLOCATOR(c);
+
+  mrb_value nstr = mrb_obj_value(c);
+  mrb_iv_set(mrb, nstr, MRB_SYM(__members__), members);
+
+  mrb_define_class_method_id(mrb, c, MRB_SYM(new), mrb_instance_new, MRB_ARGS_ANY());
+  mrb_define_class_method_id(mrb, c, MRB_OPSYM(aref), mrb_instance_new, MRB_ARGS_ANY());
+  mrb_define_class_method_id(mrb, c, MRB_SYM(members), mrb_struct_s_members_m, MRB_ARGS_NONE());
+  /* RSTRUCT(nstr)->basic.c->super = c->c; */
+  make_struct_define_accessors(mrb, members, c);
+  return nstr;
+}
+
+/* 15.2.18.3.1  */
+/*
+ *  call-seq:
+ *     Struct.new([aString] [, aSym]+, keyword_init: false)    -> StructClass
+ *     StructClass.new(arg, ...)                               -> obj
+ *     StructClass[arg, ...]                                   -> obj
+ *
+ *  Creates a new class, named by *aString*, containing accessor
+ *  methods for the given symbols. If the name *aString* is
+ *  omitted, an anonymous structure class will be created. Otherwise,
+ *  the name of this struct will appear as a constant in class
+ *  `Struct`, so it must be unique for all
+ *  `Struct`s in the system and should start with a capital
+ *  letter. Assigning a structure class to a constant effectively gives
+ *  the class the name of the constant.
+ *
+ *  `Struct::new` returns a new `Class` object,
+ *  which can then be used to create specific instances of the new
+ *  structure. The number of actual parameters must be
+ *  less than or equal to the number of attributes defined for this
+ *  class; unset parameters default to `nil`.  Passing too many
+ *  parameters will raise an `ArgumentError`.
+ *
+ *  If `keyword_init` is true, the struct will accept keyword
+ *  arguments for initialization instead of positional arguments:
+ *
+ *     Person = Struct.new(:name, :age, keyword_init: true)
+ *     Person.new(name: "Alice", age: 30)
+ *     #=> #<struct Person name="Alice", age=30>
+ *
+ *  The remaining methods listed in this section (class and instance)
+ *  are defined for this generated class.
+ *
+ *     # Create a structure with a name in Struct
+ *     Struct.new("Customer", :name, :address)    #=> Struct::Customer
+ *     Struct::Customer.new("Dave", "123 Main")   #=> #<struct Struct::Customer name="Dave", address="123 Main">
+ *
+ *     # Create a structure named by its constant
+ *     Customer = Struct.new(:name, :address)     #=> Customer
+ *     Customer.new("Dave", "123 Main")           #=> #<struct Customer name="Dave", address="123 Main">
+ *
+ *     # Create a structure with keyword initialization
+ *     User = Struct.new(:id, :email, keyword_init: true)
+ *     User.new(id: 1, email: "user@example.com")
+ *     #=> #<struct User id=1, email="user@example.com">
+ */
+static mrb_value
+mrb_struct_s_def(mrb_state *mrb, mrb_value klass)
+{
+  mrb_value name = mrb_nil_value();
+  mrb_value b;
+  const mrb_value *argv;
+  mrb_int argc;
+  mrb_value keyword_init_val = mrb_nil_value();
+
+  mrb_get_args(mrb, "*&", &argv, &argc, &b);
+  if (argc == 0) {
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "wrong number of arguments (given 0, expected 1+)");
+  }
+
+  /* Check for keyword_init option in arguments */
+  if (argc > 0 && mrb_hash_p(argv[argc-1])) {
+    mrb_value options = argv[argc-1];
+    mrb_value keyword_init_sym = mrb_symbol_value(MRB_SYM(keyword_init));
+
+    if (mrb_hash_key_p(mrb, options, keyword_init_sym)) {
+      keyword_init_val = mrb_hash_get(mrb, options, keyword_init_sym);
+      argc--; /* Don't treat the options hash as a member name */
+    }
+  }
+
+  const mrb_value *pargv = argv;
+  mrb_int argcnt = argc;
+  if (argc > 0 && !mrb_symbol_p(argv[0])) {
+    /* 1stArgument:!symbol -> name=argv[0] rest=argv[0..n] */
+    name = argv[0];
+    pargv++;
+    argcnt--;
+  }
+  mrb_value members = mrb_ary_new_from_values(mrb, argcnt, pargv);
+  for (mrb_int i=0; i<argcnt; i++) {
+    mrb_sym sym = mrb_obj_to_sym(mrb, RARRAY_PTR(members)[i]);
+    mrb_ary_set(mrb, members, i, mrb_symbol_value(sym));
+  }
+  /* check member duplication */
+  mrb_int len = RARRAY_LEN(members);
+  mrb_value *p = RARRAY_PTR(members);
+  for (mrb_int i=0; i<len; i++) {
+    mrb_sym sym = mrb_symbol(p[i]);
+    for (mrb_int j=i+1; j<len; j++) {
+      if (sym == mrb_symbol(p[j])) {
+        mrb_raisef(mrb, E_ARGUMENT_ERROR, "duplicate member: %n", sym);
+      }
+    }
+  }
+
+  mrb_value st = make_struct(mrb, name, members, mrb_class_ptr(klass));
+
+  /* Set keyword_init value on the struct class */
+  mrb_iv_set(mrb, st, MRB_IVSYM(__keyword_init__), keyword_init_val);
+
+  if (!mrb_nil_p(b)) {
+    mrb_yield_with_class(mrb, b, 1, &st, st, mrb_class_ptr(st));
+  }
+  return st;
+}
+
+/* 15.2.18.4.8  */
+/*
+ */
+static mrb_value
+mrb_struct_init_with_args(mrb_state *mrb, mrb_int argc, const mrb_value *argv, mrb_value self)
+{
+  mrb_int n = num_members(mrb, self);
+
+  if (n < argc) {
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "struct size differs");
+  }
+
+  for (mrb_int i = 0; i < argc; i++) {
+    mrb_ary_set(mrb, self, i, argv[i]);
+  }
+  for (mrb_int i = argc; i < n; i++) {
+    mrb_ary_set(mrb, self, i, mrb_nil_value());
+  }
+  return self;
+}
+
+static mrb_value
+mrb_struct_init_with_keywords(mrb_state *mrb, mrb_value hash, mrb_value self)
+{
+  mrb_value members = struct_members(mrb, self);
+  mrb_int member_count = num_members(mrb, self);
+
+  /* Initialize members from hash, defaulting to nil */
+  for (mrb_int i = 0; i < member_count; i++) {
+    mrb_value member = RARRAY_PTR(members)[i];
+    if (mrb_hash_key_p(mrb, hash, member)) {
+      mrb_value val = mrb_hash_get(mrb, hash, member);
+      mrb_ary_set(mrb, self, i, val);
+    }
+    else {
+      mrb_ary_set(mrb, self, i, mrb_nil_value());
+    }
+  }
+
+  /* Create a hash of valid members for faster lookup */
+  mrb_value members_hash = mrb_hash_new(mrb);
+  for (mrb_int i = 0; i < RARRAY_LEN(members); i++) {
+    mrb_hash_set(mrb, members_hash, RARRAY_PTR(members)[i], mrb_true_value());
+  }
+
+  /* Check if all keys in the hash are valid members */
+  mrb_value invalid_keys = mrb_ary_new(mrb);
+  mrb_value keys = mrb_hash_keys(mrb, hash);
+  for (mrb_int i = 0; i < RARRAY_LEN(keys); i++) {
+    mrb_value key = RARRAY_PTR(keys)[i];
+    if (!mrb_hash_key_p(mrb, members_hash, key)) {
+      mrb_ary_push(mrb, invalid_keys, key);
+    }
+  }
+
+  /* If there are any invalid keys, raise an error with all of them */
+  if (RARRAY_LEN(invalid_keys) > 0) {
+    mrb_value keys_str = mrb_ary_join(mrb, invalid_keys, mrb_str_new_lit(mrb, ", "));
+    mrb_raisef(mrb, E_ARGUMENT_ERROR, "unknown keywords: %S", keys_str);
+  }
+
+  return self;
+}
+
+static mrb_value
+mrb_struct_initialize(mrb_state *mrb, mrb_value self)
+{
+  const mrb_value *argv;
+  mrb_int argc;
+
+  mrb_get_args(mrb, "*", &argv, &argc);
+
+  mrb_value klass = mrb_obj_value(mrb_obj_class(mrb, self));
+  mrb_value keyword_init = mrb_iv_get(mrb, klass, MRB_IVSYM(__keyword_init__));
+
+  if (mrb_test(keyword_init)) { /* keyword_init: true or other truthy value */
+    if (argc > 1 || (argc == 1 && !mrb_hash_p(argv[0]))) {
+      mrb_raise(mrb, E_ARGUMENT_ERROR, "wrong arguments, expected keyword arguments");
+    }
+    mrb_value hash = (argc == 1) ? argv[0] : mrb_hash_new(mrb);
+    return mrb_struct_init_with_keywords(mrb, hash, self);
+  }
+  else if (mrb_equal(mrb, keyword_init, mrb_false_value())) { /* keyword_init: false */
+    return mrb_struct_init_with_args(mrb, argc, argv, self);
+  }
+  else { /* keyword_init: nil (default) */
+    if (argc == 1 && mrb_hash_p(argv[0])) {
+      return mrb_struct_init_with_keywords(mrb, argv[0], self);
+    }
+    else {
+      return mrb_struct_init_with_args(mrb, argc, argv, self);
+    }
+  }
+}
+
+/* 15.2.18.4.9  */
+/* :nodoc: */
+static mrb_value
+mrb_struct_init_copy(mrb_state *mrb, mrb_value copy)
+{
+  mrb_value s = mrb_get_arg1(mrb);
+
+  if (mrb_obj_equal(mrb, copy, s)) return copy;
+  if (!mrb_obj_is_instance_of(mrb, s, mrb_obj_class(mrb, copy))) {
+    mrb_raise(mrb, E_TYPE_ERROR, "wrong argument class");
+  }
+  if (!mrb_struct_p(s)) {
+    struct_corrupted(mrb);
+  }
+  mrb_ary_replace(mrb, copy, s);
+  return copy;
+}
+
+static mrb_value
+struct_aref_sym(mrb_state *mrb, mrb_value obj, mrb_sym id)
+{
+  mrb_value members = struct_members(mrb, obj);
+  const mrb_value *ptr_members = RARRAY_PTR(members);
+  mrb_int len = RARRAY_LEN(members);
+  mrb_value *ptr = RSTRUCT_PTR(obj);
+  mrb_int plen = RARRAY_LEN(obj);
+  for (mrb_int i=0; i<len; i++) {
+    mrb_value slot = ptr_members[i];
+    if (mrb_symbol_p(slot) && mrb_symbol(slot) == id) {
+      if (i < plen) return ptr[i];
+      return mrb_nil_value();
+    }
+  }
+  mrb_name_error(mrb, id, "no member '%n' in struct", id);
+  return mrb_nil_value();       /* not reached */
+}
+
+static mrb_int
+struct_index(mrb_state *mrb, mrb_int i, mrb_int len)
+{
+  mrb_int idx = i < 0 ? len + i : i;
+
+  if (idx < 0)
+    mrb_raisef(mrb, E_INDEX_ERROR,
+               "offset %i too small for struct(size:%i)", i, len);
+  if (len <= idx)
+    mrb_raisef(mrb, E_INDEX_ERROR,
+               "offset %i too large for struct(size:%i)", i, len);
+  return idx;
+}
+
+static mrb_value
+struct_aref_int(mrb_state *mrb, mrb_value s, mrb_int i)
+{
+  mrb_int idx = struct_index(mrb, i, num_members(mrb, s));
+  if (idx >= RSTRUCT_LEN(s)) return mrb_nil_value();
+  return RSTRUCT_PTR(s)[idx];
+}
+
+/* 15.2.18.4.2  */
+/*
+ *  call-seq:
+ *     struct[symbol]    -> anObject
+ *     struct[fixnum]    -> anObject
+ *
+ *  Attribute Reference---Returns the value of the instance variable
+ *  named by *symbol*, or indexed (0..length-1) by
+ *  *fixnum*. Will raise `NameError` if the named
+ *  variable does not exist, or `IndexError` if the index is
+ *  out of range.
+ *
+ *     Customer = Struct.new(:name, :address, :zip)
+ *     joe = Customer.new("Joe Smith", "123 Maple, Anytown NC", 12345)
+ *
+ *     joe["name"]   #=> "Joe Smith"
+ *     joe[:name]    #=> "Joe Smith"
+ *     joe[0]        #=> "Joe Smith"
+ */
+static mrb_value
+mrb_struct_aref(mrb_state *mrb, mrb_value s)
+{
+  mrb_value idx = mrb_get_arg1(mrb);
+
+  if (mrb_string_p(idx)) {
+    mrb_sym sym = mrb_intern_str(mrb, idx);
+    idx = mrb_symbol_value(sym);
+  }
+  if (mrb_symbol_p(idx)) {
+    return struct_aref_sym(mrb, s, mrb_symbol(idx));
+  }
+  return struct_aref_int(mrb, s, mrb_as_int(mrb, idx));
+}
+
+static mrb_value
+mrb_struct_aset_sym(mrb_state *mrb, mrb_value s, mrb_sym id, mrb_value val)
+{
+  mrb_value members = struct_members(mrb, s);
+  mrb_int len = RARRAY_LEN(members);
+  const mrb_value *ptr_members = RARRAY_PTR(members);
+  for (mrb_int i=0; i<len; i++) {
+    if (mrb_symbol(ptr_members[i]) == id) {
+      mrb_ary_set(mrb, s, i, val);
+      return val;
+    }
+  }
+  mrb_name_error(mrb, id, "no member '%n' in struct", id);
+  return val;                   /* not reach */
+}
+
+/* 15.2.18.4.3  */
+/*
+ *  call-seq:
+ *     struct[symbol] = obj    -> obj
+ *     struct[fixnum] = obj    -> obj
+ *
+ *  Attribute Assignment---Assigns to the instance variable named by
+ *  *symbol* or *fixnum* the value *obj* and
+ *  returns it. Will raise a `NameError` if the named
+ *  variable does not exist, or an `IndexError` if the index
+ *  is out of range.
+ *
+ *     Customer = Struct.new(:name, :address, :zip)
+ *     joe = Customer.new("Joe Smith", "123 Maple, Anytown NC", 12345)
+ *
+ *     joe["name"] = "Luke"
+ *     joe[:zip]   = "90210"
+ *
+ *     joe.name   #=> "Luke"
+ *     joe.zip    #=> "90210"
+ */
+
+static mrb_value
+mrb_struct_aset(mrb_state *mrb, mrb_value s)
+{
+  mrb_value idx;
+  mrb_value val;
+
+  mrb_get_args(mrb, "oo", &idx, &val);
+
+  if (mrb_string_p(idx)) {
+    mrb_sym sym = mrb_intern_str(mrb, idx);
+    idx = mrb_symbol_value(sym);
+  }
+  if (mrb_symbol_p(idx)) {
+    return mrb_struct_aset_sym(mrb, s, mrb_symbol(idx), val);
+  }
+
+  mrb_int i = struct_index(mrb, mrb_as_int(mrb, idx), num_members(mrb, s));
+  mrb_ary_set(mrb, s, i, val);
+  return val;
+}
+
+/* 15.2.18.4.1  */
+/*
+ *  call-seq:
+ *     struct == other_struct     -> true or false
+ *
+ *  Equality---Returns `true` if *other_struct* is
+ *  equal to this one: they must be of the same class as generated by
+ *  `Struct::new`, and the values of all instance variables
+ *  must be equal (according to `Object#==`).
+ *
+ *     Customer = Struct.new(:name, :address, :zip)
+ *     joe   = Customer.new("Joe Smith", "123 Maple, Anytown NC", 12345)
+ *     joejr = Customer.new("Joe Smith", "123 Maple, Anytown NC", 12345)
+ *     jane  = Customer.new("Jane Doe", "456 Elm, Anytown NC", 12345)
+ *     joe == joejr   #=> true
+ *     joe == jane    #=> false
+ */
+
+static mrb_value
+mrb_struct_equal(mrb_state *mrb, mrb_value s)
+{
+  mrb_value s2 = mrb_get_arg1(mrb);
+
+  if (mrb_obj_equal(mrb, s, s2)) {
+    return mrb_true_value();
+  }
+  if (mrb_obj_class(mrb, s) != mrb_obj_class(mrb, s2)) {
+    return mrb_false_value();
+  }
+  if (RSTRUCT_LEN(s) != RSTRUCT_LEN(s2)) {
+    return mrb_false_value();
+  }
+
+  /* Check for recursion */
+  if (MRB_RECURSIVE_BINARY_FUNC_P(mrb, MRB_OPSYM(eq), s, s2)) {
+    return mrb_false_value();
+  }
+
+  mrb_value *ptr = RSTRUCT_PTR(s);
+  mrb_value *ptr2 = RSTRUCT_PTR(s2);
+  mrb_int len = RSTRUCT_LEN(s);
+  int ai = mrb_gc_arena_save(mrb);
+  for (mrb_int i=0; i<len; i++) {
+    if (!mrb_equal(mrb, ptr[i], ptr2[i])) {
+      return mrb_false_value();
+    }
+    mrb_gc_arena_restore(mrb, ai);
+  }
+
+  return mrb_true_value();
+}
+
+/* 15.2.18.4.12(x)  */
+/*
+ * call-seq:
+ *   struct.eql?(other)   -> true or false
+ *
+ * Two structures are equal if they are the same object, or if all their
+ * fields are equal (using `eql?`).
+ */
+static mrb_value
+mrb_struct_eql(mrb_state *mrb, mrb_value s)
+{
+  mrb_value s2 = mrb_get_arg1(mrb);
+  mrb_value *ptr, *ptr2;
+  mrb_int i, len;
+
+  if (mrb_obj_equal(mrb, s, s2)) {
+    return mrb_true_value();
+  }
+  if (mrb_obj_class(mrb, s) != mrb_obj_class(mrb, s2)) {
+    return mrb_false_value();
+  }
+  if (RSTRUCT_LEN(s) != RSTRUCT_LEN(s2)) {
+    return mrb_false_value();
+  }
+
+  /* Check for recursion */
+  if (MRB_RECURSIVE_BINARY_FUNC_P(mrb, MRB_SYM_Q(eql), s, s2)) {
+    return mrb_false_value();
+  }
+
+  ptr = RSTRUCT_PTR(s);
+  ptr2 = RSTRUCT_PTR(s2);
+  len = RSTRUCT_LEN(s);
+  for (i=0; i<len; i++) {
+    if (!mrb_eql(mrb, ptr[i], ptr2[i])) {
+      return mrb_false_value();
+    }
+  }
+
+  return mrb_true_value();
+}
+
+/*
+ * call-seq:
+ *    struct.length   -> Integer
+ *    struct.size     -> Integer
+ *
+ * Returns number of struct members.
+ */
+static mrb_value
+mrb_struct_len(mrb_state *mrb, mrb_value self)
+{
+  return mrb_fixnum_value(RSTRUCT_LEN(self));
+}
+
+/*
+ * call-seq:
+ *    struct.to_a    -> array
+ *    struct.values  -> array
+ *
+ * Create an array from struct values.
+ */
+static mrb_value
+mrb_struct_to_a(mrb_state *mrb, mrb_value self)
+{
+  return mrb_ary_new_from_values(mrb, RSTRUCT_LEN(self), RSTRUCT_PTR(self));
+}
+
+/*
+ * call-seq:
+ *    struct.to_h -> hash
+ *
+ * Create a hash from member names and struct values.
+ */
+static mrb_value
+mrb_struct_to_h(mrb_state *mrb, mrb_value self)
+{
+  mrb_value members = struct_members(mrb, self);
+  mrb_value ret = mrb_hash_new_capa(mrb, RARRAY_LEN(members));
+
+  for (mrb_int i = 0; i < RARRAY_LEN(members); i++) {
+    mrb_hash_set(mrb, ret, RARRAY_PTR(members)[i], mrb_ary_ref(mrb, self, i));
+  }
+
+  return ret;
+}
+
+static mrb_value
+mrb_struct_values_at(mrb_state *mrb, mrb_value self)
+{
+  mrb_int argc;
+  const mrb_value *argv;
+
+  mrb_get_args(mrb, "*", &argv, &argc);
+
+  return mrb_get_values_at(mrb, self, RSTRUCT_LEN(self), argc, argv, struct_aref_int);
+}
+
+/*
+ * call-seq:
+ *    struct.to_s    -> string
+ *    struct.inspect -> string
+ *
+ * Returns a string representation of Data
+ */
+static mrb_value
+mrb_struct_to_s(mrb_state *mrb, mrb_value self)
+{
+  mrb->c->ci->mid = MRB_SYM(inspect);
+  mrb_value ret = mrb_str_new_lit(mrb, "#<struct ");
+  int ai = mrb_gc_arena_save(mrb);
+  mrb_value cname = mrb_class_path(mrb, mrb_class_real(mrb_class(mrb, self)));
+  if (!mrb_nil_p(cname)) {
+    mrb_str_cat_str(mrb, ret, cname);
+    mrb_str_cat_lit(mrb, ret, " ");
+  }
+  if (MRB_RECURSIVE_UNARY_P(mrb, MRB_SYM(inspect), self)) {
+    mrb_str_cat_lit(mrb, ret, "...>");
+    return ret;
+  }
+  mrb_value members = struct_members(mrb, self);
+  mrb_int mlen = RARRAY_LEN(members);
+  mrb_value *mems = RARRAY_PTR(members);
+  for (mrb_int i=0; i<mlen; i++) {
+    mrb_int len;
+    const char *name = mrb_sym_name_len(mrb, mrb_symbol(mems[i]), &len);
+    if (i>0) mrb_str_cat_lit(mrb, ret, ", ");
+    mrb_str_cat(mrb, ret, name, len);
+    mrb_str_cat_lit(mrb, ret, "=");
+    mrb_str_cat_str(mrb, ret, mrb_inspect(mrb, mrb_ary_ref(mrb, self, i)));
+    mrb_gc_arena_restore(mrb, ai);
+  }
+  mrb_str_cat_lit(mrb, ret, ">");
+
+  return ret;
+}
+
+/*
+ *  A `Struct` is a convenient way to bundle a number of
+ *  attributes together, using accessor methods, without having to write
+ *  an explicit class.
+ *
+ *  The `Struct` class is a generator of specific classes,
+ *  each one of which is defined to hold a set of variables and their
+ *  accessors. In these examples, we'll call the generated class
+ *  "*Customer*Class," and we'll show an example instance of that
+ *  class as "*Customer*Inst."
+ *
+ *  In the descriptions that follow, the parameter *symbol* refers
+ *  to a symbol, which is either a quoted string or a
+ *  `Symbol` (such as `:name`).
+ */
+/* ---------------------------*/
+static const mrb_mt_entry struct_rom_entries[] = {
+  MRB_MT_ENTRY(mrb_struct_equal,      MRB_OPSYM(eq), MRB_ARGS_REQ(1)),  /* 15.2.18.4.1  */
+  MRB_MT_ENTRY(mrb_struct_aref,       MRB_OPSYM(aref), MRB_ARGS_REQ(1)),  /* 15.2.18.4.2  */
+  MRB_MT_ENTRY(mrb_struct_aset,       MRB_OPSYM(aset), MRB_ARGS_REQ(2)),  /* 15.2.18.4.3  */
+  MRB_MT_ENTRY(mrb_struct_members,    MRB_SYM(members),      MRB_ARGS_NONE()),  /* 15.2.18.4.6  */
+  MRB_MT_ENTRY(mrb_struct_initialize, MRB_SYM(initialize), MRB_ARGS_ANY()),  /* 15.2.18.4.8  */
+  MRB_MT_ENTRY(mrb_struct_init_copy, MRB_SYM(initialize_copy), MRB_ARGS_REQ(1) | MRB_MT_PRIVATE),  /* 15.2.18.4.9  */
+  MRB_MT_ENTRY(mrb_struct_eql,        MRB_SYM_Q(eql), MRB_ARGS_REQ(1)),  /* 15.2.18.4.12(x)  */
+  MRB_MT_ENTRY(mrb_struct_to_s,       MRB_SYM(to_s),         MRB_ARGS_NONE()),  /* 15.2.18.4.11(x) */
+  MRB_MT_ENTRY(mrb_struct_to_s,       MRB_SYM(inspect),      MRB_ARGS_NONE()),  /* 15.2.18.4.10(x) */
+  MRB_MT_ENTRY(mrb_struct_len,        MRB_SYM(size),         MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(mrb_struct_len,        MRB_SYM(length),       MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(mrb_struct_to_a,       MRB_SYM(to_a),         MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(mrb_struct_to_a,       MRB_SYM(values),       MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(mrb_struct_to_h,       MRB_SYM(to_h),         MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(mrb_struct_values_at,  MRB_SYM(values_at), MRB_ARGS_ANY()),
+};
+
+void
+mrb_mruby_struct_gem_init(mrb_state* mrb)
+{
+  struct RClass *st = mrb_define_class_id(mrb, MRB_SYM(Struct),  mrb->object_class);
+  MRB_SET_INSTANCE_TT(st, MRB_TT_STRUCT);
+  MRB_UNDEF_ALLOCATOR(st);
+
+  mrb_define_class_method_id(mrb, st, MRB_SYM(new), mrb_struct_s_def, MRB_ARGS_ANY());  /* 15.2.18.3.1  */
+
+  MRB_MT_INIT_ROM(mrb, st, struct_rom_entries);
+}
+
+void
+mrb_mruby_struct_gem_final(mrb_state* mrb)
+{
+}
+
+/* ======== mruby-struct: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+#include <stdlib.h>
+// #include <mruby.h> - in amalgam header
+// #include <mruby/irep.h> - in amalgam header
+// #include <mruby/debug.h> - in amalgam header
+// #include <mruby/proc.h> - in amalgam header
+
+#define mrb_BRACED(...) {__VA_ARGS__}
+#define mrb_DEFINE_SYMS_VAR(name, len, syms, qualifier) \
+  static qualifier mrb_sym name[len] = mrb_BRACED syms
+
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_syms_6, 1, (MRB_SYM(call), ), const);
+static const mrb_code gem_mrblib_mruby_struct_proc_iseq_6[21] = {
+0x39,0x04,0x00,0x00,0x21,0x03,0x02,0x00,0x12,0x04,0x01,0x05,0x01,0x23,0x04,0x32,0x03,0x00,0x01,0x3d,
+0x03,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_lv_6, 2, (MRB_SYM(field), 0,), const);
+static const mrb_irep gem_mrblib_mruby_struct_proc_irep_6 = {
+  3,7,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_struct_proc_iseq_6,
+  NULL,gem_mrblib_mruby_struct_proc_syms_6,NULL,
+  gem_mrblib_mruby_struct_proc_lv_6,
+  NULL,					/* debug_info */
+  21,0,1,0,0
+};
+static const mrb_irep *gem_mrblib_mruby_struct_proc_reps_2[1] = {
+  &gem_mrblib_mruby_struct_proc_irep_6,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_syms_2, 3, (MRB_SYM(class), MRB_SYM(members), MRB_SYM(each), ), const);
+static const mrb_code gem_mrblib_mruby_struct_proc_iseq_2[21] = {
+0x39,0x00,0x00,0x01,0x01,0x02,0x01,0x30,0x03,0x00,0x33,0x03,0x01,0x62,0x04,0x00,0x34,0x03,0x02,0x00,
+0x3f,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_lv_2, 2, (0,MRB_SYM(block), ), const);
+static const mrb_irep gem_mrblib_mruby_struct_proc_irep_2 = {
+  3,5,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_struct_proc_iseq_2,
+  NULL,gem_mrblib_mruby_struct_proc_syms_2,gem_mrblib_mruby_struct_proc_reps_2,
+  gem_mrblib_mruby_struct_proc_lv_2,
+  NULL,					/* debug_info */
+  21,0,3,1,0
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_syms_11, 2, (MRB_SYM(to_sym), MRB_SYM(call), ), const);
+static const mrb_code gem_mrblib_mruby_struct_proc_iseq_11[27] = {
+0x39,0x04,0x00,0x00,0x21,0x03,0x02,0x00,0x01,0x04,0x01,0x33,0x04,0x00,0x12,0x05,0x01,0x06,0x01,0x23,
+0x05,0x32,0x03,0x01,0x02,0x3d,0x03,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_lv_11, 2, (MRB_SYM(field), 0,), const);
+static const mrb_irep gem_mrblib_mruby_struct_proc_irep_11 = {
+  3,8,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_struct_proc_iseq_11,
+  NULL,gem_mrblib_mruby_struct_proc_syms_11,NULL,
+  gem_mrblib_mruby_struct_proc_lv_11,
+  NULL,					/* debug_info */
+  27,0,2,0,0
+};
+static const mrb_irep *gem_mrblib_mruby_struct_proc_reps_3[1] = {
+  &gem_mrblib_mruby_struct_proc_irep_11,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_syms_3, 3, (MRB_SYM(class), MRB_SYM(members), MRB_SYM(each), ), const);
+static const mrb_code gem_mrblib_mruby_struct_proc_iseq_3[21] = {
+0x39,0x00,0x00,0x01,0x01,0x02,0x01,0x30,0x03,0x00,0x33,0x03,0x01,0x62,0x04,0x00,0x34,0x03,0x02,0x00,
+0x3f,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_lv_3, 2, (0,MRB_SYM(block), ), const);
+static const mrb_irep gem_mrblib_mruby_struct_proc_irep_3 = {
+  3,5,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_struct_proc_iseq_3,
+  NULL,gem_mrblib_mruby_struct_proc_syms_3,gem_mrblib_mruby_struct_proc_reps_3,
+  gem_mrblib_mruby_struct_proc_lv_3,
+  NULL,					/* debug_info */
+  21,0,3,1,0
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_syms_16, 2, (MRB_SYM(call), MRB_SYM(push), ), const);
+static const mrb_code gem_mrblib_mruby_struct_proc_iseq_16[47] = {
+0x39,0x04,0x00,0x00,0x12,0x04,0x01,0x05,0x01,0x23,0x04,0x01,0x03,0x04,0x21,0x04,0x02,0x00,0x01,0x05,
+0x03,0x32,0x04,0x00,0x01,0x28,0x04,0x00,0x0e,0x21,0x04,0x03,0x00,0x01,0x05,0x03,0x32,0x04,0x01,0x01,
+0x26,0x00,0x02,0x11,0x04,0x3d,0x04,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_lv_16, 3, (MRB_SYM(field), 0,MRB_SYM(val), ), const);
+static const mrb_irep gem_mrblib_mruby_struct_proc_irep_16 = {
+  4,7,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_struct_proc_iseq_16,
+  NULL,gem_mrblib_mruby_struct_proc_syms_16,NULL,
+  gem_mrblib_mruby_struct_proc_lv_16,
+  NULL,					/* debug_info */
+  47,0,2,0,0
+};
+static const mrb_irep *gem_mrblib_mruby_struct_proc_reps_4[1] = {
+  &gem_mrblib_mruby_struct_proc_irep_16,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_syms_4, 3, (MRB_SYM(class), MRB_SYM(members), MRB_SYM(each), ), const);
+static const mrb_code gem_mrblib_mruby_struct_proc_iseq_4[25] = {
+0x39,0x00,0x00,0x01,0x01,0x02,0x01,0x52,0x03,0x00,0x30,0x04,0x00,0x33,0x04,0x01,0x62,0x05,0x00,0x34,
+0x04,0x02,0x00,0x3d,0x03,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_lv_4, 3, (0,MRB_SYM(block), MRB_SYM(ary), ), const);
+static const mrb_irep gem_mrblib_mruby_struct_proc_irep_4 = {
+  4,6,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_struct_proc_iseq_4,
+  NULL,gem_mrblib_mruby_struct_proc_syms_4,gem_mrblib_mruby_struct_proc_reps_4,
+  gem_mrblib_mruby_struct_proc_lv_4,
+  NULL,					/* debug_info */
+  25,0,3,1,0
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_syms_5, 2, (MRB_SYM(size), MRB_SYM(dig), ), const);
+static const mrb_code gem_mrblib_mruby_struct_proc_iseq_5[57] = {
+0x39,0x04,0x10,0x00,0x12,0x05,0x01,0x06,0x01,0x23,0x05,0x01,0x04,0x05,0x01,0x05,0x02,0x33,0x05,0x00,
+0x06,0x06,0x50,0x05,0x28,0x05,0x00,0x18,0x01,0x05,0x04,0x01,0x06,0x05,0x29,0x06,0x00,0x0b,0x11,0x06,
+0x01,0x07,0x02,0x54,0x06,0x32,0x05,0x01,0x0f,0x26,0x00,0x03,0x01,0x05,0x04,0x3d,0x05,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_lv_5, 4, (MRB_SYM(idx), MRB_SYM(args), 0,MRB_SYM(n), ), const);
+static const mrb_irep gem_mrblib_mruby_struct_proc_irep_5 = {
+  5,8,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_struct_proc_iseq_5,
+  NULL,gem_mrblib_mruby_struct_proc_syms_5,NULL,
+  gem_mrblib_mruby_struct_proc_lv_5,
+  NULL,					/* debug_info */
+  57,0,2,0,0
+};
+static const mrb_irep *gem_mrblib_mruby_struct_proc_reps_1[4] = {
+  &gem_mrblib_mruby_struct_proc_irep_2,
+  &gem_mrblib_mruby_struct_proc_irep_3,
+  &gem_mrblib_mruby_struct_proc_irep_4,
+  &gem_mrblib_mruby_struct_proc_irep_5,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_syms_1, 8, (MRB_SYM(Enumerable), MRB_SYM(include), MRB_SYM(each), MRB_SYM(each_pair), MRB_SYM(select), MRB_SYM(to_s), MRB_SYM(inspect), MRB_SYM(dig), ), const);
+static const mrb_code gem_mrblib_mruby_struct_proc_iseq_1[28] = {
+0x1d,0x02,0x00,0x2f,0x01,0x01,0x01,0x6b,0x01,0x02,0x00,0x6b,0x01,0x03,0x01,0x6b,0x01,0x04,0x02,0x6d,
+0x05,0x06,0x6b,0x01,0x07,0x03,0x3d,0x01,};
+static const mrb_irep gem_mrblib_mruby_struct_proc_irep_1 = {
+  1,4,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_struct_proc_iseq_1,
+  NULL,gem_mrblib_mruby_struct_proc_syms_1,gem_mrblib_mruby_struct_proc_reps_1,
+  NULL,					/* lv */
+  NULL,					/* debug_info */
+  28,0,8,4,0
+};
+static const mrb_irep *gem_mrblib_mruby_struct_proc_reps_0[1] = {
+  &gem_mrblib_mruby_struct_proc_irep_1,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_struct_proc_syms_0, 1, (MRB_SYM(Struct), ), const);
+static const mrb_code gem_mrblib_mruby_struct_proc_iseq_0[13] = {
+0x11,0x01,0x11,0x02,0x67,0x01,0x00,0x69,0x01,0x00,0x3d,0x01,0x76,};
+static const mrb_irep gem_mrblib_mruby_struct_proc_irep_0 = {
+  1,3,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_struct_proc_iseq_0,
+  NULL,gem_mrblib_mruby_struct_proc_syms_0,gem_mrblib_mruby_struct_proc_reps_0,
+  NULL,					/* lv */
+  NULL,					/* debug_info */
+  13,0,1,1,0
+};
+static
+const struct RProc gem_mrblib_mruby_struct_proc[] = {{
+NULL,MRB_TT_PROC,MRB_GC_RED,MRB_OBJ_IS_FROZEN,0,{&gem_mrblib_mruby_struct_proc_irep_0},NULL,{NULL},
+}};
+static void
+gem_mrblib_mruby_struct_proc_init_syms(mrb_state *mrb)
+{
+}
+void mrb_mruby_struct_gem_init(mrb_state *mrb);
+void mrb_mruby_struct_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_struct_gem_init(mrb_state *mrb) {
+  gem_mrblib_mruby_struct_proc_init_syms(mrb);
+  mrb_mruby_struct_gem_init(mrb);
+  mrb_load_proc(mrb, gem_mrblib_mruby_struct_proc);
+}
+
+void GENERATED_TMP_mrb_mruby_struct_gem_final(mrb_state *mrb) {
+  mrb_mruby_struct_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-struct to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
+/* ======== mruby-pack: src/pack.c ======== */
+/*
+ ** pack.c - Array#pack, String#unpack
+ */
+
+// #include <mruby.h> - in amalgam header
+// #include <mruby/error.h> - in amalgam header
+// #include <mruby/array.h> - in amalgam header
+// #include <mruby/class.h> - in amalgam header
+// #include <mruby/numeric.h> - in amalgam header
+// #include <mruby/string.h> - in amalgam header
+// #include <mruby/variable.h> - in amalgam header
+// #include <mruby/endian.h> - in amalgam header
+// #include <mruby/internal.h> - in amalgam header
+
+#include <ctype.h>
+#include <string.h>
+
+#define INT_OVERFLOW_P(n)  ((n) < MRB_INT_MIN || (n) > MRB_INT_MAX)
+#define UINT_OVERFLOW_P(n) ((n) > MRB_INT_MAX)
+
+#ifndef EOF
+# define EOF (-1) /* for MRB_NO_STDIO */
+#endif
+
+struct tmpl {
+  mrb_value str;
+  int idx;
+};
+
+enum pack_dir {
+  PACK_DIR_CHAR,      /* C */
+  PACK_DIR_SHORT,     /* S */
+  PACK_DIR_LONG,      /* L */
+  PACK_DIR_QUAD,      /* Q */
+  //PACK_DIR_INT,     /* i */
+  //PACK_DIR_VAX,
+  PACK_DIR_BER,       /* w */
+  PACK_DIR_UTF8,      /* U */
+  PACK_DIR_DOUBLE,    /* E */
+  PACK_DIR_FLOAT,     /* f */
+  PACK_DIR_STR,       /* A */
+  PACK_DIR_HEX,       /* h */
+  PACK_DIR_BSTR,      /* b */
+  PACK_DIR_BASE64,    /* m */
+  PACK_DIR_UU,        /* u */
+  PACK_DIR_QENC,      /* M */
+  PACK_DIR_NUL,       /* x */
+  PACK_DIR_BACK,      /* X */
+  PACK_DIR_ABS,       /* @ */
+  PACK_DIR_NONE,      /* - */
+};
+
+enum pack_type {
+  PACK_TYPE_INTEGER,
+  PACK_TYPE_FLOAT,
+  PACK_TYPE_STRING,
+  PACK_TYPE_NONE
+};
+
+#define PACK_FLAG_s             0x00000001      /* native size ("_" "!") */
+#define PACK_FLAG_a             0x00000002      /* null padding ("a") */
+#define PACK_FLAG_Z             0x00000004      /* append nul char ("z") */
+#define PACK_FLAG_SIGNED        0x00000008      /* native size ("_" "!") */
+#define PACK_FLAG_GT            0x00000010      /* big endian (">") */
+#define PACK_FLAG_LT            0x00000020      /* little endian ("<") */
+#define PACK_FLAG_WIDTH         0x00000040      /* "count" is "width" */
+#define PACK_FLAG_LSB           0x00000080      /* LSB / low nibble first */
+#define PACK_FLAG_COUNT2        0x00000100      /* "count" is special... */
+#define PACK_FLAG_LITTLEENDIAN  0x00000200      /* little endian actually */
+
+#define PACK_BASE64_IGNORE      0xff
+#define PACK_BASE64_PADDING     0xfe
+#define IGN                     PACK_BASE64_IGNORE
+#define PAD                     PACK_BASE64_PADDING
+
+static const unsigned char base64chars[64] = {
+  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P',
+  'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', 'a', 'b', 'c', 'd', 'e', 'f',
+  'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v',
+  'w', 'x', 'y', 'z', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', '/',
+};
+static const unsigned char base64_dec_tab[128] = {
+  IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN,
+  IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN,
+  IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN, IGN,  62, IGN, IGN, IGN,  63,
+   52,  53,  54,  55,  56,  57,  58,  59,  60,  61, IGN, IGN, IGN, PAD, IGN, IGN,
+  IGN,   0,   1,   2,   3,   4,   5,   6,   7,   8,   9,  10,  11,  12,  13,  14,
+   15,  16,  17,  18,  19,  20,  21,  22,  23,  24,  25, IGN, IGN, IGN, IGN, IGN,
+  IGN,  26,  27,  28,  29,  30,  31,  32,  33,  34,  35,  36,  37,  38,  39,  40,
+   41,  42,  43,  44,  45,  46,  47,  48,  49,  50,  51, IGN, IGN, IGN, IGN, IGN,
+};
+
+/* lookup table for hex character to integer conversion */
+static const signed char hex_lookup[256] = {
+  /* 0x00-0x0F */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0x10-0x1F */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0x20-0x2F */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0x30-0x3F */  0,  1,  2,  3,  4,  5,  6,  7,  8,  9, -1, -1, -1, -1, -1, -1,
+  /* 0x40-0x4F */ -1, 10, 11, 12, 13, 14, 15, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0x50-0x5F */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0x60-0x6F */ -1, 10, 11, 12, 13, 14, 15, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0x70-0x7F */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0x80-0x8F */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0x90-0x9F */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0xA0-0xAF */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0xB0-0xBF */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0xC0-0xCF */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0xD0-0xDF */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0xE0-0xEF */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  /* 0xF0-0xFF */ -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+};
+/* byte index arrays for endianness optimization */
+static const int be_idx16[2] = {1, 0};          /* big-endian 16-bit: MSB, LSB */
+static const int le_idx16[2] = {0, 1};          /* little-endian 16-bit: LSB, MSB */
+static const int be_idx32[4] = {3, 2, 1, 0};    /* big-endian 32-bit: MSB...LSB */
+static const int le_idx32[4] = {0, 1, 2, 3};    /* little-endian 32-bit: LSB...MSB */
+static const int be_idx64[8] = {7, 6, 5, 4, 3, 2, 1, 0};  /* big-endian 64-bit: MSB...LSB */
+static const int le_idx64[8] = {0, 1, 2, 3, 4, 5, 6, 7};  /* little-endian 64-bit: LSB...MSB */
+/* lookup tables for binary string optimization */
+/* Convert character to bit value (0 or 1) */
+static inline uint8_t char_to_bit(unsigned char c) {
+  switch (c) {
+    case '0': return 0;
+    case '1': return 1;
+    default: return 0;
+  }
+}
+
+static const char bit_to_char[2] = {'0', '1'};
+
+/* 8-bit batch processing functions for binary strings */
+static inline uint8_t
+pack_8_bits_msb(const char *src)
+{
+  uint8_t result = 0;
+  result |= char_to_bit((uint8_t)src[0]) << 7;
+  result |= char_to_bit((uint8_t)src[1]) << 6;
+  result |= char_to_bit((uint8_t)src[2]) << 5;
+  result |= char_to_bit((uint8_t)src[3]) << 4;
+  result |= char_to_bit((uint8_t)src[4]) << 3;
+  result |= char_to_bit((uint8_t)src[5]) << 2;
+  result |= char_to_bit((uint8_t)src[6]) << 1;
+  result |= char_to_bit((uint8_t)src[7]);
+  return result;
+}
+
+static inline uint8_t
+pack_8_bits_lsb(const char *src)
+{
+  uint8_t result = 0;
+  result |= char_to_bit((uint8_t)src[0]);
+  result |= char_to_bit((uint8_t)src[1]) << 1;
+  result |= char_to_bit((uint8_t)src[2]) << 2;
+  result |= char_to_bit((uint8_t)src[3]) << 3;
+  result |= char_to_bit((uint8_t)src[4]) << 4;
+  result |= char_to_bit((uint8_t)src[5]) << 5;
+  result |= char_to_bit((uint8_t)src[6]) << 6;
+  result |= char_to_bit((uint8_t)src[7]) << 7;
+  return result;
+}
+
+static inline void
+unpack_8_bits_msb(uint8_t byte, char *dst)
+{
+  dst[0] = bit_to_char[(byte >> 7) & 1];
+  dst[1] = bit_to_char[(byte >> 6) & 1];
+  dst[2] = bit_to_char[(byte >> 5) & 1];
+  dst[3] = bit_to_char[(byte >> 4) & 1];
+  dst[4] = bit_to_char[(byte >> 3) & 1];
+  dst[5] = bit_to_char[(byte >> 2) & 1];
+  dst[6] = bit_to_char[(byte >> 1) & 1];
+  dst[7] = bit_to_char[byte & 1];
+}
+
+static inline void
+unpack_8_bits_lsb(uint8_t byte, char *dst)
+{
+  dst[0] = bit_to_char[byte & 1];
+  dst[1] = bit_to_char[(byte >> 1) & 1];
+  dst[2] = bit_to_char[(byte >> 2) & 1];
+  dst[3] = bit_to_char[(byte >> 3) & 1];
+  dst[4] = bit_to_char[(byte >> 4) & 1];
+  dst[5] = bit_to_char[(byte >> 5) & 1];
+  dst[6] = bit_to_char[(byte >> 6) & 1];
+  dst[7] = bit_to_char[(byte >> 7) & 1];
+}
+
+/* character classification for string format optimization */
+#define CHAR_NULL    0x01
+#define CHAR_SPACE   0x02
+
+/* Character classification function */
+static inline uint8_t char_class(unsigned char c) {
+  switch (c) {
+    case '\0': return CHAR_NULL;
+    case ' ':
+    case '\t':
+    case '\n':
+    case '\v':
+    case '\f':
+    case '\r': return CHAR_SPACE;
+    default: return 0;
+  }
+}
+/* UTF-8 optimization lookup tables */
+/* UTF-8 sequence length lookup table for non-ASCII bytes (0x80-0xFF) */
+/* Index = byte_value - 0x80, so table[0] = info for byte 0x80 */
+static const uint8_t utf8_seq_len_high[128] = {
+  /* 0x80-0xBF: Invalid start bytes (continuation bytes) - return 0 for error */
+  0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0,
+
+  /* 0xC0-0xDF: 2-byte sequences */
+  2,2,2,2,2,2,2,2, 2,2,2,2,2,2,2,2, 2,2,2,2,2,2,2,2, 2,2,2,2,2,2,2,2,
+
+  /* 0xE0-0xEF: 3-byte sequences */
+  3,3,3,3,3,3,3,3, 3,3,3,3,3,3,3,3,
+
+  /* 0xF0-0xF7: 4-byte sequences */
+  4,4,4,4,4,4,4,4,
+
+  /* 0xF8-0xFF: Invalid start bytes - return 0 for error */
+  0,0,0,0,0,0,0,0
+};
+
+/* Fast validation for UTF-8 continuation bytes (0x80-0xBF) */
+/* Index = byte_value - 0x80 */
+static const uint8_t utf8_is_continuation[128] = {
+  /* 0x80-0xBF: Valid continuation bytes */
+  1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1,
+  1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1,
+
+  /* 0xC0-0xFF: Invalid continuation bytes */
+  0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0
+};
+
+/* Helper macro for continuation byte validation */
+#define IS_UTF8_CONTINUATION(byte) \
+  ((byte) >= 0x80 && utf8_is_continuation[(byte) - 0x80])
+
+/* Quoted-printable optimization lookup table */
+/* 0=literal, 1=encode, 2=special (newline) */
+static const uint8_t qprint_encode_type[256] = {
+  /* 0x00-0x1F: Control characters - encode */
+  1,1,1,1,1,1,1,1, 1,0,2,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1,
+  /*     \t \n                      */
+
+  /* 0x20-0x3F: Printable ASCII */
+  0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,1,0,0,
+  /*                                                                 =   */
+
+  /* 0x40-0x5F: Printable ASCII */
+  0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0,
+
+  /* 0x60-0x7F: Printable ASCII */
+  0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,1,
+  /*                                                                    DEL*/
+
+  /* 0x80-0xFF: High-bit characters - encode */
+  1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1,
+  1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1,
+  1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1,
+  1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1
+};
+
+/* UU-encoding optimization lookup tables */
+/* UU-encoding uses 6-bit values mapped to ASCII 32-95, but space (32) -> backtick (96) */
+static const char uu_encode_table[64] = {
+  '`', '!', '"', '#', '$', '%', '&', '\'', '(', ')', '*', '+', ',', '-', '.', '/',
+  '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ':', ';', '<', '=', '>', '?',
+  '@', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O',
+  'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '[', '\\', ']', '^', '_'
+};
+
+/* UU-decoding lookup table for ASCII 32-127 */
+static const int8_t uu_decode_table[96] = {
+  /* ASCII 32-47: ` ! " # $ % & ' ( ) * + , - . / */
+  0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15,
+  /* ASCII 48-63: 0 1 2 3 4 5 6 7 8 9 : ; < = > ? */
+  16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+  /* ASCII 64-79: @ A B C D E F G H I J K L M N O */
+  32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
+  /* ASCII 80-95: P Q R S T U V W X Y Z [ \ ] ^ _ */
+  48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
+  /* ASCII 96-127: ` a b c... (invalid for UU, but ` = 0 for decoding) */
+  0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+  -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+};
+
+/* template parsing optimization structures */
+typedef struct {
+  enum pack_dir dir;
+  enum pack_type type;
+  int size;
+  unsigned int base_flags;
+} format_info_t;
+
+/* Format character lookup function */
+static inline format_info_t pack_format_info(unsigned char c) {
+  switch (c) {
+    case 'A': return (format_info_t){PACK_DIR_STR, PACK_TYPE_STRING, 0, PACK_FLAG_WIDTH | PACK_FLAG_COUNT2};
+    case 'a': return (format_info_t){PACK_DIR_STR, PACK_TYPE_STRING, 0, PACK_FLAG_WIDTH | PACK_FLAG_COUNT2 | PACK_FLAG_a};
+    case 'B': return (format_info_t){PACK_DIR_BSTR, PACK_TYPE_STRING, 0, PACK_FLAG_COUNT2};
+    case 'b': return (format_info_t){PACK_DIR_BSTR, PACK_TYPE_STRING, 0, PACK_FLAG_COUNT2 | PACK_FLAG_LSB};
+    case 'C': return (format_info_t){PACK_DIR_CHAR, PACK_TYPE_INTEGER, 1, 0};
+    case 'c': return (format_info_t){PACK_DIR_CHAR, PACK_TYPE_INTEGER, 1, PACK_FLAG_SIGNED};
+    case 'D': return (format_info_t){PACK_DIR_DOUBLE, PACK_TYPE_FLOAT, 8, PACK_FLAG_SIGNED};
+    case 'd': return (format_info_t){PACK_DIR_DOUBLE, PACK_TYPE_FLOAT, 8, PACK_FLAG_SIGNED};
+    case 'E': return (format_info_t){PACK_DIR_DOUBLE, PACK_TYPE_FLOAT, 8, PACK_FLAG_SIGNED | PACK_FLAG_LT};
+    case 'e': return (format_info_t){PACK_DIR_FLOAT, PACK_TYPE_FLOAT, 4, PACK_FLAG_SIGNED | PACK_FLAG_LT};
+    case 'F': return (format_info_t){PACK_DIR_FLOAT, PACK_TYPE_FLOAT, 4, PACK_FLAG_SIGNED};
+    case 'f': return (format_info_t){PACK_DIR_FLOAT, PACK_TYPE_FLOAT, 4, PACK_FLAG_SIGNED};
+    case 'G': return (format_info_t){PACK_DIR_DOUBLE, PACK_TYPE_FLOAT, 8, PACK_FLAG_SIGNED | PACK_FLAG_GT};
+    case 'g': return (format_info_t){PACK_DIR_FLOAT, PACK_TYPE_FLOAT, 4, PACK_FLAG_SIGNED | PACK_FLAG_GT};
+    case 'H': return (format_info_t){PACK_DIR_HEX, PACK_TYPE_STRING, 0, PACK_FLAG_COUNT2};
+    case 'h': return (format_info_t){PACK_DIR_HEX, PACK_TYPE_STRING, 0, PACK_FLAG_COUNT2 | PACK_FLAG_LSB};
+    /* I, i, J, j are handled specially based on sizeof() */
+    case 'L': return (format_info_t){PACK_DIR_LONG, PACK_TYPE_INTEGER, 4, 0};
+    case 'l': return (format_info_t){PACK_DIR_LONG, PACK_TYPE_INTEGER, 4, PACK_FLAG_SIGNED};
+    case 'M': return (format_info_t){PACK_DIR_QENC, PACK_TYPE_STRING, 0, PACK_FLAG_WIDTH | PACK_FLAG_COUNT2};
+    case 'm': return (format_info_t){PACK_DIR_BASE64, PACK_TYPE_STRING, 0, PACK_FLAG_WIDTH | PACK_FLAG_COUNT2};
+    case 'N': return (format_info_t){PACK_DIR_LONG, PACK_TYPE_INTEGER, 4, PACK_FLAG_GT};
+    case 'n': return (format_info_t){PACK_DIR_SHORT, PACK_TYPE_INTEGER, 2, PACK_FLAG_GT};
+    case 'Q': return (format_info_t){PACK_DIR_QUAD, PACK_TYPE_INTEGER, 8, 0};
+    case 'q': return (format_info_t){PACK_DIR_QUAD, PACK_TYPE_INTEGER, 8, PACK_FLAG_SIGNED};
+    case 'S': return (format_info_t){PACK_DIR_SHORT, PACK_TYPE_INTEGER, 2, 0};
+    case 's': return (format_info_t){PACK_DIR_SHORT, PACK_TYPE_INTEGER, 2, PACK_FLAG_SIGNED};
+    case 'u': return (format_info_t){PACK_DIR_UU, PACK_TYPE_STRING, 0, PACK_FLAG_WIDTH | PACK_FLAG_COUNT2};
+    case 'U': return (format_info_t){PACK_DIR_UTF8, PACK_TYPE_INTEGER, 0, 0};
+    case 'V': return (format_info_t){PACK_DIR_LONG, PACK_TYPE_INTEGER, 4, PACK_FLAG_LT};
+    case 'v': return (format_info_t){PACK_DIR_SHORT, PACK_TYPE_INTEGER, 2, PACK_FLAG_LT};
+    case 'w': return (format_info_t){PACK_DIR_BER, PACK_TYPE_INTEGER, 0, PACK_FLAG_SIGNED};
+    case 'x': return (format_info_t){PACK_DIR_NUL, PACK_TYPE_NONE, 0, 0};
+    case 'X': return (format_info_t){PACK_DIR_BACK, PACK_TYPE_NONE, 0, 0};
+    case '@': return (format_info_t){PACK_DIR_ABS, PACK_TYPE_NONE, 0, 0};
+    case 'Z': return (format_info_t){PACK_DIR_STR, PACK_TYPE_STRING, 0, PACK_FLAG_WIDTH | PACK_FLAG_COUNT2 | PACK_FLAG_Z};
+    default: return (format_info_t){PACK_DIR_NONE, PACK_TYPE_NONE, 0, 0};
+  }
+}
+
+
+#define IS_PADDING_CHAR_A(c) (char_class((unsigned char)(c)) & (CHAR_NULL | CHAR_SPACE))
+#define IS_PADDING_CHAR_Z(c) (char_class((unsigned char)(c)) & CHAR_NULL)
+
+static int
+hex2int(unsigned char ch)
+{
+  return hex_lookup[ch];
+}
+
+static mrb_value
+str_len_ensure(mrb_state *mrb, mrb_value str, mrb_int len)
+{
+  mrb_int n = RSTRING_LEN(str);
+  if (len < 0) {
+    mrb_raise(mrb, E_RANGE_ERROR, "negative (or overflowed) integer");
+  }
+  if (len > n) {
+    do {
+      n *= 2;
+    } while (len > n);
+    str = mrb_str_resize(mrb, str, n);
+  }
+  return str;
+}
+
+
+static int
+pack_char(mrb_state *mrb, mrb_value o, mrb_value str, mrb_int sidx, unsigned int flags)
+{
+  str = str_len_ensure(mrb, str, sidx + 1);
+  RSTRING_PTR(str)[sidx] = (char)mrb_integer(o);
+  return 1;
+}
+
+static int
+unpack_char(mrb_state *mrb, const void *src, mrb_int srclen, mrb_value ary, unsigned int flags)
+{
+  if (flags & PACK_FLAG_SIGNED)
+    mrb_ary_push(mrb, ary, mrb_fixnum_value(*(signed char*)src));
+  else
+    mrb_ary_push(mrb, ary, mrb_fixnum_value(*(unsigned char*)src));
+  return 1;
+}
+
+static int
+pack_short(mrb_state *mrb, mrb_value o, mrb_value str, mrb_int sidx, unsigned int flags)
+{
+  str = str_len_ensure(mrb, str, sidx + 2);
+  uint16_t n = (uint16_t)mrb_integer(o);
+  char *dptr = RSTRING_PTR(str) + sidx;
+
+  /* use lookup tables to eliminate branching */
+  const int *idx = (flags & PACK_FLAG_LITTLEENDIAN) ? le_idx16 : be_idx16;
+  dptr[idx[0]] = (char)(n & 0xff);
+  dptr[idx[1]] = (char)(n >> 8);
+
+  return 2;
+}
+
+static int
+unpack_short(mrb_state *mrb, const unsigned char *src, mrb_int srclen, mrb_value ary, unsigned int flags)
+{
+  /* use lookup tables to eliminate branching */
+  const int *idx = (flags & PACK_FLAG_LITTLEENDIAN) ? le_idx16 : be_idx16;
+  int n = (src[idx[1]] << 8) | src[idx[0]];
+
+  if ((flags & PACK_FLAG_SIGNED) && (n >= 0x8000)) {
+    n -= 0x10000;
+  }
+  mrb_ary_push(mrb, ary, mrb_fixnum_value(n));
+  return 2;
+}
+
+static int
+pack_long(mrb_state *mrb, mrb_value o, mrb_value str, mrb_int sidx, unsigned int flags)
+{
+  str = str_len_ensure(mrb, str, sidx + 4);
+  uint32_t n = (uint32_t)mrb_integer(o);
+  char *dptr = RSTRING_PTR(str) + sidx;
+
+  /* use lookup tables to eliminate branching */
+  const int *idx = (flags & PACK_FLAG_LITTLEENDIAN) ? le_idx32 : be_idx32;
+  dptr[idx[0]] = (char)(n & 0xff);
+  dptr[idx[1]] = (char)(n >> 8);
+  dptr[idx[2]] = (char)(n >> 16);
+  dptr[idx[3]] = (char)(n >> 24);
+
+  return 4;
+}
+
+#ifndef MRB_INT64
+static void
+u32tostr(char *buf, size_t len, uint32_t n)
+{
+#ifdef MRB_NO_STDIO
+  char *bufend = buf + len;
+  char *p = bufend - 1;
+
+  if (len < 1) {
+    return;
+  }
+
+  *p-- = '\0';
+  len--;
+
+  if (n > 0) {
+    for (; len > 0 && n > 0; len --, n /= 10) {
+      *p -- = '0' + (n % 10);
+    }
+    p++;
+  }
+  else if (len > 0) {
+    *p = '0';
+    len--;
+  }
+
+  memmove(buf, p, bufend - p);
+#else
+  snprintf(buf, len, "%" PRIu32, n);
+#endif /* MRB_NO_STDIO */
+}
+#endif /* MRB_INT64 */
+
+static int
+unpack_long(mrb_state *mrb, const unsigned char *src, mrb_int srclen, mrb_value ary, unsigned int flags)
+{
+#ifndef MRB_INT64
+  char msg[60];
+#endif
+  uint32_t ul;
+  mrb_int n;
+
+  /* use lookup tables to eliminate branching */
+  const int *idx = (flags & PACK_FLAG_LITTLEENDIAN) ? le_idx32 : be_idx32;
+  ul = ((uint32_t)src[idx[3]] << 24) |
+       ((uint32_t)src[idx[2]] << 16) |
+       ((uint32_t)src[idx[1]] << 8) |
+       (uint32_t)src[idx[0]];
+
+  if (flags & PACK_FLAG_SIGNED) {
+    n = (int32_t)ul;
+  }
+  else {
+#ifndef MRB_INT64
+    if (UINT_OVERFLOW_P(ul)) {
+      u32tostr(msg, sizeof(msg), ul);
+      mrb_raisef(mrb, E_RANGE_ERROR, "cannot unpack to Integer: %s", msg);
+    }
+#endif
+    n = ul;
+  }
+  mrb_ary_push(mrb, ary, mrb_int_value(mrb, n));
+  return 4;
+}
+
+static int
+pack_quad(mrb_state *mrb, mrb_value o, mrb_value str, mrb_int sidx, unsigned int flags)
+{
+  str = str_len_ensure(mrb, str, sidx + 8);
+  uint64_t n = (uint64_t)mrb_integer(o);
+  char *dptr = RSTRING_PTR(str) + sidx;
+
+  /* use lookup tables to eliminate branching */
+  const int *idx = (flags & PACK_FLAG_LITTLEENDIAN) ? le_idx64 : be_idx64;
+  dptr[idx[0]] = (char)(n & 0xff);
+  dptr[idx[1]] = (char)(n >> 8);
+  dptr[idx[2]] = (char)(n >> 16);
+  dptr[idx[3]] = (char)(n >> 24);
+  dptr[idx[4]] = (char)(n >> 32);
+  dptr[idx[5]] = (char)(n >> 40);
+  dptr[idx[6]] = (char)(n >> 48);
+  dptr[idx[7]] = (char)(n >> 56);
+
+  return 8;
+}
+
+static void
+u64tostr(char *buf, size_t len, uint64_t n)
+{
+#ifdef MRB_NO_STDIO
+  mrb_assert(len > 0);
+
+  if (n < 10) {
+    buf[0] = '0' + n;
+    buf[1] = '\0';
+    return;
+  }
+
+  char *bufend = buf + len;
+  char *p = bufend - 1;
+
+  *p-- = '\0';
+  len--;
+
+  for (; len > 0 && n > 0; len--, n /= 10) {
+    *p-- = '0' + (n % 10);
+  }
+  p++;
+  memmove(buf, p, bufend - p);
+#else
+  snprintf(buf, len, "%" PRIu64, n);
+#endif /* MRB_NO_STDIO */
+}
+
+#ifndef MRB_INT64
+static void
+i64tostr(char *buf, size_t len, int64_t n)
+{
+#ifdef MRB_NO_STDIO
+  mrb_assert(len > 0);
+
+  if (n < 0) {
+    *buf++ = '-';
+    len--;
+    n = -n;
+  }
+
+  u64tostr(buf, len, (uint64_t)n);
+#else
+  snprintf(buf, len, "%" PRId64, n);
+#endif /* MRB_NO_STDIO */
+}
+#endif /* MRB_INT64 */
+
+static int
+unpack_quad(mrb_state *mrb, const unsigned char *src, mrb_int srclen, mrb_value ary, unsigned int flags)
+{
+  char msg[60];
+  mrb_int n;
+
+  /* use lookup tables to eliminate branching */
+  const int *idx = (flags & PACK_FLAG_LITTLEENDIAN) ? le_idx64 : be_idx64;
+  uint64_t ull = ((uint64_t)src[idx[7]] << 56) |
+                 ((uint64_t)src[idx[6]] << 48) |
+                 ((uint64_t)src[idx[5]] << 40) |
+                 ((uint64_t)src[idx[4]] << 32) |
+                 ((uint64_t)src[idx[3]] << 24) |
+                 ((uint64_t)src[idx[2]] << 16) |
+                 ((uint64_t)src[idx[1]] << 8) |
+                 (uint64_t)src[idx[0]];
+
+  if (flags & PACK_FLAG_SIGNED) {
+    int64_t sll = ull;
+#ifndef MRB_INT64
+    if (INT_OVERFLOW_P(sll)) {
+      i64tostr(msg, sizeof(msg), sll);
+      mrb_raisef(mrb, E_RANGE_ERROR, "cannot unpack to Integer: %s", msg);
+    }
+#endif
+    n = (mrb_int)sll;
+  }
+  else {
+    if (UINT_OVERFLOW_P(ull)) {
+      u64tostr(msg, sizeof(msg), ull);
+      mrb_raisef(mrb, E_RANGE_ERROR, "cannot unpack to Integer: %s", msg);
+    }
+    n = (mrb_int)ull;
+  }
+  mrb_ary_push(mrb, ary, mrb_int_value(mrb, n));
+  return 8;
+}
+
+static int
+pack_BER(mrb_state *mrb, mrb_value o, mrb_value str, mrb_int sidx, unsigned int flags)
+{
+  mrb_int n = mrb_integer(o);
+
+  if (n < 0) {
+    mrb_raise(mrb, E_ARGUMENT_ERROR, "can't compress negative numbers");
+  }
+
+  /* fast path for 1-byte values (0-127) */
+  if (n < 128) {
+    str = str_len_ensure(mrb, str, sidx + 1);
+    RSTRING_PTR(str)[sidx] = (char)n;
+    return 1;
+  }
+
+  /* fast path for 2-byte values (128-16383) */
+  if (n < 16384) {
+    str = str_len_ensure(mrb, str, sidx + 2);
+    char *p = RSTRING_PTR(str) + sidx;
+    *p++ = (char)((n >> 7) | 0x80);
+    *p = (char)(n & 0x7f);
+    return 2;
+  }
+
+  /* original algorithm for larger values */
+  int i;
+  for (i = 1; i < (int)sizeof(mrb_int) + 1; i++) {
+    mrb_int mask = ~((1L << (7 * i)) - 1);
+    if ((n & mask) == 0) break;
+  }
+
+  str = str_len_ensure(mrb, str, sidx + i);
+  char *p = RSTRING_PTR(str) + sidx;
+
+  for (size_t j = i; j > 0; p++, j--) {
+    mrb_int x = (n >> (7 * (j - 1))) & 0x7f;
+    *p = (char)x;
+    if (j > 1) *p |= 0x80;
+  }
+
+  return i;
+}
+
+static int
+unpack_BER(mrb_state *mrb, const unsigned char *src, mrb_int srclen, mrb_value ary, unsigned int flags)
+{
+  mrb_int n = 0;
+  const unsigned char *p = src;
+  const unsigned char *e = p + srclen;
+
+  if (srclen == 0) return 0;
+
+  /* calculate maximum safe bytes before potential overflow */
+  const int max_safe_bytes = (sizeof(mrb_int) * 8 - 1) / 7;  /* conservative estimate */
+
+  int i;
+  for (i = 1; p < e; p++, i++) {
+    /* check overflow before we might exceed safe limits */
+    if (i > max_safe_bytes || n > (MRB_INT_MAX >> 7)) {
+      mrb_raise(mrb, E_RANGE_ERROR, "BER unpacking 'w' overflow");
+    }
+
+    n <<= 7;
+    n |= *p & 0x7f;
+    if ((*p & 0x80) == 0) break;
+  }
+
+  mrb_ary_push(mrb, ary, mrb_int_value(mrb, n));
+  return i;
+}
+
+#ifndef MRB_NO_FLOAT
+static int
+pack_double(mrb_state *mrb, mrb_value o, mrb_value str, mrb_int sidx, unsigned int flags)
+{
+  union {
+    double d;
+    uint64_t u;
+  } converter;
+
+  str = str_len_ensure(mrb, str, sidx + 8);
+  converter.d = mrb_float(o);
+  char *dptr = RSTRING_PTR(str) + sidx;
+
+  /* Use bit shifts for endian-independent byte extraction (same as pack_quad) */
+  uint64_t n = converter.u;
+  const int *idx = (flags & PACK_FLAG_LITTLEENDIAN) ? le_idx64 : be_idx64;
+  dptr[idx[0]] = (char)(n & 0xff);
+  dptr[idx[1]] = (char)((n >> 8) & 0xff);
+  dptr[idx[2]] = (char)((n >> 16) & 0xff);
+  dptr[idx[3]] = (char)((n >> 24) & 0xff);
+  dptr[idx[4]] = (char)((n >> 32) & 0xff);
+  dptr[idx[5]] = (char)((n >> 40) & 0xff);
+  dptr[idx[6]] = (char)((n >> 48) & 0xff);
+  dptr[idx[7]] = (char)((n >> 56) & 0xff);
+
+  return 8;
+}
+
+static int
+unpack_double(mrb_state *mrb, const unsigned char * src, mrb_int srclen, mrb_value ary, unsigned int flags)
+{
+  union {
+    double d;
+    uint64_t u;
+  } converter;
+
+  /* Use bit shifts for endian-independent byte assembly (same as unpack_quad) */
+  const int *idx = (flags & PACK_FLAG_LITTLEENDIAN) ? le_idx64 : be_idx64;
+  converter.u = ((uint64_t)src[idx[7]] << 56) |
+                ((uint64_t)src[idx[6]] << 48) |
+                ((uint64_t)src[idx[5]] << 40) |
+                ((uint64_t)src[idx[4]] << 32) |
+                ((uint64_t)src[idx[3]] << 24) |
+                ((uint64_t)src[idx[2]] << 16) |
+                ((uint64_t)src[idx[1]] << 8) |
+                ((uint64_t)src[idx[0]]);
+
+  mrb_ary_push(mrb, ary, mrb_float_value(mrb, converter.d));
+
+  return 8;
+}
+
+static int
+pack_float(mrb_state *mrb, mrb_value o, mrb_value str, mrb_int sidx, unsigned int flags)
+{
+  union {
+    float f;
+    uint32_t u;
+  } converter;
+
+  str = str_len_ensure(mrb, str, sidx + 4);
+  converter.f = (float)mrb_float(o);
+  char *dptr = RSTRING_PTR(str) + sidx;
+
+  /* Use bit shifts for endian-independent byte extraction (same as pack_long) */
+  uint32_t n = converter.u;
+  const int *idx = (flags & PACK_FLAG_LITTLEENDIAN) ? le_idx32 : be_idx32;
+  dptr[idx[0]] = (char)(n & 0xff);
+  dptr[idx[1]] = (char)((n >> 8) & 0xff);
+  dptr[idx[2]] = (char)((n >> 16) & 0xff);
+  dptr[idx[3]] = (char)((n >> 24) & 0xff);
+
+  return 4;
+}
+
+static int
+unpack_float(mrb_state *mrb, const unsigned char * src, mrb_int srclen, mrb_value ary, unsigned int flags)
+{
+  union {
+    float f;
+    uint32_t u;
+  } converter;
+
+  /* Use bit shifts for endian-independent byte assembly (same as unpack_long) */
+  const int *idx = (flags & PACK_FLAG_LITTLEENDIAN) ? le_idx32 : be_idx32;
+  converter.u = ((uint32_t)src[idx[3]] << 24) |
+                ((uint32_t)src[idx[2]] << 16) |
+                ((uint32_t)src[idx[1]] << 8) |
+                ((uint32_t)src[idx[0]]);
+
+  mrb_ary_push(mrb, ary, mrb_float_value(mrb, converter.f));
+
+  return 4;
+}
+#endif
+
+static int
+pack_utf8(mrb_state *mrb, mrb_value o, mrb_value str, mrb_int sidx, int count, unsigned int flags)
+{
+  char utf8[4];
+  int len;
+  uint32_t c = (uint32_t)mrb_integer(o);
+
+  len = (int)mrb_utf8_to_buf(utf8, c);
+  if (len == 0) {
+    mrb_raise(mrb, E_RANGE_ERROR, "pack(U): value out of range");
+  }
+
+  str = str_len_ensure(mrb, str, sidx + len);
+  memcpy(RSTRING_PTR(str) + sidx, utf8, len);
+
+  return len;
+}
+
+
+
+static int
+unpack_utf8(mrb_state *mrb, const unsigned char * src, mrb_int srclen, mrb_value ary, unsigned int flags)
+{
+  if (srclen == 0) {
+    return 1;
+  }
+
+  const unsigned char *p = src;
+  uint8_t first_byte = *p;
+
+  /* ASCII fast path - most common case */
+  if (first_byte < 0x80) {
+    mrb_ary_push(mrb, ary, mrb_fixnum_value(first_byte));
+    return 1;
+  }
+
+  /* Multi-byte UTF-8 with optimized lookup table */
+  uint8_t seq_len = utf8_seq_len_high[first_byte - 0x80];
+  if (seq_len == 0 || seq_len > srclen) {
+    goto malformed;
+  }
+
+  /* Inline 2-byte sequence optimization - common case */
+  if (seq_len == 2) {
+    if (!IS_UTF8_CONTINUATION(p[1])) {
+      goto malformed;
+    }
+    uint32_t uv = ((first_byte & 0x1F) << 6) | (p[1] & 0x3F);
+    /* validate minimum value for 2-byte sequence */
+    if (uv >= 0x80) {
+      mrb_ary_push(mrb, ary, mrb_fixnum_value((mrb_int)uv));
+      return 2;
+    }
+    goto redundant;
+  }
+
+  /* Inline 3-byte sequence optimization */
+  if (seq_len == 3) {
+    if (!IS_UTF8_CONTINUATION(p[1]) || !IS_UTF8_CONTINUATION(p[2])) {
+      goto malformed;
+    }
+    uint32_t uv = ((first_byte & 0x0F) << 12) |
+                  ((p[1] & 0x3F) << 6) |
+                  (p[2] & 0x3F);
+    /* validate minimum value for 3-byte sequence */
+    if (uv >= 0x800) {
+      mrb_ary_push(mrb, ary, mrb_fixnum_value((mrb_int)uv));
+      return 3;
+    }
+    goto redundant;
+  }
+
+  /* 4-byte sequence - less common, use original implementation */
+  if (seq_len == 4) {
+    if (!IS_UTF8_CONTINUATION(p[1]) || !IS_UTF8_CONTINUATION(p[2]) || !IS_UTF8_CONTINUATION(p[3])) {
+      goto malformed;
+    }
+    uint32_t uv = ((first_byte & 0x07) << 18) |
+                  ((p[1] & 0x3F) << 12) |
+                  ((p[2] & 0x3F) << 6) |
+                  (p[3] & 0x3F);
+    /* validate minimum value and maximum valid Unicode */
+    if (uv >= 0x10000 && uv <= 0x10FFFF) {
+      mrb_ary_push(mrb, ary, mrb_fixnum_value((mrb_int)uv));
+      return 4;
+    }
+    if (uv < 0x10000) goto redundant;
+    goto malformed;
+  }
+
+malformed:
+  mrb_raise(mrb, E_ARGUMENT_ERROR, "malformed UTF-8 character");
+
+redundant:
+  mrb_raise(mrb, E_ARGUMENT_ERROR, "redundant UTF-8 sequence");
+}
+
+static int
+pack_str(mrb_state *mrb, mrb_value src, mrb_value dst, mrb_int didx, int count, unsigned int flags)
+{
+  const char *sptr = RSTRING_PTR(src);
+  mrb_int slen = RSTRING_LEN(src);
+  mrb_int copylen, padlen;
+  char pad;
+
+  /* determine padding character based on format */
+  if ((flags & PACK_FLAG_a) || (flags & PACK_FLAG_Z))
+    pad = '\0';
+  else
+    pad = ' ';
+
+  if (count == 0) {
+    return 0;
+  }
+  else if (count == -1) {
+    copylen = slen;
+    padlen = (flags & PACK_FLAG_Z) ? 1 : 0;
+  }
+  else if (count < slen) {
+    copylen = count;
+    padlen = 0;
+  }
+  else {
+    copylen = slen;
+    padlen = count - slen;
+  }
+
+  /* pre-allocate exact buffer size */
+  dst = str_len_ensure(mrb, dst, didx + copylen + padlen);
+  char *dptr = RSTRING_PTR(dst) + didx;
+  char *dptr0 = dptr;
+
+  /* copy string data */
+  if (copylen > 0) {
+    memcpy(dptr, sptr, copylen);
+    dptr += copylen;
+  }
+
+  /* bulk padding using memset instead of loop */
+  if (padlen > 0) {
+    memset(dptr, pad, padlen);
+    dptr += padlen;
+  }
+
+  return (int)(dptr - dptr0);
+}
+
+#define CHECK_UNPACK_LEN(mrb, slen, ary) do {\
+  if ((slen) <= 0) {\
+    mrb_ary_push(mrb, ary, mrb_str_new(mrb, 0, 0));\
+    return 0;\
+  }\
+} while (0)
+
+static int
+unpack_str(mrb_state *mrb, const void *src, mrb_int slen, mrb_value ary, int count, unsigned int flags)
+{
+  CHECK_UNPACK_LEN(mrb, slen, ary);
+
+  const char *sptr = (const char*)src;
+  int copylen;
+
+  if (count != -1 && count < slen) {
+    slen = count;
+  }
+  copylen = (int)slen;
+
+  if (slen >= 0 && flags & PACK_FLAG_Z) {  /* "Z" format */
+    const char *cp = (const char*)memchr(sptr, '\0', slen);
+    if (cp != NULL) {
+      copylen = (int)(cp - sptr);
+      if (count == -1) {
+        slen = copylen + 1;
+      }
+    }
+  }
+  else if (!(flags & PACK_FLAG_a)) {  /* "A" format - trim spaces and nulls */
+    /* optimized reverse trimming using lookup table */
+    while (copylen > 0 && IS_PADDING_CHAR_A(sptr[copylen - 1])) {
+      copylen--;
+    }
+  }
+  /* "a" format does no trimming */
+
+  if (copylen < 0) copylen = 0;
+
+  mrb_value dst = mrb_str_new(mrb, sptr, (mrb_int)copylen);
+  mrb_ary_push(mrb, ary, dst);
+  return (int)slen;
+}
+
+
+static int
+pack_hex(mrb_state *mrb, mrb_value src, mrb_value dst, mrb_int didx, int count, unsigned int flags)
+{
+  char *sptr = RSTRING_PTR(src);
+  long slen = (long)RSTRING_LEN(src);
+
+  unsigned int ashift, bshift;
+  if (flags & PACK_FLAG_LSB) {
+    ashift = 0;
+    bshift = 4;
+  }
+  else {
+    ashift = 4;
+    bshift = 0;
+  }
+
+  if (count == -1) {
+    count = slen;
+  }
+  else if (slen > count) {
+    slen = count;
+  }
+
+  /* calculate output buffer size needed - one byte per two hex chars */
+  /* use count/2 + (count&1) to avoid overflow when count == INT_MAX */
+  int output_bytes = count / 2 + (count & 1);
+  dst = str_len_ensure(mrb, dst, didx + output_bytes);
+  char *dptr = RSTRING_PTR(dst) + didx;
+  char *dptr0 = dptr;
+
+  /* process pairs of hex characters */
+  while (slen >= 2) {
+    int a = hex2int((unsigned char)*sptr++);
+    if (a < 0) break;
+    int b = hex2int((unsigned char)*sptr++);
+    if (b < 0) break;
+
+    *dptr++ = (a << ashift) + (b << bshift);
+    slen -= 2;
+  }
+
+  /* handle odd remaining character */
+  if (slen > 0) {
+    int a = hex2int((unsigned char)*sptr);
+    if (a >= 0) {
+      *dptr++ = (a << ashift);
+    }
+  }
+
+  return (int)(dptr - dptr0);
+}
+
+static int
+unpack_hex(mrb_state *mrb, const void *src, mrb_int slen, mrb_value ary, int count, unsigned int flags)
+{
+  CHECK_UNPACK_LEN(mrb, slen, ary);
+
+  int ashift, bshift;
+  if (flags & PACK_FLAG_LSB) {
+    ashift = 0;
+    bshift = 4;
+  }
+  else {
+    ashift = 4;
+    bshift = 0;
+  }
+
+  const char *sptr = (const char*)src;
+  const char *sptr0 = sptr;
+
+  if (count == -1)
+    count = (int)(slen * 2);
+
+  mrb_value dst = mrb_str_new(mrb, NULL, count);
+  char *dptr = RSTRING_PTR(dst);
+  char *dptr0 = dptr;
+
+  const char hexadecimal[] = "0123456789abcdef";
+
+  /* process full bytes when we need pairs of hex characters */
+  while (slen > 0 && count >= 2) {
+    unsigned char byte = *sptr++;
+    slen--;
+
+    *dptr++ = hexadecimal[(byte >> ashift) & 0x0f];
+    *dptr++ = hexadecimal[(byte >> bshift) & 0x0f];
+    count -= 2;
+  }
+
+  /* handle remaining single character if count is odd */
+  if (slen > 0 && count > 0) {
+    unsigned char byte = *sptr++;
+    *dptr++ = hexadecimal[(byte >> ashift) & 0x0f];
+  }
+
+  dst = mrb_str_resize(mrb, dst, (mrb_int)(dptr - dptr0));
+  mrb_ary_push(mrb, ary, dst);
+  return (int)(sptr - sptr0);
+}
+
+static int
+pack_bstr(mrb_state *mrb, mrb_value src, mrb_value dst, mrb_int didx, int count, unsigned int flags)
+{
+  const char *sptr = RSTRING_PTR(src);
+  int slen = (int)RSTRING_LEN(src);
+
+  if (count == -1) {
+    count = slen;
+  }
+  else if (slen > count) {
+    slen = count;
+  }
+
+  /* calculate exact output size: (slen + 7) / 8 */
+  int output_bytes = (slen + 7) / 8;
+  dst = str_len_ensure(mrb, dst, didx + output_bytes);
+  char *dptr = RSTRING_PTR(dst) + didx;
+  char *dptr0 = dptr;
+
+  /* select batch processing function based on bit order */
+  uint8_t (*pack_func)(const char *) = (flags & PACK_FLAG_LSB) ? pack_8_bits_lsb : pack_8_bits_msb;
+
+  /* process 8 characters at a time */
+  int full_bytes = slen / 8;
+  for (int i = 0; i < full_bytes; i++) {
+    *dptr++ = (char)pack_func(sptr);
+    sptr += 8;
+  }
+
+  /* handle remaining bits (partial byte) */
+  int remaining_bits = slen % 8;
+  if (remaining_bits > 0) {
+    char temp_chars[8] = {'0', '0', '0', '0', '0', '0', '0', '0'};
+    /* copy remaining characters, padding with '0' */
+    for (int i = 0; i < remaining_bits; i++) {
+      temp_chars[i] = sptr[i];
+    }
+    *dptr++ = (char)pack_func(temp_chars);
+  }
+
+  return (int)(dptr - dptr0);
+}
+
+static int
+unpack_bstr(mrb_state *mrb, const void *src, mrb_int slen, mrb_value ary, int count, unsigned int flags)
+{
+  CHECK_UNPACK_LEN(mrb, slen, ary);
+
+  const char *sptr0 = (const char*)src;
+  const char *sptr = sptr0;
+
+  if (count == -1 || count > slen * 8)
+    count = (int)(slen * 8);
+
+  /* pre-allocate exact output size */
+  mrb_value dst = mrb_str_new(mrb, NULL, count);
+  char *dptr = RSTRING_PTR(dst);
+  char *dptr0 = dptr;
+
+  /* select batch processing function based on bit order */
+  void (*unpack_func)(uint8_t, char *) = (flags & PACK_FLAG_LSB) ? unpack_8_bits_lsb : unpack_8_bits_msb;
+
+  /* process 8 bits (1 byte) at a time */
+  int full_bytes = count / 8;
+  for (int i = 0; i < full_bytes; i++) {
+    unpack_func((uint8_t)*sptr++, dptr);
+    dptr += 8;
+  }
+
+  /* handle remaining bits (partial byte) */
+  int remaining_bits = count % 8;
+  if (remaining_bits > 0) {
+    char temp_chars[8];
+    unpack_func((uint8_t)*sptr++, temp_chars);
+    /* copy only the required number of characters */
+    for (int i = 0; i < remaining_bits; i++) {
+      *dptr++ = temp_chars[i];
+    }
+  }
+
+  /* ensure string is properly sized */
+  dst = mrb_str_resize(mrb, dst, (mrb_int)(dptr - dptr0));
+  mrb_ary_push(mrb, ary, dst);
+  return (int)(sptr - sptr0);
+}
+
+static int
+pack_base64(mrb_state *mrb, mrb_value src, mrb_value dst, mrb_int didx, int count)
+{
+  char *srcptr = RSTRING_PTR(src);
+  mrb_int srclen = RSTRING_LEN(src);
+
+  if (srclen == 0) {
+    return 0;
+  }
+
+  if (count != 0 && count < 3) {
+    count = 45;
+  }
+  else if (count >= 3) {
+    count -= count % 3;
+  }
+
+  /* precise memory allocation */
+  mrb_int dstlen = (srclen + 2) / 3 * 4;
+  if (count > 0) {
+    dstlen += (srclen / count) + ((srclen % count) == 0 ? 0 : 1);
+  }
+  dst = str_len_ensure(mrb, dst, didx + dstlen);
+  char *dstptr = RSTRING_PTR(dst) + didx;
+  char *dstptr0 = dstptr;
+
+  if (count == 0) {
+    /* fast path: no line wrapping */
+    while (srclen >= 3) {
+      unsigned long l = (unsigned char)*srcptr++ << 16;
+      l += (unsigned char)*srcptr++ << 8;
+      l += (unsigned char)*srcptr++;
+      srclen -= 3;
+
+      *dstptr++ = base64chars[(l >> 18) & 0x3f];
+      *dstptr++ = base64chars[(l >> 12) & 0x3f];
+      *dstptr++ = base64chars[(l >> 6) & 0x3f];
+      *dstptr++ = base64chars[l & 0x3f];
+    }
+  }
+  else {
+    /* line wrapping path */
+    mrb_int column = 3;
+    while (srclen >= 3) {
+      unsigned long l = (unsigned char)*srcptr++ << 16;
+      l += (unsigned char)*srcptr++ << 8;
+      l += (unsigned char)*srcptr++;
+      srclen -= 3;
+
+      *dstptr++ = base64chars[(l >> 18) & 0x3f];
+      *dstptr++ = base64chars[(l >> 12) & 0x3f];
+      *dstptr++ = base64chars[(l >> 6) & 0x3f];
+      *dstptr++ = base64chars[l & 0x3f];
+
+      if (column == count) {
+        *dstptr++ = '\n';
+        column = 0;
+      }
+      column += 3;
+    }
+
+    /* handle remaining 1-2 bytes */
+    if (srclen == 1) {
+      unsigned long l = (unsigned char)*srcptr << 16;
+      *dstptr++ = base64chars[(l >> 18) & 0x3f];
+      *dstptr++ = base64chars[(l >> 12) & 0x3f];
+      *dstptr++ = '=';
+      *dstptr++ = '=';
+      column += 3;
+    }
+    else if (srclen == 2) {
+      unsigned long l = (unsigned char)*srcptr++ << 16;
+      l += (unsigned char)*srcptr << 8;
+      *dstptr++ = base64chars[(l >> 18) & 0x3f];
+      *dstptr++ = base64chars[(l >> 12) & 0x3f];
+      *dstptr++ = base64chars[(l >> 6) & 0x3f];
+      *dstptr++ = '=';
+      column += 3;
+    }
+
+    if (column > 0) {
+      *dstptr++ = '\n';
+    }
+    return (int)(dstptr - dstptr0);
+  }
+
+  /* handle remaining 1-2 bytes for fast path */
+  if (srclen == 1) {
+    unsigned long l = (unsigned char)*srcptr << 16;
+    *dstptr++ = base64chars[(l >> 18) & 0x3f];
+    *dstptr++ = base64chars[(l >> 12) & 0x3f];
+    *dstptr++ = '=';
+    *dstptr++ = '=';
+  }
+  else if (srclen == 2) {
+    unsigned long l = (unsigned char)*srcptr++ << 16;
+    l += (unsigned char)*srcptr << 8;
+    *dstptr++ = base64chars[(l >> 18) & 0x3f];
+    *dstptr++ = base64chars[(l >> 12) & 0x3f];
+    *dstptr++ = base64chars[(l >> 6) & 0x3f];
+    *dstptr++ = '=';
+  }
+
+  return (int)(dstptr - dstptr0);
+}
+
+static int
+unpack_base64(mrb_state *mrb, const void *src, mrb_int slen, mrb_value ary)
+{
+  CHECK_UNPACK_LEN(mrb, slen, ary);
+
+  const char *sptr0 = (const char*)src;
+  const char *sptr = sptr0;
+
+  /* estimate buffer size - may be shorter due to padding/whitespace */
+  int dlen = (int)(slen / 4 * 3);
+  mrb_value dst = mrb_str_new(mrb, NULL, dlen);
+  char *dptr0 = RSTRING_PTR(dst);
+  char *dptr = dptr0;
+
+  int padding = 0;
+  while (slen >= 4) {
+    unsigned char ch[4];
+
+    /* collect 4 valid base64 characters */
+    for (int i = 0; i < 4; i++) {
+      unsigned char c;
+      do {
+        if (slen-- == 0)
+          goto done;
+        c = *sptr++;
+        if (c >= sizeof(base64_dec_tab))
+          continue;
+        ch[i] = base64_dec_tab[c];
+        if (ch[i] == PACK_BASE64_PADDING) {
+          ch[i] = 0;
+          padding++;
+        }
+      } while (c >= sizeof(base64_dec_tab) || ch[i] == PACK_BASE64_IGNORE);
+    }
+
+    /* decode 4 characters to 3 bytes */
+    unsigned long l = (ch[0] << 18) + (ch[1] << 12) + (ch[2] << 6) + ch[3];
+
+    if (padding == 0) {
+      *dptr++ = (l >> 16) & 0xff;
+      *dptr++ = (l >> 8) & 0xff;
+      *dptr++ = l & 0xff;
+    }
+    else if (padding == 1) {
+      *dptr++ = (l >> 16) & 0xff;
+      *dptr++ = (l >> 8) & 0xff;
+      break;
+    }
+    else {
+      *dptr++ = (l >> 16) & 0xff;
+      break;
+    }
+  }
+
+done:
+  dst = mrb_str_resize(mrb, dst, (mrb_int)(dptr - dptr0));
+  mrb_ary_push(mrb, ary, dst);
+  return (int)(sptr - sptr0);
+}
+
+static int
+pack_qenc(mrb_state *mrb, mrb_value src, mrb_value dst, mrb_int didx, int count)
+{
+  static const char hex_table[] = "0123456789ABCDEF";
+  char buff[1024];
+  char *s = RSTRING_PTR(src);
+  char *send = s + RSTRING_LEN(src);
+  int i = 0, n = 0, prev = EOF;
+  int dlen = 0;
+
+  if (count <= 1) count = 72;
+
+  while (s < send) {
+    unsigned char byte = (unsigned char)*s;
+    uint8_t encode_type = qprint_encode_type[byte];
+
+    /* ASCII printable fast path - most common case */
+    if (encode_type == 0) {
+      /* Handle space/tab at line end special case */
+      if ((byte == ' ' || byte == '\t') && s + 1 < send && *(s + 1) == '\n') {
+        /* Space/tab before newline needs encoding */
+        buff[i++] = '=';
+        buff[i++] = hex_table[(byte & 0xf0) >> 4];
+        buff[i++] = hex_table[byte & 0x0f];
+        n += 3;
+        prev = EOF;
+      }
+      else {
+        /* Regular printable character - direct copy */
+        buff[i++] = byte;
+        n++;
+        prev = byte;
+      }
+    }
+    /* Newline special handling */
+    else if (encode_type == 2) {
+      if (prev == ' ' || prev == '\t') {
+        buff[i++] = '=';
+        buff[i++] = byte;
+      }
+      buff[i++] = byte;
+      n = 0;
+      prev = byte;
+    }
+    /* Character needs encoding */
+    else {
+      buff[i++] = '=';
+      buff[i++] = hex_table[(byte & 0xf0) >> 4];
+      buff[i++] = hex_table[byte & 0x0f];
+      n += 3;
+      prev = EOF;
+    }
+
+    /* Check line length limit */
+    if (n > count) {
+      buff[i++] = '=';
+      buff[i++] = '\n';
+      n = 0;
+      prev = '\n';
+    }
+
+    /* Flush buffer if getting full */
+    if (i > 1024 - 5) {
+      str_len_ensure(mrb, dst, didx+dlen+i);
+      memcpy(RSTRING_PTR(dst)+didx+dlen, buff, i);
+      dlen += i;
+      i = 0;
+    }
+    s++;
+  }
+
+  /* Add final soft line break if needed */
+  if (n > 0) {
+    buff[i++] = '=';
+    buff[i++] = '\n';
+  }
+
+  /* Flush remaining buffer */
+  if (i > 0) {
+    str_len_ensure(mrb, dst, didx+dlen+i);
+    memcpy(RSTRING_PTR(dst)+didx+dlen, buff, i);
+    dlen += i;
+  }
+
+  return dlen;
+}
+
+static int
+unpack_qenc(mrb_state *mrb, const void *src, mrb_int slen, mrb_value ary)
+{
+  CHECK_UNPACK_LEN(mrb, slen, ary);
+
+  mrb_value buf = mrb_str_new(mrb, 0, slen);
+  const char *s = (const char*)src;
+  const char *send = s + slen;
+  char *ptr = RSTRING_PTR(buf);
+  int c1, c2;
+
+  while (s < send) {
+    /* Fast path for non-encoded characters - most common case */
+    if (*s != '=') {
+      *ptr++ = *s;
+      s++;
+      continue;
+    }
+
+    /* Handle =XX encoded sequences */
+    if (++s == send) break;
+
+    /* Handle soft line breaks: =\r\n or =\n */
+    if (s + 1 < send && *s == '\r' && *(s + 1) == '\n') {
+      s += 2;  /* Skip \r\n */
+      continue;
+    }
+    if (*s == '\n') {
+      s++;     /* Skip \n */
+      continue;
+    }
+
+    /* Decode =XX hex sequence */
+    if ((c1 = hex2int(*s)) == -1) break;
+    if (++s == send) break;
+    if ((c2 = hex2int(*s)) == -1) break;
+    *ptr++ = (char)(c1 << 4 | c2);
+    s++;
+  }
+
+  buf = mrb_str_resize(mrb, buf, (mrb_int)(ptr - RSTRING_PTR(buf)));
+  mrb_ary_push(mrb, ary, buf);
+  return (int)slen;
+}
+
+static int
+pack_uu(mrb_state *mrb, mrb_value src, mrb_value dst, mrb_int didx, int count)
+{
+  char *s = RSTRING_PTR(src);
+  int slen = (int)RSTRING_LEN(src);
+  int lines_written = 0;
+  int dlen = 0;
+
+  if (count <= 1) count = 45; /* default line length for UU-encoding */
+
+  /* Calculate buffer size by accounting for per-line encoding
+   * Each line encodes separately, so padding happens per line, not globally
+   */
+  mrb_int num_lines = (slen + count - 1) / count;  /* Number of lines */
+  mrb_int total_encoded = 0;
+  mrb_int temp_slen = slen;
+
+  /* Calculate actual encoded size line by line */
+  while (temp_slen > 0) {
+    mrb_int line_len = (temp_slen > count) ? count : temp_slen;
+    total_encoded += ((line_len + 2) / 3) * 4;  /* Each line's encoded size */
+    temp_slen -= line_len;
+  }
+
+  /* Total buffer = encoded data + (length char + newline) per line + terminating line */
+  mrb_int buffer_size = total_encoded + num_lines * 2 + 2;
+  str_len_ensure(mrb, dst, didx + buffer_size);
+  char *dptr = RSTRING_PTR(dst) + didx;
+
+  while (slen > 0) {
+    int line_len = (slen > count) ? count : slen;
+
+    /* Write line length character */
+    *dptr++ = uu_encode_table[line_len & 0x3F];
+    dlen++;
+
+    int processed = 0;
+    while (processed < line_len) {
+      /* Process groups of 3 bytes -> 4 characters */
+      uint32_t group = 0;
+      int bytes_in_group = 0;
+
+      /* Read up to 3 bytes */
+      for (int i = 0; i < 3 && processed < line_len; i++) {
+        group = (group << 8) | (unsigned char)s[processed++];
+        bytes_in_group++;
+      }
+
+      /* Pad incomplete group with zeros */
+      group <<= (3 - bytes_in_group) * 8;
+
+      /* Extract 4 groups of 6 bits and encode */
+      *dptr++ = uu_encode_table[(group >> 18) & 0x3F];
+      *dptr++ = uu_encode_table[(group >> 12) & 0x3F];
+      *dptr++ = uu_encode_table[(group >> 6) & 0x3F];
+      *dptr++ = uu_encode_table[group & 0x3F];
+      dlen += 4;
+    }
+
+    /* Add newline */
+    *dptr++ = '\n';
+    dlen++;
+
+    s += line_len;
+    slen -= line_len;
+    lines_written++;
+  }
+
+  /* Add terminating line if data was processed */
+  if (lines_written > 0) {
+    *dptr++ = uu_encode_table[0]; /* length 0 */
+    *dptr++ = '\n';
+    dlen += 2;
+  }
+
+  return dlen;
+}
+
+static int
+unpack_uu(mrb_state *mrb, const void *src, mrb_int slen, mrb_value ary)
+{
+  const unsigned char *s = (const unsigned char*)src;
+  const unsigned char *send = s + slen;
+  mrb_value result = mrb_str_new(mrb, 0, slen * 3 / 4); /* estimate result size */
+  char *dptr = RSTRING_PTR(result);
+  char *dptr_start = dptr;
+
+  while (s < send) {
+    /* Skip empty lines and whitespace */
+    while (s < send && (*s == '\n' || *s == '\r' || *s == ' ' || *s == '\t')) {
+      s++;
+    }
+    if (s >= send) break;
+
+    /* Read line length */
+    int line_len = 0;
+    if (*s >= 32 && *s < 128 && uu_decode_table[*s - 32] >= 0) {
+      line_len = uu_decode_table[*s - 32];
+      s++;
+    }
+    else {
+      break; /* Invalid length character */
+    }
+
+    /* Empty line indicates end */
+    if (line_len == 0) {
+      break;
+    }
+
+    /* Decode line data */
+    int bytes_decoded = 0;
+    while (bytes_decoded < line_len && s + 3 < send) {
+      /* Decode 4 characters to 3 bytes */
+      int c[4];
+      int valid = 1;
+
+      for (int i = 0; i < 4; i++) {
+        if (s >= send || *s < 32 || *s >= 128 || uu_decode_table[*s - 32] < 0) {
+          valid = 0;
+          break;
+        }
+        c[i] = uu_decode_table[*s++ - 32];
+      }
+
+      if (!valid) break;
+
+      /* Combine 4 x 6-bit values into 3 x 8-bit values */
+      uint32_t group = (c[0] << 18) | (c[1] << 12) | (c[2] << 6) | c[3];
+
+      /* Extract up to 3 bytes, don't exceed line length */
+      int bytes_to_extract = (line_len - bytes_decoded > 3) ? 3 : (line_len - bytes_decoded);
+
+      for (int i = 0; i < bytes_to_extract; i++) {
+        *dptr++ = (group >> (16 - i * 8)) & 0xFF;
+        bytes_decoded++;
+      }
+    }
+
+    /* Skip to end of line */
+    while (s < send && *s != '\n' && *s != '\r') {
+      s++;
+    }
+  }
+
+  result = mrb_str_resize(mrb, result, (mrb_int)(dptr - dptr_start));
+  mrb_ary_push(mrb, ary, result);
+  return (int)slen;
+}
+
+static int
+pack_nul(mrb_state *mrb, mrb_value dst, mrb_int didx, int count)
+{
+  long i;
+
+  dst = str_len_ensure(mrb, dst, didx + count);
+  for (i = 0; i < count; i++) {
+    RSTRING_PTR(dst)[didx + i] = '\0';
+  }
+  return count;
+}
+
+static void
+check_x(mrb_state *mrb, mrb_int a, mrb_int count, char c)
+{
+  if (a < count) {
+    mrb_raisef(mrb, E_ARGUMENT_ERROR, "%c outside of string", c);
+  }
+}
+
+static void
+prepare_tmpl(mrb_state *mrb, struct tmpl *tmpl)
+{
+  mrb_get_args(mrb, "S", &tmpl->str);
+  tmpl->idx = 0;
+}
+
+static int
+has_tmpl(const struct tmpl *tmpl)
+{
+  return (tmpl->idx < RSTRING_LEN(tmpl->str));
+}
+
+static enum pack_dir
+read_tmpl(mrb_state *mrb, struct tmpl *tmpl, enum pack_type *typep, mrb_int *sizep, mrb_int *countp, unsigned int *flagsp)
+{
+  mrb_int t, tlen;
+  int ch, size = 0;
+  enum pack_dir dir;
+  enum pack_type type;
+  mrb_int count = 1;
+  unsigned int flags = 0;
+  const char *tptr;
+
+  tptr = RSTRING_PTR(tmpl->str);
+  tlen = RSTRING_LEN(tmpl->str);
+
+ restart:
+  if (tmpl->idx >= tlen) return PACK_DIR_NONE;
+  t = tptr[tmpl->idx++];
+ alias:
+
+  /* Handle whitespace - skip and restart */
+  if (ISSPACE((char)t)) {
+    goto restart;
+  }
+
+  /* Special handling for runtime-dependent formats and special characters */
+  switch (t) {
+  case 'I':
+    switch (sizeof(int)) {
+      case 2: t = 'S'; goto alias;
+      case 4: t = 'L'; goto alias;
+      case 8: t = 'Q'; goto alias;
+      default:
+        mrb_raisef(mrb, E_RUNTIME_ERROR, "mruby-pack does not support sizeof(int) == %d", (int)sizeof(int));
+    }
+    break;
+  case 'i':
+    switch (sizeof(int)) {
+      case 2: t = 's'; goto alias;
+      case 4: t = 'l'; goto alias;
+      case 8: t = 'q'; goto alias;
+      default:
+        mrb_raisef(mrb, E_RUNTIME_ERROR, "mruby-pack does not support sizeof(int) == %d", (int)sizeof(int));
+    }
+    break;
+  case 'J':
+    switch (sizeof(intptr_t)) {
+      case 4: t = 'L'; goto alias;
+      case 8: t = 'Q'; goto alias;
+      default:
+        mrb_raisef(mrb, E_RUNTIME_ERROR, "mruby-pack does not support sizeof(uintptr_t) == %d", (int)sizeof(uintptr_t));
+    }
+    break;
+  case 'j':
+    switch (sizeof(intptr_t)) {
+      case 4: t = 'l'; goto alias;
+      case 8: t = 'q'; goto alias;
+      default:
+        mrb_raisef(mrb, E_RUNTIME_ERROR, "mruby-pack does not support sizeof(intptr_t) == %d", (int)sizeof(intptr_t));
+    }
+    break;
+  case '#':
+    while (++tmpl->idx < tlen && tptr[tmpl->idx] != '\n')
+      ;
+    goto restart;
+  case 'p': case 'P':
+  case '%':
+    mrb_raisef(mrb, E_ARGUMENT_ERROR, "%c is not supported", (char)t);
+    break;
+  default:
+    /* Use O(1) lookup table for standard format characters */
+    if (t >= 0 && t < 256) {
+      format_info_t info_val = pack_format_info((unsigned char)t);
+      const format_info_t *info = &info_val;
+      if (info->dir != PACK_DIR_NONE) {
+        /* Valid format character found in lookup table */
+        dir = info->dir;
+        type = info->type;
+        size = info->size;
+        flags = info->base_flags;
+        break;
+      }
+    }
+
+    /* Handle invalid characters */
+    char c = (char)t;
+    mrb_value s = mrb_str_new(mrb, &c, 1);
+    mrb_raisef(mrb, E_ARGUMENT_ERROR, "unknown unpack directive %!v", s);
+  }
+
+  /* read suffix [0-9*_!<>] */
+  while (tmpl->idx < tlen) {
+    ch = tptr[tmpl->idx];
+    if (ISDIGIT(ch)) {
+      char *e;
+      mrb_int n;
+      if (!mrb_read_int(tptr+tmpl->idx, tptr+tlen, &e, &n) || INT_MAX < n) {
+        mrb_raise(mrb, E_RUNTIME_ERROR, "too big template length");
+      }
+      count = n;
+      tmpl->idx = (int)(e - tptr);
+      continue;
+    }
+    else if (ch == '*')  {
+      if (type == PACK_TYPE_NONE)
+        count = 0;
+      else
+        count = -1;
+    }
+    else if (ch == '_' || ch == '!' || ch == '<' || ch == '>') {
+      if (strchr("sSiIlLqQ", (int)t) == NULL) {
+        mrb_raisef(mrb, E_ARGUMENT_ERROR, "'%c' allowed only after types sSiIlLqQ", ch);
+      }
+      if (ch == '_' || ch == '!') {
+        flags |= PACK_FLAG_s;
+      }
+      else if (ch == '<') {
+        flags |= PACK_FLAG_LT;
+      }
+      else if (ch == '>') {
+        flags |= PACK_FLAG_GT;
+      }
+    }
+    else {
+      break;
+    }
+    tmpl->idx++;
+  }
+
+  if ((flags & PACK_FLAG_LT) || (!(flags & PACK_FLAG_GT) && littleendian)) {
+    flags |= PACK_FLAG_LITTLEENDIAN;
+  }
+
+  *typep = type;
+  *sizep = size;
+  *countp = count;
+  *flagsp = flags;
+  return dir;
+}
+
+/*
+ * call-seq:
+ *   array.pack(template) -> string
+ *
+ * Packs the contents of array into a binary string according to the
+ * directives in template. Directives are single characters from the
+ * table below. Each directive may be followed by a number indicating
+ * the number of times to repeat the directive.
+ *
+ * Template string directives:
+ *   C - 8-bit unsigned integer (unsigned char)
+ *   c - 8-bit signed integer (signed char)
+ *   S - 16-bit unsigned integer, native endian (uint16_t)
+ *   s - 16-bit signed integer, native endian (int16_t)
+ *   L - 32-bit unsigned integer, native endian (uint32_t)
+ *   l - 32-bit signed integer, native endian (int32_t)
+ *   Q - 64-bit unsigned integer, native endian (uint64_t)
+ *   q - 64-bit signed integer, native endian (int64_t)
+ *   n - 16-bit unsigned integer, network byte order
+ *   N - 32-bit unsigned integer, network byte order
+ *   v - 16-bit unsigned integer, little endian
+ *   V - 32-bit unsigned integer, little endian
+ *   f - single precision float, native format
+ *   d - double precision float, native format
+ *   A - ASCII string, space padded
+ *   a - ASCII string, null padded
+ *   Z - null-terminated string
+ *   H - hex string, high nibble first
+ *   h - hex string, low nibble first
+ *   x - null byte
+ *   X - back up one byte
+ *   @ - null fill to absolute position
+ *
+ *   [1, 2, 3].pack("CCC")     #=> "\x01\x02\x03"
+ *   [1, 2].pack("S*")         #=> "\x01\x00\x02\x00" (little endian)
+ *   ["hello"].pack("A10")     #=> "hello     "
+ */
+static mrb_value
+mrb_pack_pack(mrb_state *mrb, mrb_value ary)
+{
+  mrb_value o;
+  struct tmpl tmpl;
+  enum pack_type type;
+  mrb_int count;
+  mrb_int size;
+  unsigned int flags;
+  enum pack_dir dir;
+
+  prepare_tmpl(mrb, &tmpl);
+
+  mrb_value result = mrb_str_new(mrb, NULL, 128);  /* allocate initial buffer */
+  mrb_int aidx = 0;
+  mrb_int ridx = 0;
+  while (has_tmpl(&tmpl)) {
+    dir = read_tmpl(mrb, &tmpl, &type, &size, &count, &flags);
+
+    if (dir == PACK_DIR_NONE) break;
+    if (dir == PACK_DIR_NUL) {
+    grow:
+      if (ridx > INT_MAX - count) goto overflow;
+      ridx += pack_nul(mrb, result, ridx, (int)count);
+      continue;
+    }
+    else if (dir == PACK_DIR_BACK) {
+      check_x(mrb, ridx, count, 'X');
+      ridx -= count;
+      continue;
+    }
+    else if (dir == PACK_DIR_ABS) {
+      count -= ridx;
+      if (count > 0) goto grow;
+      count = -count;
+      check_x(mrb, ridx, count, '@');
+      ridx -= count;
+      continue;
+    }
+
+    if ((flags & PACK_FLAG_WIDTH) && aidx >= RARRAY_LEN(ary)) {
+      mrb_raise(mrb, E_ARGUMENT_ERROR, "too few arguments");
+    }
+    for (; aidx < RARRAY_LEN(ary); aidx++) {
+      if (count == 0 && !(flags & PACK_FLAG_WIDTH))
+        break;
+
+      o = RARRAY_PTR(ary)[aidx];
+      if (type == PACK_TYPE_INTEGER) {
+        o = mrb_ensure_int_type(mrb, o);
+      }
+#ifndef MRB_NO_FLOAT
+      else if (type == PACK_TYPE_FLOAT) {
+        if (!mrb_float_p(o)) {
+          o = mrb_ensure_float_type(mrb, o);
+        }
+      }
+#endif
+      else if (type == PACK_TYPE_STRING) {
+        if (!mrb_string_p(o)) {
+          mrb_raisef(mrb, E_TYPE_ERROR, "can't convert %T into String", o);
+        }
+      }
+
+      /* Optimized dispatch using grouped format handling for better branch prediction */
+      switch (dir) {
+      /* Integer formats - all use (mrb, o, result, ridx, flags) signature */
+      case PACK_DIR_CHAR:
+        ridx += pack_char(mrb, o, result, ridx, flags);
+        break;
+      case PACK_DIR_SHORT:
+        ridx += pack_short(mrb, o, result, ridx, flags);
+        break;
+      case PACK_DIR_LONG:
+        ridx += pack_long(mrb, o, result, ridx, flags);
+        break;
+      case PACK_DIR_QUAD:
+        ridx += pack_quad(mrb, o, result, ridx, flags);
+        break;
+      case PACK_DIR_BER:
+        ridx += pack_BER(mrb, o, result, ridx, flags);
+        break;
+
+#ifndef MRB_NO_FLOAT
+      /* Float formats - all use (mrb, o, result, ridx, flags) signature */
+      case PACK_DIR_DOUBLE:
+        ridx += pack_double(mrb, o, result, ridx, flags);
+        break;
+      case PACK_DIR_FLOAT:
+        ridx += pack_float(mrb, o, result, ridx, flags);
+        break;
+#endif
+
+      /* String formats with count - use (mrb, o, result, ridx, count, flags) signature */
+      case PACK_DIR_HEX:
+        ridx += pack_hex(mrb, o, result, ridx, (int)count, flags);
+        break;
+      case PACK_DIR_BSTR:
+        ridx += pack_bstr(mrb, o, result, ridx, (int)count, flags);
+        break;
+      case PACK_DIR_STR:
+        ridx += pack_str(mrb, o, result, ridx, (int)count, flags);
+        break;
+
+      /* String formats with count only - use (mrb, o, result, ridx, count) signature */
+      case PACK_DIR_BASE64:
+        ridx += pack_base64(mrb, o, result, ridx, (int)count);
+        break;
+      case PACK_DIR_UU:
+        ridx += pack_uu(mrb, o, result, ridx, (int)count);
+        break;
+      case PACK_DIR_QENC:
+        ridx += pack_qenc(mrb, o, result, ridx, (int)count);
+        break;
+
+      /* UTF8 format - special signature (mrb, o, result, ridx, count, flags) */
+      case PACK_DIR_UTF8:
+        ridx += pack_utf8(mrb, o, result, ridx, (int)count, flags);
+        break;
+
+      default:
+        break;
+      }
+      if (flags & PACK_FLAG_COUNT2) {
+        /* always consumes 1 entry */
+        aidx++;
+        break;
+      }
+      if (count > 0) {
+        count--;
+      }
+    }
+    if (ridx < 0) {
+    overflow:
+      mrb_raise(mrb, E_RANGE_ERROR, "negative (or overflowed) template size");
+    }
+  }
+
+  mrb_str_resize(mrb, result, ridx);
+  return result;
+}
+
+static mrb_value
+pack_unpack(mrb_state *mrb, mrb_value str, mrb_bool single)
+{
+  struct tmpl tmpl;
+  mrb_int count;
+  unsigned int flags;
+  enum pack_type type;
+  mrb_int size;
+  const unsigned char *sptr;
+
+  prepare_tmpl(mrb, &tmpl);
+
+  mrb_int srcidx = 0;
+  mrb_int srclen = RSTRING_LEN(str);
+
+  mrb_value result = mrb_ary_new(mrb);
+  while (has_tmpl(&tmpl)) {
+    enum pack_dir dir = read_tmpl(mrb, &tmpl, &type, &size, &count, &flags);
+
+    if (dir == PACK_DIR_NONE) break;
+    if (dir == PACK_DIR_NUL) {
+      check_x(mrb, srclen-srcidx, count, 'x');
+      srcidx += count;
+      continue;
+    }
+    else if (dir == PACK_DIR_BACK) {
+      check_x(mrb, srcidx, count, 'X');
+      srcidx -= count;
+      continue;
+    }
+    else if (dir == PACK_DIR_ABS) {
+      check_x(mrb, srclen, count, '@');
+      srcidx = count;
+      continue;
+    }
+
+    /* Optimized dispatch for PACK_FLAG_COUNT2 formats - grouped by signature */
+    sptr = (const unsigned char*)RSTRING_PTR(str) + srcidx;
+    switch (dir) {
+    /* String formats with count and flags - (mrb, sptr, len, result, count, flags) */
+    case PACK_DIR_HEX:
+      srcidx += unpack_hex(mrb, sptr, srclen - srcidx, result, (int)count, flags);
+      if (single) goto single_return;
+      continue;
+    case PACK_DIR_BSTR:
+      srcidx += unpack_bstr(mrb, sptr, srclen - srcidx, result, (int)count, flags);
+      if (single) goto single_return;
+      continue;
+    case PACK_DIR_STR:
+      srcidx += unpack_str(mrb, sptr, srclen - srcidx, result, (int)count, flags);
+      if (single) goto single_return;
+      continue;
+
+    /* String formats without flags - (mrb, sptr, len, result) */
+    case PACK_DIR_BASE64:
+      srcidx += unpack_base64(mrb, sptr, srclen - srcidx, result);
+      if (single) goto single_return;
+      continue;
+    case PACK_DIR_UU:
+      srcidx += unpack_uu(mrb, sptr, srclen - srcidx, result);
+      if (single) goto single_return;
+      continue;
+    case PACK_DIR_QENC:
+      srcidx += unpack_qenc(mrb, sptr, srclen - srcidx, result);
+      if (single) goto single_return;
+      continue;
+
+    default:
+      break;
+    }
+
+    while (count != 0 && srcidx < srclen) {
+      if (srclen - srcidx < size) {
+        while (count-- > 0) {
+          mrb_ary_push(mrb, result, mrb_nil_value());
+        }
+        break;
+      }
+
+      sptr = (const unsigned char*)RSTRING_PTR(str) + srcidx;
+      /* Optimized dispatch for element-by-element formats - grouped by signature */
+      switch (dir) {
+      /* Integer formats - all use (mrb, sptr, len, result, flags) signature */
+      case PACK_DIR_CHAR:
+        srcidx += unpack_char(mrb, sptr, srclen - srcidx, result, flags);
+        break;
+      case PACK_DIR_SHORT:
+        srcidx += unpack_short(mrb, sptr, srclen - srcidx, result, flags);
+        break;
+      case PACK_DIR_LONG:
+        srcidx += unpack_long(mrb, sptr, srclen - srcidx, result, flags);
+        break;
+      case PACK_DIR_QUAD:
+        srcidx += unpack_quad(mrb, sptr, srclen - srcidx, result, flags);
+        break;
+      case PACK_DIR_BER:
+        srcidx += unpack_BER(mrb, sptr, srclen - srcidx, result, flags);
+        break;
+
+#ifndef MRB_NO_FLOAT
+      /* Float formats - all use (mrb, sptr, len, result, flags) signature */
+      case PACK_DIR_FLOAT:
+        srcidx += unpack_float(mrb, sptr, srclen - srcidx, result, flags);
+        break;
+      case PACK_DIR_DOUBLE:
+        srcidx += unpack_double(mrb, sptr, srclen - srcidx, result, flags);
+        break;
+#endif
+
+      /* UTF8 format - uses (mrb, sptr, len, result, flags) signature */
+      case PACK_DIR_UTF8:
+        srcidx += unpack_utf8(mrb, sptr, srclen - srcidx, result, flags);
+        break;
+
+      default:
+        mrb_raise(mrb, E_RUNTIME_ERROR, "mruby-pack's bug");
+      }
+      if (count > 0) {
+        count--;
+      }
+    }
+  }
+  if (single) {
+  single_return:
+    if (RARRAY_LEN(result) > 0) {
+      return RARRAY_PTR(result)[0];
+    }
+    return mrb_nil_value();
+  }
+  return result;
+}
+
+/*
+ * call-seq:
+ *   string.unpack(template) -> array
+ *
+ * Unpacks the contents of string according to the template string,
+ * returning an array of values. Template uses the same format as
+ * Array#pack. See Array#pack for template string format.
+ *
+ *   "\x01\x02\x03".unpack("CCC")     #=> [1, 2, 3]
+ *   "\x01\x00\x02\x00".unpack("S*")  #=> [1, 2] (little endian)
+ *   "hello     ".unpack("A10")       #=> ["hello"]
+ */
+static mrb_value
+mrb_pack_unpack(mrb_state *mrb, mrb_value str)
+{
+  return pack_unpack(mrb, str, FALSE);
+}
+
+/*
+ * call-seq:
+ *   string.unpack1(template) -> object
+ *
+ * Unpacks the first value from string according to the template string.
+ * This is equivalent to string.unpack(template)[0] but more efficient
+ * when only the first value is needed.
+ *
+ *   "\x01\x02\x03".unpack1("C")      #=> 1
+ *   "\x01\x00\x02\x00".unpack1("S")  #=> 1 (little endian)
+ *   "hello     ".unpack1("A10")      #=> "hello"
+ */
+static mrb_value
+mrb_pack_unpack1(mrb_state *mrb, mrb_value str)
+{
+  return pack_unpack(mrb, str, TRUE);
+}
+
+void
+mrb_mruby_pack_gem_init(mrb_state *mrb)
+{
+  mrb_define_method_id(mrb, mrb->array_class, MRB_SYM(pack), mrb_pack_pack, MRB_ARGS_REQ(1));
+  mrb_define_method_id(mrb, mrb->string_class, MRB_SYM(unpack), mrb_pack_unpack, MRB_ARGS_REQ(1));
+  mrb_define_method_id(mrb, mrb->string_class, MRB_SYM(unpack1), mrb_pack_unpack1, MRB_ARGS_REQ(1));
+}
+
+void
+mrb_mruby_pack_gem_final(mrb_state *mrb)
+{
+}
+
+/* ======== mruby-pack: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+// #include <mruby.h> - in amalgam header
+void mrb_mruby_pack_gem_init(mrb_state *mrb);
+void mrb_mruby_pack_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_pack_gem_init(mrb_state *mrb) {
+  mrb_mruby_pack_gem_init(mrb);
+}
+
+void GENERATED_TMP_mrb_mruby_pack_gem_final(mrb_state *mrb) {
+  mrb_mruby_pack_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-pack to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
+/* ======== mruby-metaprog: src/metaprog.c ======== */
+// #include <mruby.h> - in amalgam header
+// #include <mruby/array.h> - in amalgam header
+// #include <mruby/hash.h> - in amalgam header
+// #include <mruby/variable.h> - in amalgam header
+// #include <mruby/proc.h> - in amalgam header
+// #include <mruby/class.h> - in amalgam header
+// #include <mruby/string.h> - in amalgam header
+// #include <mruby/internal.h> - in amalgam header
+// #include <mruby/khash.h> - in amalgam header
+
+#define MT_PROTECTED MRB_METHOD_PROTECTED_FL
+#define MT_NOPRIV (MRB_METHOD_PRIVATE_FL|MT_PROTECTED)
+
+static mrb_value
+mrb_f_nil(mrb_state *mrb, mrb_value cv)
+{
+  return mrb_nil_value();
+}
+
+/* 15.3.1.3.20 */
+/*
+ *  call-seq:
+ *     obj.instance_variable_defined?(symbol)    -> true or false
+ *
+ *  Returns `true` if the given instance variable is
+ *  defined in *obj*.
+ *
+ *     class Fred
+ *       def initialize(p1, p2)
+ *         @a, @b = p1, p2
+ *       end
+ *     end
+ *     fred = Fred.new('cat', 99)
+ *     fred.instance_variable_defined?(:@a)    #=> true
+ *     fred.instance_variable_defined?("@b")   #=> true
+ *     fred.instance_variable_defined?("@c")   #=> false
+ */
+static mrb_value
+mrb_obj_ivar_defined(mrb_state *mrb, mrb_value self)
+{
+  mrb_sym sym;
+
+  mrb_get_args(mrb, "n", &sym);
+  mrb_iv_name_sym_check(mrb, sym);
+  return mrb_bool_value(mrb_iv_defined(mrb, self, sym));
+}
+
+/* 15.3.1.3.21 */
+/*
+ *  call-seq:
+ *     obj.instance_variable_get(symbol)    -> obj
+ *
+ *  Returns the value of the given instance variable, or nil if the
+ *  instance variable is not set. The `@` part of the
+ *  variable name should be included for regular instance
+ *  variables. Throws a `NameError` exception if the
+ *  supplied symbol is not valid as an instance variable name.
+ *
+ *     class Fred
+ *       def initialize(p1, p2)
+ *         @a, @b = p1, p2
+ *       end
+ *     end
+ *     fred = Fred.new('cat', 99)
+ *     fred.instance_variable_get(:@a)    #=> "cat"
+ *     fred.instance_variable_get("@b")   #=> 99
+ */
+static mrb_value
+mrb_obj_ivar_get(mrb_state *mrb, mrb_value self)
+{
+  mrb_sym iv_name;
+
+  mrb_get_args(mrb, "n", &iv_name);
+  mrb_iv_name_sym_check(mrb, iv_name);
+  return mrb_iv_get(mrb, self, iv_name);
+}
+
+/* 15.3.1.3.22 */
+/*
+ *  call-seq:
+ *     obj.instance_variable_set(symbol, obj)    -> obj
+ *
+ *  Sets the instance variable names by *symbol* to
+ *  *object*, thereby frustrating the efforts of the class's
+ *  author to attempt to provide proper encapsulation. The variable
+ *  did not have to exist prior to this call.
+ *
+ *     class Fred
+ *       def initialize(p1, p2)
+ *         @a, @b = p1, p2
+ *       end
+ *     end
+ *     fred = Fred.new('cat', 99)
+ *     fred.instance_variable_set(:@a, 'dog')   #=> "dog"
+ *     fred.instance_variable_set(:@c, 'cat')   #=> "cat"
+ *     fred.inspect                             #=> "#<Fred:0x401b3da8 @a=\"dog\", @b=99, @c=\"cat\">"
+ */
+static mrb_value
+mrb_obj_ivar_set(mrb_state *mrb, mrb_value self)
+{
+  mrb_sym iv_name;
+  mrb_value val;
+
+  mrb_get_args(mrb, "no", &iv_name, &val);
+  mrb_iv_name_sym_check(mrb, iv_name);
+  mrb_iv_set(mrb, self, iv_name, val);
+  return val;
+}
+
+/* 15.3.1.2.7 */
+/* 15.3.1.3.28 */
+/*
+ *  call-seq:
+ *     local_variables   -> array
+ *
+ *  Returns the names of local variables in the current scope.
+ *
+ *  [mruby limitation]
+ *  If variable symbol information was stripped out from
+ *  compiled binary files using `mruby-strip -l`, this
+ *  method always returns an empty array.
+ */
+static mrb_value
+mrb_local_variables(mrb_state *mrb, mrb_value self)
+{
+  return mrb_proc_local_variables(mrb, mrb->c->ci[-1].proc);
+}
+
+KHASH_DECLARE(st, mrb_sym, char, TRUE)
+KHASH_DEFINE(st, mrb_sym, char, TRUE, kh_int_hash_func, kh_int_hash_equal)
+
+struct mt_set {
+  unsigned int visibility;
+  khash_t(st) *set;
+};
+
+#define vicheck(flags, visi) (((visi)==MT_NOPRIV) ? (((flags)&MRB_METHOD_VISIBILITY_MASK)!=MRB_METHOD_PRIVATE_FL) : (((flags)&MRB_METHOD_VISIBILITY_MASK)==(visi)))
+
+static int
+method_entry_i(mrb_state *mrb, mrb_sym mid, mrb_method_t m, void *p)
+{
+  struct mt_set *s = (struct mt_set*)p;
+
+  if (vicheck(m.flags, s->visibility) && kh_get(st, mrb, s->set, mid) == kh_end(s->set)) {
+    khint_t k = kh_put(st, mrb, s->set, mid);
+    kh_val(st, s->set, k) = !MRB_METHOD_UNDEF_P(m);
+  }
+  return 0;
+}
+
+static void
+method_entry_loop(mrb_state *mrb, struct RClass *klass, khash_t(st) *set, unsigned int visibility)
+{
+  struct mt_set s = {visibility, set};
+
+  mrb_mt_foreach(mrb, klass, method_entry_i, (void*)&s);
+}
+
+static mrb_value
+mrb_class_instance_method_list(mrb_state *mrb, mrb_bool recur, struct RClass *klass, unsigned int flags)
+{
+  mrb_value ary;
+  khash_t(st) *set = kh_init(st, mrb);
+
+  if (!recur) {
+    if (klass->flags & MRB_FL_CLASS_IS_PREPENDED) {
+      MRB_CLASS_ORIGIN(klass);
+    }
+    method_entry_loop(mrb, klass, set, flags);
+  }
+  else {
+    struct RClass *oldklass = NULL;
+
+    while (klass && (klass != oldklass)) {
+      method_entry_loop(mrb, klass, set, flags);
+      oldklass = klass;
+      klass = klass->super;
+    }
+  }
+
+  ary = mrb_ary_new_capa(mrb, kh_size(set));
+  KHASH_FOREACH(st, set, k) {
+    if (kh_val(st, set, k)) {
+      mrb_ary_push(mrb, ary, mrb_symbol_value(kh_key(st, set, k)));
+    }
+  }
+  kh_destroy(st, mrb, set);
+
+  return ary;
+}
+
+static mrb_value
+mrb_obj_methods(mrb_state *mrb, mrb_value obj, unsigned int flags)
+{
+  mrb_bool regular = TRUE;
+  mrb_get_args(mrb, "|b", &regular);
+
+  return mrb_class_instance_method_list(mrb, regular, mrb_class(mrb, obj) , flags);
+}
+
+/* 15.3.1.3.31 */
+/*
+ *  call-seq:
+ *     obj.methods(regular=true)    -> array
+ *
+ *  Returns a list of the names of public and protected methods of
+ *  `obj`. This will include all the methods accessible in
+ *  `obj`'s ancestors.
+ *  If the optional parameter is `false`, it
+ *  returns an array of `obj`'s public and protected singleton methods,
+ *  the array will not include methods in modules included in `obj`.
+ *
+ *     class Klass
+ *       def kMethod()
+ *       end
+ *     end
+ *     k = Klass.new
+ *     k.methods[0..9]    #=> [:kMethod, :respond_to?, :nil?, :is_a?,
+ *                        #    :class, :instance_variable_set,
+ *                        #    :methods, :extend, :__send__, :instance_eval]
+ *     k.methods.length   #=> 42
+ */
+static mrb_value
+mrb_obj_methods_m(mrb_state *mrb, mrb_value self)
+{
+  return mrb_obj_methods(mrb, self, MT_NOPRIV);
+}
+
+/* 15.3.1.3.36 */
+/*
+ *  call-seq:
+ *     obj.private_methods(all=true)   -> array
+ *
+ *  Returns the list of private methods accessible to *obj*. If
+ *  the *all* parameter is set to `false`, only those methods
+ *  in the receiver will be listed.
+ */
+static mrb_value
+mrb_obj_private_methods(mrb_state *mrb, mrb_value self)
+{
+  return mrb_obj_methods(mrb, self, MRB_METHOD_PRIVATE_FL);
+}
+
+/* 15.3.1.3.37 */
+/*
+ *  call-seq:
+ *     obj.protected_methods(all=true)   -> array
+ *
+ *  Returns the list of protected methods accessible to *obj*. If
+ *  the *all* parameter is set to `false`, only those methods
+ *  in the receiver will be listed.
+ */
+static mrb_value
+mrb_obj_protected_methods(mrb_state *mrb, mrb_value self)
+{
+  return mrb_obj_methods(mrb, self, MT_PROTECTED);
+}
+
+/* 15.3.1.3.38 */
+/*
+ *  call-seq:
+ *     obj.public_methods(all=true)   -> array
+ *
+ *  Returns the list of public methods accessible to *obj*. If
+ *  the *all* parameter is set to `false`, only those methods
+ *  in the receiver will be listed.
+ */
+static mrb_value
+mrb_obj_public_methods(mrb_state *mrb, mrb_value self)
+{
+  return mrb_obj_methods(mrb, self, MRB_MT_PUBLIC);
+}
+
+static mrb_value
+mrb_obj_singleton_methods(mrb_state *mrb, mrb_bool recur, mrb_value obj)
+{
+  mrb_value ary;
+  struct RClass *klass;
+  khash_t(st) *set = kh_init(st, mrb);
+
+  klass = mrb_class(mrb, obj);
+
+  if (klass && (klass->tt == MRB_TT_SCLASS)) {
+      method_entry_loop(mrb, klass, set, MRB_MT_PUBLIC);
+      klass = klass->super;
+  }
+  if (recur) {
+      while (klass && ((klass->tt == MRB_TT_SCLASS) || (klass->tt == MRB_TT_ICLASS))) {
+        method_entry_loop(mrb, klass, set, MRB_MT_PUBLIC);
+        klass = klass->super;
+      }
+  }
+
+  ary = mrb_ary_new(mrb);
+  KHASH_FOREACH(st, set, k) {
+    mrb_ary_push(mrb, ary, mrb_symbol_value(kh_key(st, set, k)));
+  }
+  kh_destroy(st, mrb, set);
+
+  return ary;
+}
+
+/* 15.3.1.3.45 */
+/*
+ *  call-seq:
+ *     obj.singleton_methods(all=true)    -> array
+ *
+ *  Returns an array of the names of singleton methods for *obj*.
+ *  If the optional *all* parameter is true, the list will include
+ *  methods in modules included in *obj*.
+ *  Only public and protected singleton methods are returned.
+ *
+ *     module Other
+ *       def three() end
+ *     end
+ *
+ *     class Single
+ *       def Single.four() end
+ *     end
+ *
+ *     a = Single.new
+ *
+ *     def a.one()
+ *     end
+ *
+ *     class << a
+ *       include Other
+ *       def two()
+ *       end
+ *     end
+ *
+ *     Single.singleton_methods    #=> [:four]
+ *     a.singleton_methods(false)  #=> [:two, :one]
+ *     a.singleton_methods         #=> [:two, :one, :three]
+ */
+static mrb_value
+mrb_obj_singleton_methods_m(mrb_state *mrb, mrb_value self)
+{
+  mrb_bool recur = TRUE;
+  mrb_get_args(mrb, "|b", &recur);
+  return mrb_obj_singleton_methods(mrb, recur, self);
+}
+
+mrb_value mrb_mod_define_method_m(mrb_state *mrb, struct RClass *c);
+
+static mrb_value
+mod_define_singleton_method(mrb_state *mrb, mrb_value self)
+{
+  return mrb_mod_define_method_m(mrb, mrb_class_ptr(mrb_singleton_class(mrb, self)));
+}
+
+static mrb_bool
+cv_name_p(mrb_state *mrb, const char *name, mrb_int len)
+{
+  return len > 2 && name[0] == '@' && name[1] == '@' &&
+         !ISDIGIT(name[2]) && mrb_ident_p(name+2, len-2);
+}
+
+static void
+check_cv_name_sym(mrb_state *mrb, mrb_sym id)
+{
+  mrb_int len;
+  const char *name = mrb_sym_name_len(mrb, id, &len);
+  if (!cv_name_p(mrb, name, len)) {
+    mrb_name_error(mrb, id, "'%n' is not allowed as a class variable name", id);
+  }
+}
+
+/* 15.2.2.4.39 */
+/*
+ *  call-seq:
+ *     remove_class_variable(sym)    -> obj
+ *
+ *  Removes the definition of the *sym*, returning that
+ *  constant's value.
+ *
+ *     class Dummy
+ *       @@var = 99
+ *       puts @@var
+ *       p class_variables
+ *       remove_class_variable(:@@var)
+ *       p class_variables
+ *     end
+ *
+ *  <em>produces:</em>
+ *
+ *     99
+ *     [:@@var]
+ *     []
+ */
+
+static mrb_value
+mrb_mod_remove_cvar(mrb_state *mrb, mrb_value mod)
+{
+  mrb_value val;
+  mrb_sym id;
+
+  mrb_get_args(mrb, "n", &id);
+  check_cv_name_sym(mrb, id);
+
+  val = mrb_iv_remove(mrb, mod, id);
+  if (!mrb_undef_p(val)) return val;
+
+  if (mrb_cv_defined(mrb, mod, id)) {
+    mrb_name_error(mrb, id, "cannot remove %n for %v", id, mod);
+  }
+
+  mrb_name_error(mrb, id, "class variable %n not defined for %v", id, mod);
+
+ /* not reached */
+ return mrb_nil_value();
+}
+
+/* 15.2.2.4.16 */
+/*
+ *  call-seq:
+ *     obj.class_variable_defined?(symbol)    -> true or false
+ *
+ *  Returns `true` if the given class variable is defined
+ *  in *obj*.
+ *
+ *     class Fred
+ *       @@foo = 99
+ *     end
+ *     Fred.class_variable_defined?(:@@foo)    #=> true
+ *     Fred.class_variable_defined?(:@@bar)    #=> false
+ */
+
+static mrb_value
+mrb_mod_cvar_defined(mrb_state *mrb, mrb_value mod)
+{
+  mrb_sym id;
+
+  mrb_get_args(mrb, "n", &id);
+  check_cv_name_sym(mrb, id);
+  return mrb_bool_value(mrb_cv_defined(mrb, mod, id));
+}
+
+/* 15.2.2.4.17 */
+/*
+ *  call-seq:
+ *     mod.class_variable_get(symbol)    -> obj
+ *
+ *  Returns the value of the given class variable (or throws a
+ *  `NameError` exception). The `@@` part of the
+ *  variable name should be included for regular class variables
+ *
+ *     class Fred
+ *       @@foo = 99
+ *     end
+ *     Fred.class_variable_get(:@@foo)     #=> 99
+ */
+
+static mrb_value
+mrb_mod_cvar_get(mrb_state *mrb, mrb_value mod)
+{
+  mrb_sym id;
+
+  mrb_get_args(mrb, "n", &id);
+  check_cv_name_sym(mrb, id);
+  return mrb_cv_get(mrb, mod, id);
+}
+
+/* 15.2.2.4.18 */
+/*
+ *  call-seq:
+ *     obj.class_variable_set(symbol, obj)    -> obj
+ *
+ *  Sets the class variable names by *symbol* to
+ *  *object*.
+ *
+ *     class Fred
+ *       @@foo = 99
+ *       def foo
+ *         @@foo
+ *       end
+ *     end
+ *     Fred.class_variable_set(:@@foo, 101)     #=> 101
+ *     Fred.new.foo                             #=> 101
+ */
+
+static mrb_value
+mrb_mod_cvar_set(mrb_state *mrb, mrb_value mod)
+{
+  mrb_value value;
+  mrb_sym id;
+
+  mrb_get_args(mrb, "no", &id, &value);
+  check_cv_name_sym(mrb, id);
+  mrb_cv_set(mrb, mod, id, value);
+  return value;
+}
+
+static mrb_value
+mrb_mod_included_modules(mrb_state *mrb, mrb_value self)
+{
+  mrb_value result;
+  struct RClass *c = mrb_class_ptr(self);
+  struct RClass *origin = c;
+
+  MRB_CLASS_ORIGIN(origin);
+  result = mrb_ary_new(mrb);
+  while (c) {
+    if (c != origin && c->tt == MRB_TT_ICLASS) {
+      if (c->c->tt == MRB_TT_MODULE) {
+        mrb_ary_push(mrb, result, mrb_obj_value(c->c));
+      }
+    }
+    c = c->super;
+  }
+
+  return result;
+}
+
+static mrb_value
+mod_instance_methods(mrb_state *mrb, mrb_value mod, unsigned int visibility)
+{
+  struct RClass *c = mrb_class_ptr(mod);
+  mrb_bool recur = TRUE;
+  mrb_get_args(mrb, "|b", &recur);
+  return mrb_class_instance_method_list(mrb, recur, c, visibility);
+}
+
+/* 15.2.2.4.33 */
+/*
+ *  call-seq:
+ *     mod.instance_methods(include_super=true)   -> array
+ *
+ *  Returns an array containing the names of the public and protected instance
+ *  methods in the receiver. For a module, these are the public and protected methods;
+ *  for a class, they are the instance (not singleton) methods. With no
+ *  argument, or with an argument that is `false`, the
+ *  instance methods in *mod* are returned, otherwise the methods
+ *  in *mod* and *mod*'s superclasses are returned.
+ *
+ *     module A
+ *       def method1()  end
+ *     end
+ *     class B
+ *       def method2()  end
+ *     end
+ *     class C < B
+ *       def method3()  end
+ *     end
+ *
+ *     A.instance_methods                #=> [:method1]
+ *     B.instance_methods(false)         #=> [:method2]
+ *     C.instance_methods(false)         #=> [:method3]
+ *     C.instance_methods(true).length   #=> 43
+ */
+
+static mrb_value
+mrb_mod_instance_methods(mrb_state *mrb, mrb_value mod)
+{
+  return mod_instance_methods(mrb, mod, MT_NOPRIV);
+}
+
+static mrb_value
+mrb_mod_public_instance_methods(mrb_state *mrb, mrb_value mod)
+{
+  return mod_instance_methods(mrb, mod, MRB_MT_PUBLIC);
+}
+
+static mrb_value
+mrb_mod_private_instance_methods(mrb_state *mrb, mrb_value mod)
+{
+  return mod_instance_methods(mrb, mod, MRB_METHOD_PRIVATE_FL);
+}
+
+static mrb_value
+mrb_mod_protected_instance_methods(mrb_state *mrb, mrb_value mod)
+{
+  return mod_instance_methods(mrb, mod, MT_PROTECTED);
+}
+
+static int
+undefined_method_i(mrb_state *mrb, mrb_sym mid, mrb_method_t m, void *p)
+{
+  mrb_value ary = *(mrb_value*)p;
+
+  if (MRB_METHOD_UNDEF_P(m)) {
+    mrb_ary_push(mrb, ary, mrb_symbol_value(mid));
+  }
+  return 0;
+}
+
+/*
+ *  call-seq:
+ *     mod.undefined_methods()   -> array
+ *
+ *  Returns an array containing the names of the undefined methods of the module/class.
+ */
+static mrb_value
+mrb_mod_undefined_methods(mrb_state *mrb, mrb_value mod)
+{
+  struct RClass *m = mrb_class_ptr(mod);
+  mrb_get_args(mrb, "");        /* no argument */
+
+  mrb_value ary = mrb_ary_new(mrb);
+
+  if (m->flags & MRB_FL_CLASS_IS_PREPENDED) {
+    MRB_CLASS_ORIGIN(m);
+  }
+  mrb_mt_foreach(mrb, m, undefined_method_i, (void*)&ary);
+
+  return ary;
+}
+
+/* 15.2.2.4.41 */
+/*
+ *  call-seq:
+ *     remove_method(symbol)   -> self
+ *
+ *  Removes the method identified by _symbol_ from the current
+ *  class. For an example, see `Module.undef_method`.
+ */
+
+static mrb_value
+mrb_mod_remove_method(mrb_state *mrb, mrb_value mod)
+{
+  mrb_int argc;
+  const mrb_value *argv;
+  struct RClass *c = mrb_class_ptr(mod);
+
+  mrb_get_args(mrb, "*", &argv, &argc);
+  mrb_check_frozen(mrb, c);
+  int ai = mrb_gc_arena_save(mrb);
+  while (argc--) {
+    mrb_remove_method(mrb, c, mrb_obj_to_sym(mrb, *argv));
+    mrb_gc_arena_restore(mrb, ai);
+    argv++;
+  }
+  return mod;
+}
+
+static mrb_value
+mrb_mod_s_constants(mrb_state *mrb, mrb_value mod)
+{
+  if (mrb_get_argc(mrb) > 0 || mrb_class_ptr(mod) != mrb->module_class) {
+    return mrb_mod_constants(mrb, mod);
+  }
+
+  const struct RProc *proc = mrb->c->ci[-1].proc;
+  struct RClass *c = MRB_PROC_TARGET_CLASS(proc);
+  mrb_value ary = mrb_ary_new(mrb);
+
+  if (!c) c = mrb->object_class;
+  mrb_mod_const_at(mrb, c, ary);
+  proc = proc->upper;
+  while (proc) {
+    struct RClass *c2 = MRB_PROC_TARGET_CLASS(proc);
+    if (!c2) c2 = mrb->object_class;
+    mrb_mod_const_at(mrb, c2, ary);
+    proc = proc->upper;
+  }
+  while (c) {
+    mrb_mod_const_at(mrb, c, ary);
+    c = c->super;
+    if (c == mrb->object_class) break;
+  }
+  return ary;
+}
+
+static mrb_value
+mrb_mod_s_nesting(mrb_state *mrb, mrb_value mod)
+{
+  const struct RProc *proc;
+  mrb_value ary;
+  struct RClass *c = NULL;
+
+  ary = mrb_ary_new(mrb);
+  proc = mrb->c->ci[-1].proc;   /* callee proc */
+  while (proc && !MRB_PROC_CFUNC_P(proc)) {
+    if (MRB_PROC_SCOPE_P(proc)) {
+      struct RClass *c2 = MRB_PROC_TARGET_CLASS(proc);
+
+      if (c2 != c) {
+        c = c2;
+        mrb_ary_push(mrb, ary, mrb_obj_value(c));
+      }
+    }
+    proc = proc->upper;
+  }
+  return ary;
+}
+
+/* ---------------------------*/
+static const mrb_mt_entry metaprog_krn_rom_entries[] = {
+  MRB_MT_ENTRY(mrb_f_global_variables, MRB_SYM(global_variables),                        MRB_ARGS_NONE() | MRB_MT_PRIVATE),  /* 15.3.1.3.14 (15.3.1.2.4) */
+  MRB_MT_ENTRY(mrb_local_variables, MRB_SYM(local_variables),                         MRB_ARGS_NONE() | MRB_MT_PRIVATE),  /* 15.3.1.3.28 (15.3.1.2.7) */
+  MRB_MT_ENTRY(mrb_singleton_class,       MRB_SYM(singleton_class),          MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(mrb_obj_ivar_defined,      MRB_SYM_Q(instance_variable_defined), MRB_ARGS_REQ(1)),  /* 15.3.1.3.20 */
+  MRB_MT_ENTRY(mrb_obj_ivar_get,          MRB_SYM(instance_variable_get), MRB_ARGS_REQ(1)),  /* 15.3.1.3.21 */
+  MRB_MT_ENTRY(mrb_obj_ivar_set,          MRB_SYM(instance_variable_set), MRB_ARGS_REQ(2)),  /* 15.3.1.3.22 */
+  MRB_MT_ENTRY(mrb_obj_instance_variables, MRB_SYM(instance_variables),      MRB_ARGS_NONE()),  /* 15.3.1.3.23 */
+  MRB_MT_ENTRY(mrb_obj_methods_m,         MRB_SYM(methods),       MRB_ARGS_OPT(1)),  /* 15.3.1.3.31 */
+  MRB_MT_ENTRY(mrb_obj_private_methods,   MRB_SYM(private_methods), MRB_ARGS_OPT(1)),  /* 15.3.1.3.36 */
+  MRB_MT_ENTRY(mrb_obj_protected_methods, MRB_SYM(protected_methods), MRB_ARGS_OPT(1)),  /* 15.3.1.3.37 */
+  MRB_MT_ENTRY(mrb_obj_public_methods,    MRB_SYM(public_methods), MRB_ARGS_OPT(1)),  /* 15.3.1.3.38 */
+  MRB_MT_ENTRY(mrb_obj_singleton_methods_m, MRB_SYM(singleton_methods), MRB_ARGS_OPT(1)),  /* 15.3.1.3.45 */
+  MRB_MT_ENTRY(mod_define_singleton_method, MRB_SYM(define_singleton_method), MRB_ARGS_REQ(1)|MRB_ARGS_BLOCK()),
+  MRB_MT_ENTRY(mrb_f_send,               MRB_SYM(send), MRB_ARGS_REQ(1)|MRB_ARGS_REST()|MRB_ARGS_BLOCK()),  /* 15.3.1.3.44 */
+  MRB_MT_ENTRY(mrb_f_public_send,        MRB_SYM(public_send), MRB_ARGS_REQ(1)|MRB_ARGS_REST()|MRB_ARGS_BLOCK()),
+};
+
+static const mrb_mt_entry metaprog_mod_rom_entries[] = {
+  MRB_MT_ENTRY(mrb_mod_class_variables,          MRB_SYM(class_variables), MRB_ARGS_OPT(1)),  /* 15.2.2.4.19 */
+  MRB_MT_ENTRY(mrb_mod_remove_cvar,              MRB_SYM(remove_class_variable), MRB_ARGS_REQ(1)),  /* 15.2.2.4.39 */
+  MRB_MT_ENTRY(mrb_mod_cvar_defined,             MRB_SYM_Q(class_variable_defined), MRB_ARGS_REQ(1)),  /* 15.2.2.4.16 */
+  MRB_MT_ENTRY(mrb_mod_cvar_get,                 MRB_SYM(class_variable_get), MRB_ARGS_REQ(1)),  /* 15.2.2.4.17 */
+  MRB_MT_ENTRY(mrb_mod_cvar_set,                 MRB_SYM(class_variable_set), MRB_ARGS_REQ(2)),  /* 15.2.2.4.18 */
+  MRB_MT_ENTRY(mrb_mod_included_modules,         MRB_SYM(included_modules),         MRB_ARGS_NONE()),  /* 15.2.2.4.30 */
+  MRB_MT_ENTRY(mrb_mod_instance_methods,         MRB_SYM(instance_methods), MRB_ARGS_ANY()),  /* 15.2.2.4.33 */
+  MRB_MT_ENTRY(mrb_mod_public_instance_methods,  MRB_SYM(public_instance_methods), MRB_ARGS_OPT(1)),
+  MRB_MT_ENTRY(mrb_mod_private_instance_methods, MRB_SYM(private_instance_methods), MRB_ARGS_OPT(1)),
+  MRB_MT_ENTRY(mrb_mod_protected_instance_methods, MRB_SYM(protected_instance_methods), MRB_ARGS_OPT(1)),
+  MRB_MT_ENTRY(mrb_mod_undefined_methods,        MRB_SYM(undefined_instance_methods), MRB_ARGS_NONE()),
+  MRB_MT_ENTRY(mrb_mod_remove_method,            MRB_SYM(remove_method),  MRB_ARGS_ANY()),  /* 15.2.2.4.41 */
+  MRB_MT_ENTRY(mrb_f_nil,                        MRB_SYM(method_removed), MRB_ARGS_REQ(1)),
+  MRB_MT_ENTRY(mrb_mod_constants,                MRB_SYM(constants),     MRB_ARGS_OPT(1)),  /* 15.2.2.4.24 */
+};
+
+void
+mrb_mruby_metaprog_gem_init(mrb_state* mrb)
+{
+  struct RClass *krn = mrb->kernel_module;
+  struct RClass *mod = mrb->module_class;
+
+  MRB_MT_INIT_ROM(mrb, krn, metaprog_krn_rom_entries);
+  MRB_MT_INIT_ROM(mrb, mod, metaprog_mod_rom_entries);
+  mrb_define_class_method_id(mrb, mod, MRB_SYM(constants), mrb_mod_s_constants, MRB_ARGS_ANY()); /* 15.2.2.3.1 */
+  mrb_define_class_method_id(mrb, mod, MRB_SYM(nesting), mrb_mod_s_nesting, MRB_ARGS_NONE()); /* 15.2.2.3.2 */
+}
+
+void
+mrb_mruby_metaprog_gem_final(mrb_state* mrb)
+{
+}
+
+/* ======== mruby-metaprog: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+// #include <mruby.h> - in amalgam header
+void mrb_mruby_metaprog_gem_init(mrb_state *mrb);
+void mrb_mruby_metaprog_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_metaprog_gem_init(mrb_state *mrb) {
+  mrb_mruby_metaprog_gem_init(mrb);
+}
+
+void GENERATED_TMP_mrb_mruby_metaprog_gem_final(mrb_state *mrb) {
+  mrb_mruby_metaprog_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-metaprog to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
 /* ======== gem_init.c ======== */
 /*
  * This file contains a list of all
@@ -89556,6 +94992,14 @@ void GENERATED_TMP_mrb_mruby_rational_gem_init(mrb_state*);
 void GENERATED_TMP_mrb_mruby_rational_gem_final(mrb_state*);
 void GENERATED_TMP_mrb_mruby_complex_gem_init(mrb_state*);
 void GENERATED_TMP_mrb_mruby_complex_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_sprintf_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_sprintf_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_struct_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_struct_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_pack_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_pack_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_metaprog_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_metaprog_gem_final(mrb_state*);
 
 static const struct {
   void (*init)(mrb_state*);
@@ -89584,6 +95028,10 @@ static const struct {
   { GENERATED_TMP_mrb_mruby_math_gem_init, GENERATED_TMP_mrb_mruby_math_gem_final },
   { GENERATED_TMP_mrb_mruby_rational_gem_init, GENERATED_TMP_mrb_mruby_rational_gem_final },
   { GENERATED_TMP_mrb_mruby_complex_gem_init, GENERATED_TMP_mrb_mruby_complex_gem_final },
+  { GENERATED_TMP_mrb_mruby_sprintf_gem_init, GENERATED_TMP_mrb_mruby_sprintf_gem_final },
+  { GENERATED_TMP_mrb_mruby_struct_gem_init, GENERATED_TMP_mrb_mruby_struct_gem_final },
+  { GENERATED_TMP_mrb_mruby_pack_gem_init, GENERATED_TMP_mrb_mruby_pack_gem_final },
+  { GENERATED_TMP_mrb_mruby_metaprog_gem_init, GENERATED_TMP_mrb_mruby_metaprog_gem_final },
 };
 
 #define NUM_GEMS ((int)(sizeof(gem_funcs) / sizeof(gem_funcs[0])))

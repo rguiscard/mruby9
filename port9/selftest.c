@@ -213,6 +213,63 @@ main(void)
 	check(mrb, "hash.default", "h = Hash.new(0); h[:a] += 1; h[:a]",	"1");
 	check(mrb, "set.ops",	"(Set[1,2] | Set[2,3]).to_a.sort",		"[1, 2, 3]");
 
+	section("phase 1 gems: sprintf, struct, pack, metaprog");
+	check(mrb, "sprintf.int",
+		"[sprintf(\"%d|%s|%x|%X|%o|%#x|%#o\", 42, \"ok\", 255, 255, 8, 255, 8)]",
+		"[\"42|ok|ff|FF|10|0xff|010\"]");
+	check(mrb, "sprintf.float",
+		"[sprintf(\"%.2f|%05.2f|%.2e|%g\", 3.14159, 3.14159, 1234.5678, 0.5)]",
+		"[\"3.14|03.14|1.23e+03|0.5\"]");
+	check(mrb, "sprintf.width",
+		"[sprintf(\"%*d|%-*d|%.3s|%c%c|%%\", 5, 42, 5, 42, \"abcdef\", 72, 105)]",
+		"[\"   42|42   |abc|Hi|%\"]");
+	check(mrb, "sprintf.percent",
+		"[\"%s-%d\" % [\"a\", 1], \"%b\" % 5, \"%{a}/%{b}\" % {a: 1, b: 2}]",
+		"[\"a-1\", \"101\", \"1/2\"]");
+	check(mrb, "sprintf.p",	"[sprintf(\"%p\", [1, 2])]",		"[\"[1, 2]\"]");
+
+	check(mrb, "struct.basic",
+		"S1 = Struct.new(:a, :b); s = S1.new(1, 2); [s.a, s.b, s.to_a, s.members]",
+		"[1, 2, [1, 2], [:a, :b]]");
+	check(mrb, "struct.eq",
+		"S2 = Struct.new(:a, :b); [S2.new(1,2) == S2.new(1,2), S2.new(1,2) == S2.new(1,3)]",
+		"[true, false]");
+	check(mrb, "struct.set",
+		"S3 = Struct.new(:a); s = S3.new(1); s.a = 5; [s.a, s.to_h[:a]]",
+		"[5, 5]");
+	check(mrb, "struct.sub",
+		"Pt = Struct.new(:x) { def dbl; x * 2; end }; Pt.new(21).dbl",
+		"42");
+
+	check(mrb, "pack.bytes",
+		"[[1,2,3].pack(\"C*\").bytes, [0x01020304].pack(\"N\").bytes,"
+		" [0x01020304].pack(\"V\").bytes]",
+		"[[1, 2, 3], [1, 2, 3, 4], [4, 3, 2, 1]]");
+	check(mrb, "pack.unpack",
+		"[\"\\x01\\x02\".unpack(\"C2\"), [255].pack(\"C\").unpack1(\"c\"),"
+		" [0x01020304].pack(\"N\").unpack1(\"N\")]",
+		"[[1, 2], -1, 16909060]");
+	check(mrb, "pack.float",
+		"[[1.5].pack(\"f\").unpack1(\"f\"), [1.5].pack(\"d\").unpack1(\"d\")]",
+		"[1.5, 1.5]");
+	check(mrb, "pack.str",
+		"[[\"abc\"].pack(\"a5\").bytes, [65].pack(\"U\")]",
+		"[[97, 98, 99, 0, 0], \"A\"]");
+
+	check(mrb, "metaprog.const",
+		"[Object.const_get(:String) == String, (Object.const_set(:Zz9, 5); Zz9)]",
+		"[true, 5]");
+	check(mrb, "metaprog.define",
+		"k = Class.new { define_method(:v) { 42 } }; k.new.v",
+		"42");
+	check(mrb, "metaprog.ivar",
+		"o = Object.new; o.instance_variable_set(:@v, 7);"
+		" [o.instance_variable_get(:@v), o.instance_variables]",
+		"[7, [:@v]]");
+	check(mrb, "metaprog.class_eval",
+		"S4 = Class.new; S4.class_eval { def hi; \"hi\"; end }; S4.new.hi",
+		"\"hi\"");
+
 	section("gc");
 	check(mrb, "gc.cycle",	"a = []; 100.times { a = [a, {k: a}] }; GC.start; a.size", "2");
 	check(mrb, "gc.strings", "s = []; 3000.times { |i| s << \"s#{i}\" }; GC.start; s[-1]",
