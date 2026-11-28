@@ -263,3 +263,15 @@ strerror(int n)
 	snprint(buf, sizeof buf, "error %d", n);
 	return buf;
 }
+
+/*
+ * Shared failure path for the port layer's own filesystem wrappers: read the
+ * 9front error string, map it to an errno the Errno module knows, and raise
+ * the matching SystemCallError with `what` (a path or operation) appended.
+ */
+void
+mrb9_sys_fail(mrb_state *mrb, const char *what)
+{
+	mrb9_seterrno();
+	mrb_sys_fail(mrb, what);
+}

@@ -86,13 +86,6 @@ io_fd(mrb_state *mrb, mrb_value self)
 }
 
 static void
-sys_fail(mrb_state *mrb, const char *what)
-{
-	mrb9_seterrno();
-	mrb_sys_fail(mrb, what);
-}
-
-static void
 raise_closed(mrb_state *mrb)
 {
 	mrb_raise(mrb, ioerror_class, "closed stream");
@@ -377,7 +370,7 @@ io_close(mrb_state *mrb, mrb_value self)
 	fd = io_fd(mrb, self);
 	if(fd >= 0){
 		if(close(fd) < 0)
-			sys_fail(mrb, "close");
+			mrb9_sys_fail(mrb, "close");
 		mrb_iv_set(mrb, self, fd_sym(mrb), mrb_fixnum_value(-1));
 	}
 	return mrb_nil_value();
@@ -599,7 +592,11 @@ file_s_stat(mrb_state *mrb, mrb_value cls)
 		mrb9_seterrno();
 		mrb_sys_fail(mrb, p);
 	}
-	st = mrb_obj_new(mrb, stat_class, 0, NULL);
+	/*
+	 * Allocate directly rather than mrb_obj_new(): File::Stat has no
+	 * initialize, so calling it buys nothing and adds a way to fail.
+	 */
+	st = mrb_obj_value(mrb_obj_alloc(mrb, MRB_TT_OBJECT, stat_class));
 	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@size"), mrb_fixnum_value(d->length));
 	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@mode"), mrb_fixnum_value(d->mode));
 	mrb_iv_set(mrb, st, mrb_intern_lit(mrb, "@mtime"), mrb_fixnum_value(d->mtime));
@@ -720,7 +717,14 @@ static const char io_sugar[] =
 "  def self.zero?(path); stat(path).size == 0; end\n"
 "\n"
 "  class Stat\n"
-"    attr_reader :size, :mode, :mtime, :atime, :ino, :dev, :uid, :gid\n"
+"    attr_reader :size, :mode, :ino, :dev, :uid, :gid\n"
+"\n"
+"    # Integer seconds from Dir; wrap in Time when mruby-time is linked.\n"
+"    # Not defined?(Time): mruby's defined? is a stub (codegen_defined emits\n"
+"    # OP_LOADNIL and nothing else), so it is always nil and callers would\n"
+"    # silently get the raw Integer.\n"
+"    def mtime; Object.const_defined?(:Time) ? Time.at(@mtime) : @mtime; end\n"
+"    def atime; Object.const_defined?(:Time) ? Time.at(@atime) : @atime; end\n"
 "\n"
 "    # Plan 9 mode bits (DMDIR et al), not POSIX st_mode -- see PORTING.md 7.5\n"
 "    def file?;      @ftype == \"file\"; end\n"

@@ -9,7 +9,7 @@
  *   Result: [2, 4, 6]
  *
  * Everything else -- loading, parsing, codegen, GC -- is mruby's; this file
- * only calls mrb_open(), the two port initialisers, and mrb_load_string().
+ * only calls mrb_open(), the three port initialisers, and mrb_load_string().
  */
 #include <u.h>
 #include <libc.h>

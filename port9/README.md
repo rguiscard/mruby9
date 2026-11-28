@@ -211,7 +211,7 @@ Design notes:
 
 ```
 mk selftest
-./selftest        # 94 cases, 1 failed (the kencc bug in PORTING.md 4.13)
+./selftest        # 111 cases, 1 failed (the kencc bug in PORTING.md 4.13)
 ```
 
 Self-checking: each case compares `result.inspect` against an expected string,
@@ -229,6 +229,8 @@ Coverage is aimed at the parts the port had to touch:
 | fiber/enumerator/blocks | 13 | VM stack switching, `Enumerator#next`, lazy enumerators, `define_method`, `method_missing`, `&:sym` |
 | gems (phase 1) | 17 | `sprintf`/`format`/`String#%` (incl. `%*d`, `%.3s`, `%{name}`), `Struct` (members, `==`, `to_a`, `to_h`, subclass with a method), `pack`/`unpack` (`C*`, `N`/`V` endianness, `f`/`d`, `a5`, `U`), metaprog (`const_get`/`const_set`, `define_method`, `instance_variable_*`, `class_eval`) |
 | io (`io9.c`) | 13 | `puts`/`print`/`p` with `$stdout` redirected to a real file, `puts` flattening arrays and handling `nil`, `File.write`/`read`/`size`/`exist?`/`file?`/`directory?`/`delete`, `File.open` with a block, the full `open`→`errstr`→`mrb9_seterrno`→`Errno::ENOENT` chain, `IOError` on a closed stream; then `gets` at EOF, `readlines`/`each_line` (including the Enumerator path), `seek`/`pos`/`rewind` with the read buffer, `eof?`, append mode, `each_byte`, and `File::Stat` (`size`, `ftype`, `DMDIR` on a directory, `mtime`) |
+| dir (`mruby-dir`) | 7 | `Dir.entries`, `foreach`, `read` to exhaustion, `open` with a block, `mkdir`/`rmdir`/`exist?` round trip, `pwd`/`chdir` with restore, and `Dir.exist?` false for a regular file — all with `.`/`..` subtracted, because 9front never reports them |
+| time (`time9.c`) | 8 | `sleep` timed in C against `nsec()` (the ms trap), `Time.at`/`Time.utc` field access, `strftime` across format families (`%a %A %b %B %e %j %V %u %w %I %p %F %T %D %s`), `Time#to_s`/`#zone`, `Time` arithmetic and comparison, `Time.now`, and `File.mtime`/`#atime` returning `Time` |
 
 Each snippet runs under `mrb_protect()`, because an unprotected `raise`
 longjmps to `mrb->jmp == NULL` and `exc_throw()` calls `mrb_print_error()` +
@@ -237,12 +239,12 @@ longjmps to `mrb->jmp == NULL` and `exc_throw()` calls `mrb_print_error()` +
 ## Status
 
 Working on 9front/arm64: `hello` prints `Result: [2, 4, 6]` (from Ruby, via the
-port's `puts`) and `mk selftest` passes 93 of 94 — the single failure is the
+port's `puts`) and `mk selftest` passes 110 of 111 — the single failure is the
 kencc bug in `PORTING.md` §4.13, kept on purpose — covering
 `rescue`/`ensure`/`retry`/`throw`, `Set`, `Rational`, `Complex`, mruby-bigint
 boundaries, every `math9.c` fill-in, fibers, enumerators, three GC stress
-loops, the phase-1 gems (`sprintf`, `Struct`, `pack`, `metaprog`), and the
-`io9.c` layer.
+loops, the phase-1 gems (`sprintf`, `Struct`, `pack`, `metaprog`), the
+`io9.c` layer, `Time`/`strftime`, and `Dir` from `mruby-dir`.
 
 The questions that shaped the port are all answered:
 
@@ -260,7 +262,7 @@ The questions that shaped the port are all answered:
 ## Suggested next steps
 
 Done: `mruby.7` compiles, `hello` links and prints `Result: [2, 4, 6]`, and
-`mk selftest` passes 93 of 94 (the one failure is §4.13).
+`mk selftest` passes 110 of 111 (the one failure is §4.13).
 
 See `PORTING.md` §10 for the full list.  In short:
 

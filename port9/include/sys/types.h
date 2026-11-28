@@ -24,4 +24,31 @@ typedef vlong ssize_t;
 typedef vlong off_t;
 #endif
 
+/* POSIX scalar types used by struct stat and mkdir(2) */
+#ifndef _PORT9_MODE_T
+#define _PORT9_MODE_T
+typedef ulong mode_t;
+#endif
+
+#ifndef _PORT9_INO_T
+#define _PORT9_INO_T
+typedef uvlong ino_t;
+#endif
+
+#ifndef _PORT9_DEV_T
+#define _PORT9_DEV_T
+typedef ulong dev_t;
+#endif
+
+#ifndef _PORT9_NLINK_T
+#define _PORT9_NLINK_T
+typedef ulong nlink_t;
+#endif
+
+#ifndef _PORT9_UID_T
+#define _PORT9_UID_T
+typedef ulong uid_t;
+typedef ulong gid_t;
+#endif
+
 #endif

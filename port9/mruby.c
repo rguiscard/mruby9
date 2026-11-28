@@ -316,6 +316,7 @@ static const uint16_t presym_length_table[] = {
   1,	/* a */
   1,	/* b */
   1,	/* c */
+  1,	/* d */
   1,	/* e */
   1,	/* h */
   1,	/* i */
@@ -361,10 +362,12 @@ static const uint16_t presym_length_table[] = {
   2,	/* sv */
   2,	/* tr */
   2,	/* vs */
+  2,	/* wd */
   2,	/* || */
   3,	/* <=> */
   3,	/* === */
   3,	/* DIG */
+  3,	/* Dir */
   3,	/* EIO */
   3,	/* MAX */
   3,	/* MIN */
@@ -418,6 +421,7 @@ static const uint16_t presym_length_table[] = {
   3,	/* pop */
   3,	/* pos */
   3,	/* pow */
+  3,	/* pwd */
   3,	/* quo */
   3,	/* req */
   3,	/* res */
@@ -521,17 +525,22 @@ static const uint16_t presym_length_table[] = {
   4,	/* nsec */
   4,	/* odd? */
   4,	/* one? */
+  4,	/* open */
   4,	/* opts */
   4,	/* pack */
+  4,	/* path */
   4,	/* peek */
   4,	/* plen */
+  4,	/* pos= */
   4,	/* proc */
   4,	/* push */
   4,	/* rand */
+  4,	/* read */
   4,	/* real */
   4,	/* rect */
   4,	/* recv */
   4,	/* rest */
+  4,	/* seek */
   4,	/* send */
   4,	/* sinh */
   4,	/* size */
@@ -542,6 +551,7 @@ static const uint16_t presym_length_table[] = {
   4,	/* succ */
   4,	/* take */
   4,	/* tanh */
+  4,	/* tell */
   4,	/* then */
   4,	/* to_a */
   4,	/* to_c */
@@ -615,6 +625,7 @@ static const uint16_t presym_length_table[] = {
   5,	/* catch */
   5,	/* chain */
   5,	/* chars */
+  5,	/* chdir */
   5,	/* chomp */
   5,	/* chop! */
   5,	/* chunk */
@@ -622,6 +633,7 @@ static const uint16_t presym_length_table[] = {
   5,	/* class */
   5,	/* clear */
   5,	/* clone */
+  5,	/* close */
   5,	/* count */
   5,	/* ctime */
   5,	/* curry */
@@ -639,6 +651,7 @@ static const uint16_t presym_length_table[] = {
   5,	/* found */
   5,	/* frexp */
   5,	/* getgm */
+  5,	/* getwd */
   5,	/* group */
   5,	/* gsub! */
   5,	/* hypot */
@@ -652,6 +665,7 @@ static const uint16_t presym_length_table[] = {
   5,	/* log10 */
   5,	/* log1p */
   5,	/* merge */
+  5,	/* mkdir */
   5,	/* month */
   5,	/* next! */
   5,	/* none? */
@@ -666,6 +680,7 @@ static const uint16_t presym_length_table[] = {
   5,	/* reset */
   5,	/* rfind */
   5,	/* rjust */
+  5,	/* rmdir */
   5,	/* round */
   5,	/* shift */
   5,	/* slice */
@@ -751,6 +766,7 @@ static const uint16_t presym_length_table[] = {
   6,	/* __init */
   6,	/* __uniq */
   6,	/* _alone */
+  6,	/* _chdir */
   6,	/* _klass */
   6,	/* _owner */
   6,	/* alive? */
@@ -758,6 +774,7 @@ static const uint16_t presym_length_table[] = {
   6,	/* caller */
   6,	/* center */
   6,	/* chomp! */
+  6,	/* chroot */
   6,	/* concat */
   6,	/* cover? */
   6,	/* delete */
@@ -770,6 +787,7 @@ static const uint16_t presym_length_table[] = {
   6,	/* enable */
   6,	/* equal? */
   6,	/* except */
+  6,	/* exist? */
   6,	/* extend */
   6,	/* filter */
   6,	/* format */
@@ -820,6 +838,7 @@ static const uint16_t presym_length_table[] = {
   6,	/* to_str */
   6,	/* to_sym */
   6,	/* unbind */
+  6,	/* unlink */
   6,	/* unpack */
   6,	/* upcase */
   6,	/* update */
@@ -858,6 +877,7 @@ static const uint16_t presym_length_table[] = {
   7,	/* ETXTBSY */
   7,	/* EUCLEAN */
   7,	/* EUNATCH */
+  7,	/* IOError */
   7,	/* Integer */
   7,	/* MAX_EXP */
   7,	/* MIN_EXP */
@@ -893,9 +913,11 @@ static const uint16_t presym_length_table[] = {
   7,	/* dropped */
   7,	/* element */
   7,	/* entries */
+  7,	/* exists? */
   7,	/* filter! */
   7,	/* finite? */
   7,	/* flatten */
+  7,	/* foreach */
   7,	/* friday? */
   7,	/* frozen? */
   7,	/* getbyte */
@@ -984,6 +1006,7 @@ static const uint16_t presym_length_table[] = {
   8,	/* between? */
   8,	/* bytesize */
   8,	/* casecmp? */
+  8,	/* children */
   8,	/* classify */
   8,	/* collect! */
   8,	/* compact! */
@@ -1130,6 +1153,7 @@ static const uint16_t presym_length_table[] = {
   10,	/* delete_all */
   10,	/* difference */
   10,	/* drop_while */
+  10,	/* each_child */
   10,	/* each_entry */
   10,	/* each_index */
   10,	/* each_slice */
@@ -1376,6 +1400,7 @@ static const char * const presym_name_table[] = {
   "a",
   "b",
   "c",
+  "d",
   "e",
   "h",
   "i",
@@ -1421,10 +1446,12 @@ static const char * const presym_name_table[] = {
   "sv",
   "tr",
   "vs",
+  "wd",
   "||",
   "<=>",
   "===",
   "DIG",
+  "Dir",
   "EIO",
   "MAX",
   "MIN",
@@ -1478,6 +1505,7 @@ static const char * const presym_name_table[] = {
   "pop",
   "pos",
   "pow",
+  "pwd",
   "quo",
   "req",
   "res",
@@ -1581,17 +1609,22 @@ static const char * const presym_name_table[] = {
   "nsec",
   "odd?",
   "one?",
+  "open",
   "opts",
   "pack",
+  "path",
   "peek",
   "plen",
+  "pos=",
   "proc",
   "push",
   "rand",
+  "read",
   "real",
   "rect",
   "recv",
   "rest",
+  "seek",
   "send",
   "sinh",
   "size",
@@ -1602,6 +1635,7 @@ static const char * const presym_name_table[] = {
   "succ",
   "take",
   "tanh",
+  "tell",
   "then",
   "to_a",
   "to_c",
@@ -1675,6 +1709,7 @@ static const char * const presym_name_table[] = {
   "catch",
   "chain",
   "chars",
+  "chdir",
   "chomp",
   "chop!",
   "chunk",
@@ -1682,6 +1717,7 @@ static const char * const presym_name_table[] = {
   "class",
   "clear",
   "clone",
+  "close",
   "count",
   "ctime",
   "curry",
@@ -1699,6 +1735,7 @@ static const char * const presym_name_table[] = {
   "found",
   "frexp",
   "getgm",
+  "getwd",
   "group",
   "gsub!",
   "hypot",
@@ -1712,6 +1749,7 @@ static const char * const presym_name_table[] = {
   "log10",
   "log1p",
   "merge",
+  "mkdir",
   "month",
   "next!",
   "none?",
@@ -1726,6 +1764,7 @@ static const char * const presym_name_table[] = {
   "reset",
   "rfind",
   "rjust",
+  "rmdir",
   "round",
   "shift",
   "slice",
@@ -1811,6 +1850,7 @@ static const char * const presym_name_table[] = {
   "__init",
   "__uniq",
   "_alone",
+  "_chdir",
   "_klass",
   "_owner",
   "alive?",
@@ -1818,6 +1858,7 @@ static const char * const presym_name_table[] = {
   "caller",
   "center",
   "chomp!",
+  "chroot",
   "concat",
   "cover?",
   "delete",
@@ -1830,6 +1871,7 @@ static const char * const presym_name_table[] = {
   "enable",
   "equal?",
   "except",
+  "exist?",
   "extend",
   "filter",
   "format",
@@ -1880,6 +1922,7 @@ static const char * const presym_name_table[] = {
   "to_str",
   "to_sym",
   "unbind",
+  "unlink",
   "unpack",
   "upcase",
   "update",
@@ -1918,6 +1961,7 @@ static const char * const presym_name_table[] = {
   "ETXTBSY",
   "EUCLEAN",
   "EUNATCH",
+  "IOError",
   "Integer",
   "MAX_EXP",
   "MIN_EXP",
@@ -1953,9 +1997,11 @@ static const char * const presym_name_table[] = {
   "dropped",
   "element",
   "entries",
+  "exists?",
   "filter!",
   "finite?",
   "flatten",
+  "foreach",
   "friday?",
   "frozen?",
   "getbyte",
@@ -2044,6 +2090,7 @@ static const char * const presym_name_table[] = {
   "between?",
   "bytesize",
   "casecmp?",
+  "children",
   "classify",
   "collect!",
   "compact!",
@@ -2190,6 +2237,7 @@ static const char * const presym_name_table[] = {
   "delete_all",
   "difference",
   "drop_while",
+  "each_child",
   "each_entry",
   "each_index",
   "each_slice",
@@ -102439,6 +102487,983 @@ void GENERATED_TMP_mrb_mruby_method_gem_final(mrb_state *mrb) {
 #undef peek
 #endif
 
+/* ======== mruby-dir: src/dir.c ======== */
+/*
+** dir.c - Dir
+**
+** See Copyright Notice in mruby.h
+*/
+
+// #include <mruby.h> - in amalgam header
+// #include <mruby/array.h> - in amalgam header
+// #include <mruby/class.h> - in amalgam header
+// #include <mruby/data.h> - in amalgam header
+// #include <mruby/error.h> - in amalgam header
+// #include <mruby/string.h> - in amalgam header
+// #include "dir_hal.h" - in amalgam header
+
+#include <string.h>
+#include <errno.h>
+
+#define E_IO_ERROR mrb_exc_get_id(mrb, MRB_SYM(IOError))
+
+struct mrb_dir {
+  mrb_dir_handle *handle;
+};
+
+static void
+mrb_dir_free(mrb_state *mrb, void *ptr)
+{
+  struct mrb_dir *mdir = (struct mrb_dir*)ptr;
+
+  if (mdir->handle) {
+    mrb_hal_dir_close(mrb, mdir->handle);
+    mdir->handle = NULL;
+  }
+  mrb_free(mrb, mdir);
+}
+
+static struct mrb_data_type mrb_dir_type = { "DIR", mrb_dir_free };
+
+/*
+ * call-seq:
+ *   dir.close -> nil
+ *
+ * Closes the directory stream. Any further attempts to access dir will
+ * raise an IOError.
+ *
+ *   d = Dir.new("testdir")
+ *   d.close   #=> nil
+ */
+static mrb_value
+mrb_dir_close(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_dir *mdir;
+  mdir = (struct mrb_dir*)mrb_get_datatype(mrb, self, &mrb_dir_type);
+  if (!mdir) return mrb_nil_value();
+  if (!mdir->handle) {
+    mrb_raise(mrb, E_IO_ERROR, "closed directory");
+  }
+  if (mrb_hal_dir_close(mrb, mdir->handle) == -1) {
+    mrb_sys_fail(mrb, "closedir");
+  }
+  mdir->handle = NULL;
+  return mrb_nil_value();
+}
+
+/*
+ * call-seq:
+ *   Dir.new(string) -> aDir
+ *
+ * Returns a new directory object for the named directory.
+ *
+ *   d = Dir.new("testdir")
+ */
+static mrb_value
+mrb_dir_init(mrb_state *mrb, mrb_value self)
+{
+  mrb_dir_handle *handle;
+  struct mrb_dir *mdir;
+  const char *path;
+
+  mdir = (struct mrb_dir*)DATA_PTR(self);
+  if (mdir) {
+    mrb_dir_free(mrb, mdir);
+  }
+  DATA_TYPE(self) = &mrb_dir_type;
+  DATA_PTR(self) = NULL;
+
+  mdir = (struct mrb_dir*)mrb_malloc(mrb, sizeof(*mdir));
+  mdir->handle = NULL;
+  DATA_PTR(self) = mdir;
+
+  mrb_get_args(mrb, "z", &path);
+  if ((handle = mrb_hal_dir_open(mrb, path)) == NULL) {
+    mrb_sys_fail(mrb, path);
+  }
+  mdir->handle = handle;
+  return self;
+}
+
+/*
+ * call-seq:
+ *   Dir.delete(string) -> 0
+ *
+ * Deletes the named directory. Raises a subclass of SystemCallError if the
+ * directory isn't empty.
+ *
+ *   Dir.delete("testdir")
+ */
+static mrb_value
+mrb_dir_delete(mrb_state *mrb, mrb_value klass)
+{
+  const char *path;
+
+  mrb_get_args(mrb, "z", &path);
+  if (mrb_hal_dir_rmdir(mrb, path) == -1) {
+    mrb_sys_fail(mrb, path);
+  }
+  return mrb_fixnum_value(0);
+}
+
+/*
+ * call-seq:
+ *   Dir.exist?(file_name) -> true or false
+ *
+ * Returns true if the named file is a directory, false otherwise.
+ *
+ *   Dir.exist?(".")   #=> true
+ *   Dir.exist?("foo") #=> false
+ */
+static mrb_value
+mrb_dir_existp(mrb_state *mrb, mrb_value klass)
+{
+  const char *path;
+
+  mrb_get_args(mrb, "z", &path);
+  if (mrb_hal_dir_is_directory(mrb, path)) {
+    return mrb_true_value();
+  }
+  else {
+    return mrb_false_value();
+  }
+}
+
+/*
+ * call-seq:
+ *   Dir.getwd -> string
+ *   Dir.pwd   -> string
+ *
+ * Returns the path to the current working directory of this process as a string.
+ *
+ *   Dir.getwd   #=> "/usr/local"
+ */
+static mrb_value
+mrb_dir_getwd(mrb_state *mrb, mrb_value klass)
+{
+  mrb_int size = 64;
+
+  mrb_value path = mrb_str_buf_new(mrb, size);
+  while (mrb_hal_dir_getcwd(mrb, RSTRING_PTR(path), (size_t)size) == -1) {
+    int e = errno;
+    if (e != ERANGE) {
+      mrb_sys_fail(mrb, "getcwd(2)");
+    }
+    size *= 2;
+    mrb_str_resize(mrb, path, size);
+  }
+  mrb_str_resize(mrb, path, strlen(RSTRING_PTR(path)));
+  return path;
+}
+
+/*
+ * call-seq:
+ *   Dir.mkdir(string [, integer]) -> 0
+ *
+ * Makes a new directory named by string, with permissions specified by the
+ * optional parameter integer. The permissions may be modified by the value
+ * of File.umask, and are ignored on NT. Raises a SystemCallError if the
+ * directory cannot be created.
+ *
+ *   Dir.mkdir("testdir")         #=> 0
+ *   Dir.mkdir("testdir", 0755)   #=> 0
+ */
+static mrb_value
+mrb_dir_mkdir(mrb_state *mrb, mrb_value klass)
+{
+  mrb_int mode;
+  const char *path;
+
+  mode = 0777;
+  mrb_get_args(mrb, "z|i", &path, &mode);
+  if (mrb_hal_dir_mkdir(mrb, path, (int)mode) == -1) {
+    mrb_sys_fail(mrb, path);
+  }
+  return mrb_fixnum_value(0);
+}
+
+/* Helper for Dir.chdir - internal method to change directory */
+static mrb_value
+mrb_dir_chdir(mrb_state *mrb, mrb_value klass)
+{
+  const char *path;
+
+  mrb_get_args(mrb, "z", &path);
+  if (mrb_hal_dir_chdir(mrb, path) == -1) {
+    mrb_sys_fail(mrb, path);
+  }
+  return mrb_fixnum_value(0);
+}
+
+/*
+ * call-seq:
+ *   Dir.chroot(string) -> 0
+ *
+ * Changes this process's idea of the file system root. Only a privileged
+ * process may make this call. Not available on all platforms.
+ *
+ *   Dir.chroot("/production/secure/root")
+ */
+static mrb_value
+mrb_dir_chroot(mrb_state *mrb, mrb_value self)
+{
+  const char *path;
+  int res;
+
+  mrb_get_args(mrb, "z", &path);
+  res = mrb_hal_dir_chroot(mrb, path);
+  if (res == -1) {
+    if (errno == ENOSYS) {
+      mrb_raise(mrb, E_NOTIMP_ERROR, "chroot() unreliable on your system");
+    }
+    mrb_sys_fail(mrb, path);
+  }
+
+  return mrb_fixnum_value(res);
+}
+
+static mrb_bool
+skip_name_p(const char *name)
+{
+  if (name[0] != '.') return FALSE;
+  if (name[1] == '\0') return TRUE;
+  if (name[1] != '.') return FALSE;
+  if (name[2] == '\0') return TRUE;
+  return FALSE;
+}
+
+/*
+ * call-seq:
+ *   Dir.empty?(path_name) -> true or false
+ *
+ * Returns true if the named directory is empty, false otherwise.
+ *
+ *   Dir.empty?(".")   #=> false
+ *   Dir.empty?("/tmp") #=> false
+ */
+static mrb_value
+mrb_dir_empty(mrb_state *mrb, mrb_value self)
+{
+  mrb_dir_handle *handle;
+  const char *name;
+  const char *path;
+  mrb_value result = mrb_true_value();
+
+  mrb_get_args(mrb, "z", &path);
+  if ((handle = mrb_hal_dir_open(mrb, path)) == NULL) {
+    mrb_sys_fail(mrb, path);
+  }
+  while ((name = mrb_hal_dir_read(mrb, handle)) != NULL) {
+    if (!skip_name_p(name)) {
+      result = mrb_false_value();
+      break;
+    }
+  }
+  mrb_hal_dir_close(mrb, handle);
+  return result;
+}
+
+/*
+ * call-seq:
+ *   dir.read -> string or nil
+ *
+ * Reads the next entry from dir and returns it as a string. Returns nil
+ * at the end of the stream.
+ *
+ *   d = Dir.new("testdir")
+ *   d.read   #=> "."
+ *   d.read   #=> ".."
+ *   d.read   #=> "config.h"
+ */
+static mrb_value
+mrb_dir_read(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_dir *mdir;
+  const char *name;
+
+  mdir = (struct mrb_dir*)mrb_get_datatype(mrb, self, &mrb_dir_type);
+  if (!mdir) return mrb_nil_value();
+  if (!mdir->handle) {
+    mrb_raise(mrb, E_IO_ERROR, "closed directory");
+  }
+  name = mrb_hal_dir_read(mrb, mdir->handle);
+  if (name != NULL) {
+    return mrb_str_new_cstr(mrb, name);
+  }
+  else {
+    return mrb_nil_value();
+  }
+}
+
+/*
+ * call-seq:
+ *   dir.rewind -> dir
+ *
+ * Repositions dir to the beginning of the stream.
+ *
+ *   d = Dir.new("testdir")
+ *   d.read     #=> "."
+ *   d.rewind   #=> #<Dir:testdir>
+ *   d.read     #=> "."
+ */
+static mrb_value
+mrb_dir_rewind(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_dir *mdir;
+
+  mdir = (struct mrb_dir*)mrb_get_datatype(mrb, self, &mrb_dir_type);
+  if (!mdir) return mrb_nil_value();
+  if (!mdir->handle) {
+    mrb_raise(mrb, E_IO_ERROR, "closed directory");
+  }
+  mrb_hal_dir_rewind(mrb, mdir->handle);
+  return self;
+}
+
+/*
+ * call-seq:
+ *   dir.seek(integer) -> dir
+ *
+ * Seeks to a particular location in dir. integer must be a value returned
+ * by Dir#tell.
+ *
+ *   d = Dir.new("testdir")
+ *   pos = d.tell      #=> 0
+ *   d.read            #=> "."
+ *   d.seek(pos)       #=> #<Dir:testdir>
+ *   d.read            #=> "."
+ */
+static mrb_value
+mrb_dir_seek(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_dir *mdir;
+  mrb_int pos;
+
+  mdir = (struct mrb_dir*)mrb_get_datatype(mrb, self, &mrb_dir_type);
+  if (!mdir) return mrb_nil_value();
+  if (!mdir->handle) {
+    mrb_raise(mrb, E_IO_ERROR, "closed directory");
+  }
+  mrb_get_args(mrb, "i", &pos);
+  if (mrb_hal_dir_seek(mrb, mdir->handle, (long)pos) == -1) {
+    if (errno == ENOSYS) {
+      mrb_raise(mrb, E_NOTIMP_ERROR, "dirseek() unreliable on your system");
+    }
+  }
+  return self;
+}
+
+/*
+ * call-seq:
+ *   dir.tell -> integer
+ *   dir.pos  -> integer
+ *
+ * Returns the current position in dir.
+ *
+ *   d = Dir.new("testdir")
+ *   d.tell   #=> 0
+ *   d.read   #=> "."
+ *   d.tell   #=> 1
+ */
+static mrb_value
+mrb_dir_tell(mrb_state *mrb, mrb_value self)
+{
+  struct mrb_dir *mdir;
+  long pos;
+
+  mdir = (struct mrb_dir*)mrb_get_datatype(mrb, self, &mrb_dir_type);
+  if (!mdir) return mrb_nil_value();
+  if (!mdir->handle) {
+    mrb_raise(mrb, E_IO_ERROR, "closed directory");
+  }
+  pos = mrb_hal_dir_tell(mrb, mdir->handle);
+  if (pos == -1) {
+    if (errno == ENOSYS) {
+      mrb_raise(mrb, E_NOTIMP_ERROR, "dirtell() unreliable on your system");
+    }
+  }
+  return mrb_fixnum_value((mrb_int)pos);
+}
+
+/*
+ * call-seq:
+ *   Dir.entries(dirname) -> array
+ *
+ * Returns an array containing all of the filenames in the given directory.
+ * Will raise a SystemCallError if the named directory doesn't exist.
+ */
+static mrb_value
+mrb_dir_entries(mrb_state *mrb, mrb_value klass)
+{
+  const char *path;
+
+  mrb_get_args(mrb, "z", &path);
+
+  mrb_dir_handle *handle = mrb_hal_dir_open(mrb, path);
+  if (handle == NULL) {
+    mrb_sys_fail(mrb, path);
+  }
+
+  mrb_value ary = mrb_ary_new(mrb);
+  const char *name;
+  while ((name = mrb_hal_dir_read(mrb, handle)) != NULL) {
+    mrb_ary_push(mrb, ary, mrb_str_new_cstr(mrb, name));
+  }
+
+  mrb_hal_dir_close(mrb, handle);
+  return ary;
+}
+
+/*
+ * call-seq:
+ *   Dir.children(dirname) -> array
+ *
+ * Returns an array containing all of the filenames except for "." and ".."
+ * in the given directory. Will raise a SystemCallError if the named
+ * directory doesn't exist.
+ */
+static mrb_value
+mrb_dir_children(mrb_state *mrb, mrb_value klass)
+{
+  const char *path;
+
+  mrb_get_args(mrb, "z", &path);
+
+  mrb_dir_handle *handle = mrb_hal_dir_open(mrb, path);
+  if (handle == NULL) {
+    mrb_sys_fail(mrb, path);
+  }
+
+  mrb_value ary = mrb_ary_new(mrb);
+  const char *name;
+  while ((name = mrb_hal_dir_read(mrb, handle)) != NULL) {
+    if (!skip_name_p(name)) {
+      mrb_ary_push(mrb, ary, mrb_str_new_cstr(mrb, name));
+    }
+  }
+
+  mrb_hal_dir_close(mrb, handle);
+  return ary;
+}
+
+void
+mrb_mruby_dir_gem_init(mrb_state *mrb)
+{
+  struct RClass *d;
+
+  mrb_hal_dir_init(mrb);
+
+  d = mrb_define_class_id(mrb, MRB_SYM(Dir), mrb->object_class);
+  MRB_SET_INSTANCE_TT(d, MRB_TT_DATA);
+  mrb_define_class_method_id(mrb, d, MRB_SYM(delete),  mrb_dir_delete, MRB_ARGS_REQ(1));
+  mrb_define_class_method_id(mrb, d, MRB_SYM_Q(exist), mrb_dir_existp, MRB_ARGS_REQ(1));
+  mrb_define_class_method_id(mrb, d, MRB_SYM(getwd),   mrb_dir_getwd,  MRB_ARGS_NONE());
+  mrb_define_class_method_id(mrb, d, MRB_SYM(mkdir),   mrb_dir_mkdir,  MRB_ARGS_REQ(1)|MRB_ARGS_OPT(1));
+  mrb_define_class_method_id(mrb, d, MRB_SYM(_chdir),  mrb_dir_chdir,  MRB_ARGS_REQ(1));
+  mrb_define_class_method_id(mrb, d, MRB_SYM(chroot),  mrb_dir_chroot, MRB_ARGS_REQ(1));
+  mrb_define_class_method_id(mrb, d, MRB_SYM_Q(empty), mrb_dir_empty, MRB_ARGS_REQ(1));
+  mrb_define_class_method_id(mrb, d, MRB_SYM(entries), mrb_dir_entries, MRB_ARGS_REQ(1));
+  mrb_define_class_method_id(mrb, d, MRB_SYM(children), mrb_dir_children, MRB_ARGS_REQ(1));
+
+  mrb_define_method_id(mrb, d, MRB_SYM(close),      mrb_dir_close,  MRB_ARGS_NONE());
+  mrb_define_method_id(mrb, d, MRB_SYM(initialize), mrb_dir_init,   MRB_ARGS_REQ(1));
+  mrb_define_method_id(mrb, d, MRB_SYM(read),       mrb_dir_read,   MRB_ARGS_NONE());
+  mrb_define_method_id(mrb, d, MRB_SYM(rewind),     mrb_dir_rewind, MRB_ARGS_NONE());
+  mrb_define_method_id(mrb, d, MRB_SYM(seek),       mrb_dir_seek,   MRB_ARGS_REQ(1));
+  mrb_define_method_id(mrb, d, MRB_SYM(tell),       mrb_dir_tell,   MRB_ARGS_NONE());
+
+  mrb_define_class_id(mrb, MRB_SYM(IOError), E_STANDARD_ERROR);
+}
+
+void
+mrb_mruby_dir_gem_final(mrb_state *mrb)
+{
+  mrb_hal_dir_final(mrb);
+}
+
+/* ======== mruby-dir: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+#include <stdlib.h>
+// #include <mruby.h> - in amalgam header
+// #include <mruby/irep.h> - in amalgam header
+// #include <mruby/debug.h> - in amalgam header
+// #include <mruby/proc.h> - in amalgam header
+
+#define mrb_BRACED(...) {__VA_ARGS__}
+#define mrb_DEFINE_SYMS_VAR(name, len, syms, qualifier) \
+  static qualifier mrb_sym name[len] = mrb_BRACED syms
+
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_syms_2, 4, (MRB_SYM(each), MRB_SYM(to_enum), MRB_SYM(read), MRB_SYM(call), ), const);
+static const mrb_code gem_mrblib_mruby_dir_proc_iseq_2[48] = {
+0x39,0x00,0x00,0x01,0x01,0x02,0x01,0x01,0x04,0x02,0x27,0x04,0x00,0x09,0x10,0x05,0x00,0x2f,0x04,0x01,
+0x01,0x3d,0x04,0x30,0x04,0x02,0x01,0x03,0x04,0x28,0x04,0x00,0x0e,0x00,0x01,0x04,0x02,0x01,0x05,0x03,
+0x32,0x04,0x03,0x01,0x26,0xff,0xe8,0x3f,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_lv_2, 3, (0,MRB_SYM(block), MRB_SYM(s), ), const);
+static const mrb_irep gem_mrblib_mruby_dir_proc_irep_2 = {
+  4,7,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_dir_proc_iseq_2,
+  NULL,gem_mrblib_mruby_dir_proc_syms_2,NULL,
+  gem_mrblib_mruby_dir_proc_lv_2,
+  NULL,					/* debug_info */
+  48,0,4,0,0
+};
+static const mrb_irep_pool gem_mrblib_mruby_dir_proc_pool_3[2] = {
+{IREP_TT_SSTR|(1<<2), {"\x2e"}},
+{IREP_TT_SSTR|(2<<2), {"\x2e\x2e"}},
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_syms_3, 4, (MRB_SYM(each_child), MRB_SYM(to_enum), MRB_SYM(read), MRB_SYM(call), ), const);
+static const mrb_code gem_mrblib_mruby_dir_proc_iseq_3[72] = {
+0x39,0x00,0x00,0x01,0x01,0x02,0x01,0x01,0x04,0x02,0x27,0x04,0x00,0x09,0x10,0x05,0x00,0x2f,0x04,0x01,
+0x01,0x3d,0x04,0x30,0x04,0x02,0x01,0x03,0x04,0x28,0x04,0x00,0x26,0x00,0x01,0x04,0x03,0x5c,0x05,0x00,
+0x4d,0x04,0x27,0x04,0x00,0x08,0x01,0x04,0x03,0x5c,0x05,0x01,0x4d,0x04,0x27,0x04,0x00,0x0a,0x01,0x04,
+0x02,0x01,0x05,0x03,0x32,0x04,0x03,0x01,0x26,0xff,0xd0,0x3f,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_lv_3, 3, (0,MRB_SYM(block), MRB_SYM(s), ), const);
+static const mrb_irep gem_mrblib_mruby_dir_proc_irep_3 = {
+  4,7,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_dir_proc_iseq_3,
+  gem_mrblib_mruby_dir_proc_pool_3,gem_mrblib_mruby_dir_proc_syms_3,NULL,
+  gem_mrblib_mruby_dir_proc_lv_3,
+  NULL,					/* debug_info */
+  72,2,4,0,0
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_syms_14, 1, (MRB_SYM(each), ), const);
+static const mrb_code gem_mrblib_mruby_dir_proc_iseq_14[17] = {
+0x39,0x04,0x00,0x00,0x01,0x03,0x01,0x21,0x04,0x03,0x00,0x34,0x03,0x00,0x00,0x3d,0x03,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_lv_14, 2, (MRB_SYM(d), 0,), const);
+static const mrb_irep gem_mrblib_mruby_dir_proc_irep_14 = {
+  3,5,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_dir_proc_iseq_14,
+  NULL,gem_mrblib_mruby_dir_proc_syms_14,NULL,
+  gem_mrblib_mruby_dir_proc_lv_14,
+  NULL,					/* debug_info */
+  17,0,1,0,0
+};
+static const mrb_irep *gem_mrblib_mruby_dir_proc_reps_11[1] = {
+  &gem_mrblib_mruby_dir_proc_irep_14,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_syms_11, 3, (MRB_SYM(foreach), MRB_SYM(to_enum), MRB_SYM(open), ), const);
+static const mrb_code gem_mrblib_mruby_dir_proc_iseq_11[38] = {
+0x39,0x04,0x00,0x01,0x01,0x03,0x02,0x01,0x04,0x03,0x27,0x04,0x00,0x0c,0x10,0x05,0x00,0x01,0x06,0x01,
+0x2f,0x04,0x01,0x02,0x3d,0x04,0x01,0x05,0x01,0x62,0x06,0x00,0x31,0x04,0x02,0x01,0x3d,0x04,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_lv_11, 3, (MRB_SYM(path), 0,MRB_SYM(block), ), const);
+static const mrb_irep gem_mrblib_mruby_dir_proc_irep_11 = {
+  4,8,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_dir_proc_iseq_11,
+  NULL,gem_mrblib_mruby_dir_proc_syms_11,gem_mrblib_mruby_dir_proc_reps_11,
+  gem_mrblib_mruby_dir_proc_lv_11,
+  NULL,					/* debug_info */
+  38,0,3,1,0
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_syms_12, 4, (MRB_SYM(new), MRB_SYM(call), MRB_SYM(close), MRB_SYM(IOError), ), const);
+static const mrb_code gem_mrblib_mruby_dir_proc_iseq_12[105] = {
+0x39,0x04,0x00,0x01,0x01,0x03,0x02,0x01,0x05,0x03,0x28,0x05,0x00,0x38,0x01,0x06,0x01,0x2f,0x05,0x00,
+0x01,0x01,0x04,0x05,0x01,0x05,0x03,0x01,0x06,0x04,0x32,0x05,0x01,0x01,0x2b,0x07,0x01,0x08,0x04,0x33,
+0x08,0x02,0x26,0x00,0x14,0x2b,0x08,0x1d,0x09,0x03,0x2c,0x08,0x09,0x27,0x09,0x00,0x03,0x26,0x00,0x03,
+0x26,0x00,0x02,0x2d,0x08,0x2d,0x07,0x26,0x00,0x07,0x01,0x06,0x01,0x2f,0x05,0x00,0x01,0x3d,0x05,0x01,
+0x00,0x00,0x00,0x18,0x00,0x00,0x00,0x22,0x00,0x00,0x00,0x22,0x00,0x00,0x00,0x00,0x24,0x00,0x00,0x00,
+0x2a,0x00,0x00,0x00,0x2d,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_lv_12, 4, (MRB_SYM(path), 0,MRB_SYM(block), MRB_SYM(d), ), const);
+static const mrb_irep gem_mrblib_mruby_dir_proc_irep_12 = {
+  5,10,2,
+  MRB_IREP_STATIC,gem_mrblib_mruby_dir_proc_iseq_12,
+  NULL,gem_mrblib_mruby_dir_proc_syms_12,NULL,
+  gem_mrblib_mruby_dir_proc_lv_12,
+  NULL,					/* debug_info */
+  79,0,4,0,0
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_syms_13, 3, (MRB_SYM(getwd), MRB_SYM(_chdir), MRB_SYM(call), ), const);
+static const mrb_code gem_mrblib_mruby_dir_proc_iseq_13[73] = {
+0x39,0x04,0x00,0x01,0x01,0x03,0x02,0x01,0x05,0x03,0x28,0x05,0x00,0x25,0x30,0x05,0x00,0x01,0x04,0x05,
+0x01,0x06,0x01,0x2f,0x05,0x01,0x01,0x01,0x05,0x03,0x01,0x06,0x01,0x32,0x05,0x02,0x01,0x2b,0x07,0x01,
+0x09,0x04,0x2f,0x08,0x01,0x01,0x2d,0x07,0x26,0x00,0x07,0x01,0x06,0x01,0x2f,0x05,0x01,0x01,0x3d,0x05,
+0x01,0x00,0x00,0x00,0x14,0x00,0x00,0x00,0x25,0x00,0x00,0x00,0x25,};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_lv_13, 4, (MRB_SYM(path), 0,MRB_SYM(block), MRB_SYM(wd), ), const);
+static const mrb_irep gem_mrblib_mruby_dir_proc_irep_13 = {
+  5,11,1,
+  MRB_IREP_STATIC,gem_mrblib_mruby_dir_proc_iseq_13,
+  NULL,gem_mrblib_mruby_dir_proc_syms_13,NULL,
+  gem_mrblib_mruby_dir_proc_lv_13,
+  NULL,					/* debug_info */
+  60,0,3,0,0
+};
+static const mrb_irep *gem_mrblib_mruby_dir_proc_reps_4[3] = {
+  &gem_mrblib_mruby_dir_proc_irep_11,
+  &gem_mrblib_mruby_dir_proc_irep_12,
+  &gem_mrblib_mruby_dir_proc_irep_13,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_syms_4, 10, (MRB_SYM(foreach), MRB_SYM(open), MRB_SYM(chdir), MRB_SYM_Q(exists), MRB_SYM_Q(exist), MRB_SYM(pwd), MRB_SYM(getwd), MRB_SYM(rmdir), MRB_SYM(delete), MRB_SYM(unlink), ), const);
+static const mrb_code gem_mrblib_mruby_dir_proc_iseq_4[25] = {
+0x6b,0x01,0x00,0x00,0x6b,0x01,0x01,0x01,0x6b,0x01,0x02,0x02,0x6d,0x03,0x04,0x6d,0x05,0x06,0x6d,0x07,
+0x08,0x6d,0x09,0x08,0x40,};
+static const mrb_irep gem_mrblib_mruby_dir_proc_irep_4 = {
+  1,2,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_dir_proc_iseq_4,
+  NULL,gem_mrblib_mruby_dir_proc_syms_4,gem_mrblib_mruby_dir_proc_reps_4,
+  NULL,					/* lv */
+  NULL,					/* debug_info */
+  25,0,10,3,0
+};
+static const mrb_irep *gem_mrblib_mruby_dir_proc_reps_1[3] = {
+  &gem_mrblib_mruby_dir_proc_irep_2,
+  &gem_mrblib_mruby_dir_proc_irep_3,
+  &gem_mrblib_mruby_dir_proc_irep_4,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_syms_1, 8, (MRB_SYM(Enumerable), MRB_SYM(include), MRB_SYM(each), MRB_SYM(each_child), MRB_SYM(pos), MRB_SYM(tell), MRB_SYM_E(pos), MRB_SYM(seek), ), const);
+static const mrb_code gem_mrblib_mruby_dir_proc_iseq_1[30] = {
+0x1d,0x02,0x00,0x2f,0x01,0x01,0x01,0x6b,0x01,0x02,0x00,0x6b,0x01,0x03,0x01,0x6d,0x04,0x05,0x6d,0x06,
+0x07,0x12,0x01,0x6f,0x01,0x69,0x01,0x02,0x3d,0x01,};
+static const mrb_irep gem_mrblib_mruby_dir_proc_irep_1 = {
+  1,4,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_dir_proc_iseq_1,
+  NULL,gem_mrblib_mruby_dir_proc_syms_1,gem_mrblib_mruby_dir_proc_reps_1,
+  NULL,					/* lv */
+  NULL,					/* debug_info */
+  30,0,8,3,0
+};
+static const mrb_irep *gem_mrblib_mruby_dir_proc_reps_0[1] = {
+  &gem_mrblib_mruby_dir_proc_irep_1,
+};
+mrb_DEFINE_SYMS_VAR(gem_mrblib_mruby_dir_proc_syms_0, 1, (MRB_SYM(Dir), ), const);
+static const mrb_code gem_mrblib_mruby_dir_proc_iseq_0[13] = {
+0x11,0x01,0x11,0x02,0x67,0x01,0x00,0x69,0x01,0x00,0x3d,0x01,0x76,};
+static const mrb_irep gem_mrblib_mruby_dir_proc_irep_0 = {
+  1,3,0,
+  MRB_IREP_STATIC,gem_mrblib_mruby_dir_proc_iseq_0,
+  NULL,gem_mrblib_mruby_dir_proc_syms_0,gem_mrblib_mruby_dir_proc_reps_0,
+  NULL,					/* lv */
+  NULL,					/* debug_info */
+  13,0,1,1,0
+};
+static
+const struct RProc gem_mrblib_mruby_dir_proc[] = {{
+NULL,MRB_TT_PROC,MRB_GC_RED,MRB_OBJ_IS_FROZEN,0,{&gem_mrblib_mruby_dir_proc_irep_0},NULL,{NULL},
+}};
+static void
+gem_mrblib_mruby_dir_proc_init_syms(mrb_state *mrb)
+{
+}
+void mrb_mruby_dir_gem_init(mrb_state *mrb);
+void mrb_mruby_dir_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_mruby_dir_gem_init(mrb_state *mrb) {
+  gem_mrblib_mruby_dir_proc_init_syms(mrb);
+  mrb_mruby_dir_gem_init(mrb);
+  mrb_load_proc(mrb, gem_mrblib_mruby_dir_proc);
+}
+
+void GENERATED_TMP_mrb_mruby_dir_gem_final(mrb_state *mrb) {
+  mrb_mruby_dir_gem_final(mrb);
+}
+
+/* Cleanup macros from mruby-dir to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
+/* ======== hal-posix-dir: src/dir_hal.c ======== */
+/*
+** dir_hal.c - POSIX HAL implementation for mruby-dir
+**
+** See Copyright Notice in mruby.h
+**
+** POSIX implementation for directory operations using standard POSIX APIs.
+** Supported platforms: Linux, macOS, BSD, Unix
+*/
+
+// #include <mruby.h> - in amalgam header
+// #include "dir_hal.h" - in amalgam header
+
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <dirent.h>
+#include <unistd.h>
+#include <errno.h>
+
+#ifdef HAVE_SYS_PARAM_H
+#include <sys/param.h>
+#endif
+
+/* On POSIX, mrb_dir_handle wraps DIR */
+struct mrb_dir_handle {
+  DIR *dir;
+};
+
+/*
+ * Directory Operations
+ */
+
+mrb_dir_handle*
+mrb_hal_dir_open(mrb_state *mrb, const char *path)
+{
+  DIR *dir = opendir(path);
+  if (dir == NULL) {
+    return NULL;
+  }
+
+  mrb_dir_handle *handle = (mrb_dir_handle*)mrb_malloc(mrb, sizeof(mrb_dir_handle));
+  handle->dir = dir;
+  return handle;
+}
+
+int
+mrb_hal_dir_close(mrb_state *mrb, mrb_dir_handle *handle)
+{
+  int result = closedir(handle->dir);
+  mrb_free(mrb, handle);
+  return result;
+}
+
+const char*
+mrb_hal_dir_read(mrb_state *mrb, mrb_dir_handle *handle)
+{
+  (void)mrb;
+  struct dirent *dp = readdir(handle->dir);
+  return dp ? dp->d_name : NULL;
+}
+
+void
+mrb_hal_dir_rewind(mrb_state *mrb, mrb_dir_handle *handle)
+{
+  (void)mrb;
+  rewinddir(handle->dir);
+}
+
+/*
+ * Optional Operations
+ */
+
+int
+mrb_hal_dir_seek(mrb_state *mrb, mrb_dir_handle *handle, long pos)
+{
+#if defined(__ANDROID__)
+  /* Android doesn't have reliable seekdir */
+  (void)mrb; (void)handle; (void)pos;
+  errno = ENOSYS;
+  return -1;
+#else
+  (void)mrb;
+  seekdir(handle->dir, pos);
+  return 0;
+#endif
+}
+
+long
+mrb_hal_dir_tell(mrb_state *mrb, mrb_dir_handle *handle)
+{
+#if defined(__ANDROID__)
+  /* Android doesn't have reliable telldir */
+  (void)mrb; (void)handle;
+  errno = ENOSYS;
+  return -1;
+#else
+  (void)mrb;
+  return telldir(handle->dir);
+#endif
+}
+
+/*
+ * Filesystem Operations
+ */
+
+int
+mrb_hal_dir_mkdir(mrb_state *mrb, const char *path, int mode)
+{
+  (void)mrb;
+  return mkdir(path, (mode_t)mode);
+}
+
+int
+mrb_hal_dir_rmdir(mrb_state *mrb, const char *path)
+{
+  (void)mrb;
+  return rmdir(path);
+}
+
+int
+mrb_hal_dir_chdir(mrb_state *mrb, const char *path)
+{
+  (void)mrb;
+  return chdir(path);
+}
+
+int
+mrb_hal_dir_getcwd(mrb_state *mrb, char *buf, size_t size)
+{
+  (void)mrb;
+  return getcwd(buf, size) ? 0 : -1;
+}
+
+int
+mrb_hal_dir_chroot(mrb_state *mrb, const char *path)
+{
+#if defined(__ANDROID__) || defined(__MSDOS__)
+  /* Not available on these platforms */
+  (void)mrb; (void)path;
+  errno = ENOSYS;
+  return -1;
+#else
+  (void)mrb;
+  return chroot(path);
+#endif
+}
+
+int
+mrb_hal_dir_is_directory(mrb_state *mrb, const char *path)
+{
+  struct stat sb;
+  (void)mrb;
+
+  if (stat(path, &sb) == 0 && S_ISDIR(sb.st_mode)) {
+    return 1;
+  }
+  return 0;
+}
+
+/*
+ * HAL Initialization/Finalization
+ */
+
+void
+mrb_hal_dir_init(mrb_state *mrb)
+{
+  (void)mrb;
+  /* No initialization needed for POSIX */
+}
+
+void
+mrb_hal_dir_final(mrb_state *mrb)
+{
+  (void)mrb;
+  /* No cleanup needed for POSIX */
+}
+
+/*
+ * Gem initialization
+ */
+
+void
+mrb_hal_posix_dir_gem_init(mrb_state *mrb)
+{
+  (void)mrb;
+  /* HAL interface functions are called by mruby-dir gem */
+}
+
+void
+mrb_hal_posix_dir_gem_final(mrb_state *mrb)
+{
+  (void)mrb;
+  /* Cleanup handled by mrb_hal_dir_final called from mruby-dir */
+}
+
+/* ======== hal-posix-dir: gem_init.c ======== */
+/*
+ * This file is loading the irep
+ * Ruby GEM code.
+ *
+ * This file was generated by mruby/lib/mruby/gem.rb.
+ *
+ * IMPORTANT:
+ *   This file was generated!
+ *   All manual changes will get lost.
+ */
+// #include <mruby.h> - in amalgam header
+void mrb_hal_posix_dir_gem_init(mrb_state *mrb);
+void mrb_hal_posix_dir_gem_final(mrb_state *mrb);
+
+void GENERATED_TMP_mrb_hal_posix_dir_gem_init(mrb_state *mrb) {
+  mrb_hal_posix_dir_gem_init(mrb);
+}
+
+void GENERATED_TMP_mrb_hal_posix_dir_gem_final(mrb_state *mrb) {
+  mrb_hal_posix_dir_gem_final(mrb);
+}
+
+/* Cleanup macros from hal-posix-dir to avoid conflicts */
+#ifdef mrb_stat
+#undef mrb_stat
+#endif
+#ifdef mrb_lstat
+#undef mrb_lstat
+#endif
+#ifdef mrb_fstat
+#undef mrb_fstat
+#endif
+#ifdef lesser
+#undef lesser
+#endif
+#ifdef greater
+#undef greater
+#endif
+#ifdef CASE
+#undef CASE
+#endif
+#ifdef NEXT
+#undef NEXT
+#endif
+#ifdef JUMP
+#undef JUMP
+#endif
+#ifdef CALL
+#undef CALL
+#endif
+#ifdef node_type
+#undef node_type
+#endif
+#ifdef push
+#undef push
+#endif
+#ifdef pop
+#undef pop
+#endif
+#ifdef peek
+#undef peek
+#endif
+
 /* ======== gem_init.c ======== */
 /*
  * This file contains a list of all
@@ -102526,6 +103551,10 @@ void GENERATED_TMP_mrb_mruby_eval_gem_init(mrb_state*);
 void GENERATED_TMP_mrb_mruby_eval_gem_final(mrb_state*);
 void GENERATED_TMP_mrb_mruby_method_gem_init(mrb_state*);
 void GENERATED_TMP_mrb_mruby_method_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_mruby_dir_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_mruby_dir_gem_final(mrb_state*);
+void GENERATED_TMP_mrb_hal_posix_dir_gem_init(mrb_state*);
+void GENERATED_TMP_mrb_hal_posix_dir_gem_final(mrb_state*);
 
 static const struct {
   void (*init)(mrb_state*);
@@ -102566,6 +103595,8 @@ static const struct {
   { GENERATED_TMP_mrb_mruby_binding_gem_init, GENERATED_TMP_mrb_mruby_binding_gem_final },
   { GENERATED_TMP_mrb_mruby_eval_gem_init, GENERATED_TMP_mrb_mruby_eval_gem_final },
   { GENERATED_TMP_mrb_mruby_method_gem_init, GENERATED_TMP_mrb_mruby_method_gem_final },
+  { GENERATED_TMP_mrb_mruby_dir_gem_init, GENERATED_TMP_mrb_mruby_dir_gem_final },
+  { GENERATED_TMP_mrb_hal_posix_dir_gem_init, GENERATED_TMP_mrb_hal_posix_dir_gem_final },
 };
 
 #define NUM_GEMS ((int)(sizeof(gem_funcs) / sizeof(gem_funcs[0])))

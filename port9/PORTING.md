@@ -52,19 +52,21 @@ port9/
     libc.h                guarded wrapper: <u.h> then /sys/include/libc.h
     stdio.h ctype.h       wrappers + the few missing declarations
     stddef stdint inttypes limits float errno assert string stdlib
-    setjmp stdarg unistd sys/types math mruby9 port9 time sys/time
+    setjmp stdarg unistd sys/types math mruby9 port9 time dirent
+    sys/time sys/stat
   io9.c                   IO/File layer: Kernel#puts/print/p, $stdout/$stderr,
                           IO#gets/each_line/seek/pos/eof?, File::Stat
                           from Dir, File.read/write/exist?/size/delete
   time9.c                 POSIX time layer (Tm <-> struct tm) + Kernel#sleep
+  posix9.c                POSIX dir/stat shims for hal-posix-dir (opendir,
+                          readdir, seekdir/telldir, mkdir/rmdir/getcwd, stat)
   compat.c                errno (+ 9front errstr mapping), exit, isatty,
                           alloca, strndup, mrb_protect
   math9.c                 C99 libm functions Plan 9 lacks
   rodata.c                mrb_ro_data_p() + one-shot layout check
-  selftest.c              94-case regression test (exceptions, gems, io, GC, math, parser)
-```
+  selftest.c              111-case regression test (exceptions, gems, io, GC, math, parser)
 
-Total ≈2,300 lines against 97k lines of generated code.
+Total ≈2,000 lines against 97k lines of generated code.
 
 ---
 
@@ -450,6 +452,33 @@ the two bugs is in play.
 * Re-check: `%s` needs `timegm`, so keep that in `time9.c`; and if a future
   mruby ships a portable strftime, drop ours (duplicate symbol).
 
+### 4.16 mruby's `defined?` is a stub — do not use it in the port layer
+
+* Symptom: a Ruby-level shim that guards on `defined?(SomeConst)` silently
+takes the *wrong* branch, and callers then see `nil` where they expected an
+object (e.g. `nil.to_i` → `NoMethodError`).
+* Cause: `codegen_defined` in the amalgam is a placeholder:
+  ```c
+  codegen_defined(codegen_scope *s, node *varnode, int val)
+  {
+    (void)varnode; // suppress unused warning
+    if (val) {
+      // For now, just return nil (defined? is complex to implement correctly)
+      genop_1(s, OP_LOADNIL, cursp());
+      push();
+    }
+  }
+  ```
+  So `defined?(X)` is **always `nil`**, whatever `X` is.
+* Consequence for `io9.c`: `File::Stat#mtime` used
+  `defined?(Time) ? Time.at(@mtime) : @mtime`, which therefore always
+  returned the raw Integer — and worse, made the failure look like a raise in
+  unrelated code.
+* Fix: use a real runtime test. `Object.const_defined?(:Time)` works (from
+  `mruby-metaprog`), or just call the constructor if the gem is mandatory.
+* Re-check: this is upstream mruby behaviour, not a port artifact. If a future
+  release implements `defined?` properly, the guards can be simplified.
+
 ---
 
 ## 5. Release upgrade procedure
@@ -463,7 +492,7 @@ the two bugs is in play.
 3. **`mk clean && mk`** — compile errors will point at the shims; use §8.
    Note that `mk` cannot see flag changes, which is why `mkfile` and every
    header in `$HFILES` are prerequisites of the objects.
-4. **`mk selftest && ./selftest`** — expect `94 cases, 1 failed`: the known
+4. **`mk selftest && ./selftest`** — expect `111 cases, 1 failed`: the known
    kencc bug in §4.13. The most
    informative cases are `rescue.multi`/`ensure.break` (catch-handler
    table), `bigint`/`int.edge` (pool path) and `gc`/`gc.strings` (heap-copied
@@ -539,8 +568,9 @@ blast radius.
 | 3 | `mruby-errno` | done — see 7.3 | done |
 | 4a | *(no gem)* `port9/io9.c`: `puts`, `$stdout`, `File.read/write/exist?/size` | `open`/`create`/`read`/`write`/`seek`/`dirstat`/`remove` — all present | done, see 7.2a |
 | 4b | *(no gem)* `io9.c` step 2: `IO#gets`/`each_line`/`seek`/`pos`/`eof?`, `File::Stat` from `dirfstat` | `dirfstat`, `dirread` | done, see 7.2a |
+| 4c | `mruby-dir` + `hal-posix-dir` | `opendir`/`readdir`/`closedir`/`rewinddir`/`seekdir`/`telldir`/`mkdir`/`rmdir`/`getcwd`/`stat` — none in native libc, shimmed in `posix9.c`; `chroot` stubbed to `ENOSYS` | done, see 7.9 |
 | 2 | `mruby-time`, `mruby-strftime`, `mruby-random`, `mruby-exit`, plus the free `mruby-eval`/`mruby-binding`/`mruby-method` | `gettimeofday`, `clock_gettime`, `localtime_r`, `gmtime_r`, `mktime`, `timegm`, `difftime`, `tzset` — **all missing**, shimmed in `time9.c`; `srand`/`rand`/`nrand`/`truerand`, `time`/`tmtime`/`tmnorm`/`nsec`, `exits`/`atexit` — present | shims written; **`mruby-sleep` deliberately omitted** (9front's `sleep()` takes milliseconds; `Kernel#sleep` lives in `time9.c`); `time_t` stays 32-bit |
-| — | `mruby-io`, `mruby-dir`, `hal-posix-*` | see 7.4 | **not used**: native libc cannot satisfy the POSIX HAL |
+| — | `mruby-io`, `hal-posix-io` | see 7.4 | **not used**: native libc cannot satisfy the POSIX HAL (fcntl/select/O_APPEND/errno) — `io9.c` instead |
 | — | `mruby-socket` | **no BSD sockets in native libc at all** | not a port: 9front networking is `/net` + `dial()`/`announce()`. Would be a new gem |
 | — | `mruby-task`, `mruby-bin-debugger` | `libthread`, ptrace-ish | out of scope |
 
@@ -825,6 +855,106 @@ Extend `selftest.c` before believing anything: write/read a file under
 (opening a missing file) to check that the `errno`/`strerror` path produces
 `Errno::ENOENT` rather than "Success". Add the `Errno::E*` number assertions
 from 7.3 at the same time.
+
+### 7.8 What lives where: core vs gems
+
+In mruby, "core" is the language plus the minimum object model.  Almost
+everything that feels like part of the language is a gem, so "method X is
+missing" usually means "gem Y is not in the build" rather than a port bug.
+The gem list `check-port.sh` prints is the inventory of what Ruby can do here.
+
+Attributed mechanically from the amalgamation's section markers (C method
+tables plus the `gem_mrblib_*_syms_*` lists for Ruby-level methods):
+
+| method / class | lives in |
+|---|---|
+| `defined?` | **nowhere**: it is a *keyword*, and `codegen_defined` is a stub that always yields false (4.16). No gem can supply it. |
+| `const_defined?`, `method_defined?`, `instance_variable_defined?` | `mruby-metaprog` — these *are* methods, so they work |
+| `p`, `print` | core, but only because no io gem defines them; `io9.c` redefines both |
+| `puts`, `$stdout`, `$stderr`, `IO`, `File` | **ours** (`io9.c`), since `mruby-io` cannot be built here |
+| `sprintf`, `format`, `String#%` | `mruby-sprintf` |
+| `Struct` / `Data` | `mruby-struct` / *absent* |
+| `Time` / `Time#strftime` | `mruby-time` / `mruby-strftime` |
+| `Random`, `rand`, `srand` | `mruby-random` |
+| `exit`, `exit!`, `SystemExit` | `mruby-exit` (no `at_exit`, no `abort`, no `printf`) |
+| `sleep` | **ours** (`time9.c`), deliberately not `mruby-sleep` |
+| `eval` / `binding` | `mruby-eval` / `mruby-binding` |
+| `__method__`, `caller` | `mruby-kernel-ext` |
+| `Integer()`, `Float()`, `String()`, `Array()` | `mruby-kernel-ext` |
+| `then`, `tap`, `itself` | `mruby-object-ext` |
+| `sum`, `tally`, `filter_map`, `each_with_index`, `each_slice`, `sort_by`, `zip`, `flat_map` | `mruby-enum-ext` |
+| `lazy` | `mruby-enum-lazy` |
+| `clamp`, `Comparable` | `mruby-compar-ext` |
+| `transform_values`, `invert` | `mruby-hash-ext` |
+| `dig`, `fetch`, `values_at`, `compact`, `flatten` | `mruby-array-ext` |
+| `digits`, `bit_length`, `gcd` | `mruby-numeric-ext` |
+| `curry`, `Proc#>>` | `mruby-proc-ext` |
+| `catch`, `throw` | `mruby-catch` |
+| `chars`, `strip`, `start_with?`, `end_with?`, `ljust`, `center`, `squeeze` | `mruby-string-ext` |
+| `bytes`, `sub`, `gsub`, `chomp`, `upcase`, `split`, `Symbol#to_proc` | core |
+| `pack`, `unpack`, `unpack1` | `mruby-pack` |
+| `Set`, `Rational`, `Complex`, `Math`, `ObjectSpace` | their gems |
+| `const_get`, `const_set`, `define_method`, `class_eval` | `mruby-metaprog` |
+| `Method`, `Object#method` | `mruby-method` |
+| `Errno`, `SystemCallError` | `mruby-errno` |
+| `Dir` | `mruby-dir`, with `posix9.c` shimming its HAL |
+| `require`, `load`, `String#encode`, `Marshal`, `JSON` | **absent** from this build |
+
+Two lessons that cost time during this port:
+
+1. `defined?` is not a method, so "add the gem that provides it" is not an
+   option — use `Object.const_defined?(:X)` or a `respond_to?` test.
+2. Check the table before debugging: `sum` being missing is a gem decision, not
+   a kencc problem.
+
+### 7.9 `mruby-dir`: why the gem and not an extension
+
+`Dir` went the *other* way from `IO`, and the distinction is worth keeping
+straight because it decides how much code the port owns:
+
+* **`mruby-io`'s HAL encodes a model 9front does not have**: `fcntl` flags,
+  `select` over many fds, `O_APPEND`, per-call `errno`, symlinks, `ftruncate`.
+  There is no way to map those onto 9P without inventing semantics, so `IO`
+  and `File` are ours (`io9.c`).
+* **`mruby-dir`'s HAL is path-and-name based**, which 9P provides directly:
+  open a path, read names, `mkdir`/`rmdir`, `chdir`, `getcwd`. The differences
+  live in *what a directory entry contains* (`Dir` with qid/mode/uid strings
+  vs `d_ino`/`d_name`) and in *how metadata is written* (a `wstat`
+  transaction, not `chmod`/`utimes`) -- and `readdir` exercises neither.
+
+So `posix9.c` shims the ten calls the HAL makes, and the two places where it
+cannot be exact are both harmless here:
+
+| gap | shim | why it is safe |
+|---|---|---|
+| `seekdir`/`telldir` cookies | entry count + O(n) skip from `rewinddir` | only `Dir#seek`/`#tell` use it, and the POSIX cookie is opaque anyway |
+| `struct stat` fields | `nlink`=1, `uid`/`gid`=0, `ctime`=`mtime`, `blocks` invented | `mruby-dir` reads only `st_mode & S_IFMT`, in `mrb_hal_dir_is_directory()` |
+| `chroot` | `errno = ENOSYS`, return -1 | 9front builds namespaces with bind/mount, not a process-wide root |
+
+The `struct stat` lies are documented in `include/sys/stat.h`; if a future gem
+displays `uid`/`gid` they will be visible, so fix that shim rather than the
+caller.
+
+Dir is the gem, full stop: `dir9.c` (a port-layer `Dir` written before the
+HAL shims existed) was removed once the gem path was verified green, so there
+is exactly one implementation to keep in step with upstream. If a future HAL
+grows a call that native libc lacks, add it to `posix9.c` -- not a new Dir.
+
+**No `.` and `..` entries.** This is the one place where `Dir` is *not*
+Ruby-compatible, and it is a platform fact rather than a shim defect: in Plan 9
+`.` and `..` are path syntax resolved by the kernel's `walk`, not directory
+entries, so `dirread` cannot return them -- the file servers even refuse to
+create such names (`cmd/bzfs/oramfs.c`, `create`: `if(strcmp(name, ".")==0 ||
+strcmp(name, "..")==0) return Ename;`).  Consequences for scripts:
+
+* `Dir.entries(d)` returns only real entries, where POSIX returns `.` and `..`
+  first;
+* `Dir.children(d)` and `Dir.entries(d)` therefore return the same thing here;
+* code that does `Dir.entries(d).reject { |e| e.start_with?('.') }` to skip the
+  dot entries is unnecessary but harmless.
+
+`selftest`'s dir cases subtract `[".", ".."]` so they hold on both, and
+`diag.dir` prints what the file server actually reported.
 
 ## 8. Debugging playbook
 

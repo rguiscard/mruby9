@@ -55,9 +55,22 @@ check(mrb_state *mrb, char *label, char *code, char *want)
 	cur = code;
 	v = mrb_protect(mrb, load_body, mrb_nil_value(), &err);
 	if(err || mrb->exc) {
-		mrb->exc = 0;
-		print("FAIL %-16s raised%s%s\n", label,
-			want ? ", expected " : "", want ? want : "");
+		/*
+		 * Report what raised.  "raised" alone cost a whole debugging round
+		 * trip once (mruby's defined? is a stub that always evaluates false), so
+		 * the exception text is worth the extra code.
+		 */
+		mrb_value exc, ins;
+		char *why = "unknown";
+
+		if(mrb->exc != NULL) {
+			exc = mrb_obj_value(mrb->exc);
+			ins = mrb_inspect(mrb, exc);
+			if(mrb->exc == NULL)
+				why = mrb_str_to_cstr(mrb, ins);
+		}
+		mrb->exc = NULL;
+		print("FAIL %-16s raised: %s\n", label, why);
 		nfail++;
 		return;
 	}
@@ -403,10 +416,69 @@ main(void)
 		" st = File.stat(\"/tmp/port9.s5\"); dt = File.stat(\"/tmp\");"
 		" r = [st.size, st.file?, st.directory?, st.ftype, st.zero?,"
 		"      (dt.mode & 0x80000000) != 0, dt.directory?,"
-		"      File.mtime(\"/tmp/port9.s5\") > 1000000000,"
+		"      File.mtime(\"/tmp/port9.s5\").to_i > 1000000000,"
 		"      st.uid.class.to_s];"
 		" File.delete(\"/tmp/port9.s5\"); r",
 		"[5, true, false, \"file\", false, true, true, true, \"String\"]");
+
+	section("dir (mruby-dir)");
+	/*
+	 * These exercise mruby-dir, whose HAL is satisfied by port9/posix9.c.
+	 * Directory order is server-defined, so everything is sorted or counted,
+	 * never compared positionally.
+	 *
+	 * "." and ".." are subtracted because 9front never reports them: they are
+	 * path syntax resolved by the kernel's walk, not directory entries -- the
+	 * file servers even refuse to create them (cmd/bzfs/oramfs.c: "create"
+	 * returns Ename for "." and "..").  POSIX filesystems store them, so
+	 * filtering keeps these cases portable and makes the difference explicit.
+	 */
+	check(mrb, "dir.entries",
+		"d = \"/tmp/port9.d\";"
+		" File.delete(d + \"/a\") if File.exist?(d + \"/a\");"
+		" File.delete(d + \"/b\") if File.exist?(d + \"/b\");"
+		" Dir.rmdir(d) if Dir.exist?(d);"
+		" Dir.mkdir(d);"
+		" File.write(d + \"/a\", \"\"); File.write(d + \"/b\", \"\");"
+		" r = (Dir.entries(d) - [\".\", \"..\"]).sort;"
+		" File.delete(d + \"/a\"); File.delete(d + \"/b\"); Dir.rmdir(d); r",
+		"[\"a\", \"b\"]");
+	check(mrb, "dir.foreach",
+		"d = \"/tmp/port9.d2\";"
+		" Dir.rmdir(d) if Dir.exist?(d); Dir.mkdir(d);"
+		" File.write(d + \"/x\", \"\");"
+		" a = []; Dir.foreach(d) { |n| a << n };"
+		" File.delete(d + \"/x\"); Dir.rmdir(d);"
+		" (a - [\".\", \"..\"]).sort",
+		"[\"x\"]");
+	check(mrb, "dir.read",
+		"d = \"/tmp/port9.d3\";"
+		" Dir.rmdir(d) if Dir.exist?(d); Dir.mkdir(d);"
+		" File.write(d + \"/y\", \"\");"
+		" o = Dir.open(d); a = []; while (e = o.read); a << e; end; o.close;"
+		" File.delete(d + \"/y\"); Dir.rmdir(d); (a - [\".\", \"..\"]).size",
+		"1");
+	check(mrb, "dir.block",
+		"d = \"/tmp/port9.d4\";"
+		" Dir.rmdir(d) if Dir.exist?(d); Dir.mkdir(d);"
+		" File.write(d + \"/z\", \"\");"
+		" v = Dir.open(d) { |o| o.read };"
+		" File.delete(d + \"/z\"); Dir.rmdir(d); v.class.to_s",
+		"\"String\"");
+	check(mrb, "dir.mkdir",
+		"m = \"/tmp/port9.mk\";"
+		" Dir.rmdir(m) if Dir.exist?(m);"
+		" r1 = Dir.exist?(m); Dir.mkdir(m); r2 = Dir.exist?(m);"
+		" Dir.rmdir(m); r3 = Dir.exist?(m); [r1, r2, r3]",
+		"[false, true, false]");
+	check(mrb, "dir.pwd",
+		"old = Dir.pwd; Dir.chdir(\"/tmp\"); p = Dir.pwd;"
+		" Dir.chdir(old); [p, old == Dir.pwd]",
+		"[\"/tmp\", true]");
+	check(mrb, "dir.notdir",
+		"f = \"/tmp/port9.d5\"; File.write(f, \"\");"
+		" r = Dir.exist?(f); File.delete(f); r",
+		"false");
 
 	section("time (port9/time9.c)");
 	/*
@@ -416,6 +488,42 @@ main(void)
 	 * and not 0.05 ms.
 	 */
 	check_sleep(mrb);
+
+	section("time and strftime");
+	check(mrb, "time.at",
+		"t = Time.at(0).utc;"
+		" [t.to_i, t.year, t.month, t.day, t.hour, t.min, t.sec]",
+		"[0, 1970, 1, 1, 0, 0, 0]");
+	check(mrb, "time.utc",
+		"Time.utc(2024, 3, 9, 14, 5, 6).strftime(\"%Y-%m-%d %H:%M:%S\")",
+		"\"2024-03-09 14:05:06\"");
+	/*
+	 * One case per format family, so a failure names the conversion.  2024-03-09
+	 * is a Saturday, day 69 of a leap year, ISO week 10; %s exercises timegm.
+	 */
+	check(mrb, "time.strftime",
+		"t = Time.utc(2024, 3, 9, 14, 5, 6);"
+		" [t.strftime(\"%a %A\"), t.strftime(\"%b %B\"), t.strftime(\"%e\"),"
+		"  t.strftime(\"%j %V %u %w\"), t.strftime(\"%I:%M %p\"),"
+		"  t.strftime(\"%F %T\"), t.strftime(\"%D\"), t.strftime(\"%s\")]",
+		"[\"Sat Saturday\", \"Mar March\", \" 9\", \"069 10 6 6\", \"02:05 PM\","
+		" \"2024-03-09 14:05:06\", \"03/09/24\", \"1709993106\"]");
+	check(mrb, "time.to_s",
+		"t = Time.at(0); [t.to_s.size, t.utc.to_s, t.utc.zone]",
+		"[25, \"1970-01-01 00:00:00 UTC\", \"UTC\"]");
+	check(mrb, "time.arith",
+		"a = Time.at(0).utc; b = Time.at(3600).utc;"
+		" [(a + 60).to_i, (b - a).to_i, a < b, a == a]",
+		"[60, 3600, true, true]");
+	check(mrb, "time.now",
+		"t = Time.now; [t.class.to_s, t.to_i > 1000000000]",
+		"[\"Time\", true]");
+	check(mrb, "time.file",
+		"File.write(\"/tmp/port9.t1\", \"x\");"
+		" m = File.mtime(\"/tmp/port9.t1\"); a = File.atime(\"/tmp/port9.t1\");"
+		" File.delete(\"/tmp/port9.t1\");"
+		" [m.class.to_s, m.to_i > 1000000000, a.class.to_s]",
+		"[\"Time\", true, \"Time\"]");
 
 	section("gc");
 	check(mrb, "gc.cycle",	"a = []; 100.times { a = [a, {k: a}] }; GC.start; a.size", "2");
@@ -443,6 +551,8 @@ main(void)
 	check(mrb, "diag.fix",	"[2**40, (2**40) + 1, -(2**40), (1 << 40)]",	0);
 	check(mrb, "diag.cmp",	"[-7 < 0, -7 == -7, (-7).abs, -7.to_s]",	0);
 	check(mrb, "diag.float",	"[(1.0/3).to_s, (0.1 + 0.2).to_s, 1.0e20.to_s]",	0);
+	/* shows the machine clock: a bogus date here explains any Time failure */
+	check(mrb, "diag.time",	"[Time.now.to_i, Time.now.to_s]",	0);
 	/*
 	 * mruby-errno probe: shows whether the gem is linked and which numbers it
 	 * baked in (they come from the generator host's errno.h, not from
@@ -450,6 +560,15 @@ main(void)
 	 * gem is added.
 	 */
 	check(mrb, "diag.errno",	"[Errno::ENOENT::Errno, Errno::EACCES::Errno, Errno::EIO::Errno]",	0);
+	/* shows whether File.stat populated its ivars at all */
+	check(mrb, "diag.stat",
+		"st = File.stat(\"/tmp\");"
+		" [st.class.to_s, st.instance_variables, st.size, st.mode]",	0);
+	/* whether this file server reports "." and ".." as entries (9front: no) */
+	check(mrb, "diag.dir",
+		"d = \"/tmp/port9.dd\"; Dir.rmdir(d) if Dir.exist?(d); Dir.mkdir(d);"
+		" e = Dir.entries(d); c = Dir.children(d); Dir.rmdir(d);"
+		" [e.size, e.include?(\".\"), c.size]",	0);
 	/*
 	 * mruby's own string->float parser is off by one ulp for some inputs:
 	 * "0.3" is computed as 3.0 * 1e-1 = 0.30000000000000004, which is also

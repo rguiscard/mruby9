@@ -29,6 +29,7 @@
  */
 void	mrb9_errno_init(mrb_state *mrb);
 void	mrb9_seterrno(void);
+void	mrb9_sys_fail(mrb_state *mrb, const char *what);
 char*	mrb9_errmsg(void);
 
 /*
