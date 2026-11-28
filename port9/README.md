@@ -21,8 +21,12 @@ layer); `selftest.c` is the regression suite.
 
 ```
 cd /workspace/port9
-mk          # or: mk all
-./hello     # expected: Result: [2, 4, 6]
+mk            # or: mk all — builds ./hello
+mk selftest   # builds ./selftest (113 cases)
+mk mruby      # builds ./mruby, the script runner
+
+./hello       # expected: Result: [2, 4, 6]
+./mruby t/hello.rb one two
 ```
 
 Manual equivalent (what the mkfile does):

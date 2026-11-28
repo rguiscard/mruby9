@@ -7,7 +7,8 @@
 # Nothing in this directory patches them.
 #
 #   mk            build ./hello  (7c/7l on arm64)
-#   mk selftest   build the smoke test
+#   mk selftest   build the regression test
+#   mk mruby      build the script runner (mruby9.c)
 #   mk clean
 #
 # Maintaining this against a new mruby release: see PORTING.md, and run
@@ -65,6 +66,8 @@ CORE=mruby.$O rodata.$O math9.$O compat.$O io9.$O time9.$O posix9.$O
 OFILES=$CORE hello.$O
 SELFTEST=selftest
 SELFTESTOFILES=$CORE selftest.$O
+RUNNER=mruby
+RUNNEROFILES=$CORE mruby9.$O
 
 # 9front's /$objtype/mkfile sets CFLAGS=-FTVw; we override it:
 #
@@ -140,5 +143,11 @@ compat.$O: compat.c mruby.h $HFILES mkfile
 selftest.$O: selftest.c mruby.h $HFILES mkfile
 	$CC $CFLAGS $XCFLAGS -o $target selftest.c
 
+$RUNNER: $RUNNEROFILES
+	$LD -o $target $prereq $LIBS
+
+mruby9.$O: mruby9.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target mruby9.c
+
 clean:V:
-	rm -f *.$O $TARG $SELFTEST
+	rm -f *.$O $TARG $SELFTEST $RUNNER

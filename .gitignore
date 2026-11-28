@@ -3,4 +3,5 @@
 hello
 port9/hello
 port9/selftest
+port9/mruby
 *.7

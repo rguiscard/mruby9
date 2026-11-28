@@ -68,6 +68,7 @@ port9/
                           alloca, strndup, mrb_protect
   math9.c                 C99 libm functions Plan 9 lacks
   rodata.c                mrb_ro_data_p() + one-shot layout check
+  mruby9.c                the script runner (`mruby file.rb`, `-e`, `-`, `-v`)
   selftest.c              113-case regression test (exceptions, gems, io, GC, math, parser)
 
 Total ≈2,000 lines against 97k lines of generated code.
@@ -82,7 +83,7 @@ Total ≈2,000 lines against 97k lines of generated code.
 | `time9.c` | nothing from the port | plain POSIX shims over `Tm`/`nsec()` |
 | `posix9.c` | `compat.c` (`mrb9_seterrno`) | serves `mruby-dir`'s HAL |
 | `math9.c`, `rodata.c` | nothing | independent |
-| `hello.c`, `selftest.c` | all of the above | call `mrb9_errno_init` → `mrb9_io_init` → `mrb9_time_init`, in that order |
+| `hello.c`, `selftest.c`, `mruby9.c` | all of the above | call `mrb9_errno_init` → `mrb9_io_init` → `mrb9_time_init`, in that order |
 
 Nothing in `time9.c` or `mruby-time`/`mruby-strftime` refers to `IO`, `File`
 or `Dir`: the amalgamation links without `mruby-io`, which is the proof. The
