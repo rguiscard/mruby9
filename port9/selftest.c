@@ -1,0 +1,246 @@
+/*
+ * port9/selftest.c -- regression test for the 9front port.
+ *
+ * hello.c only proves the VM can evaluate one expression.  This exercises
+ * what the port actually had to touch:
+ *
+ *   exceptions   the catch-handler table (whose struct is 16 bytes under
+ *                kencc, not the 13 the RITE format assumes), ensure/retry/
+ *                throw paths, multiple handlers in one irep
+ *   bigint       -DMRB_BIGINT_POOL_SIZE=0 plus include/mruby9.h
+ *   math         the C99 fill-ins in math9.c, including log2()/round()
+ *   strings      the mrb_ro_data_p() == FALSE path (literals are heap-copied)
+ *   gc           allocation churn and cycles
+ *   parser       a large program, the only thing that grows Bison's parse
+ *                stack past YYINITDEPTH and so exercises alloca()
+ *
+ * Each case compares `result.inspect` against an expected string, so
+ * "0 failed" is a real statement and any regression shows the actual value.
+ *
+ * Every snippet runs under mrb_protect().  Without it a raise() longjmps to
+ * mrb->jmp, which is NULL in a plain host program, and exc_throw() calls
+ * mrb_print_error() + abort() (mruby.c:25468) -- the process dies before the
+ * exception can be inspected.
+ */
+#include <u.h>
+#include <libc.h>
+#include "mruby.h"
+
+static char *cur;
+static int ncase, nfail;
+
+static mrb_value
+load_body(mrb_state *mrb, mrb_value data)
+{
+	(void)data;
+	return mrb_load_string(mrb, cur);
+}
+
+static void
+section(char *name)
+{
+	print("\n-- %s\n", name);
+}
+
+/* want == 0: informational only, value is printed but not checked */
+static void
+check(mrb_state *mrb, char *label, char *code, char *want)
+{
+	mrb_value v, s;
+	mrb_bool err = 0;
+	char *got;
+
+	ncase++;
+	cur = code;
+	v = mrb_protect(mrb, load_body, mrb_nil_value(), &err);
+	if(err || mrb->exc) {
+		mrb->exc = 0;
+		print("FAIL %-16s raised%s%s\n", label,
+			want ? ", expected " : "", want ? want : "");
+		nfail++;
+		return;
+	}
+	s = mrb_funcall(mrb, v, "inspect", 0);
+	if(mrb->exc) {
+		mrb->exc = 0;
+		print("FAIL %-16s inspect raised\n", label);
+		nfail++;
+		return;
+	}
+	got = mrb_str_to_cstr(mrb, s);
+	if(want == 0) {
+		print("     %-16s %s\n", label, got);
+		return;
+	}
+	if(strcmp(got, want) == 0) {
+		print("ok   %-16s %s\n", label, got);
+		return;
+	}
+	print("FAIL %-16s got %s, expected %s\n", label, got, want);
+	nfail++;
+}
+
+/*
+ * A program big enough to grow Bison's parse stack.  YYINITDEPTH is 200
+ * entries and the initial stack is a local array, so anything past that goes
+ * through YYSTACK_ALLOC -> alloca() (compat.c).
+ */
+#define BIGSTMT 2000
+static char bigprog[BIGSTMT * 12 + 32];
+
+static void
+build_big(void)
+{
+	int i, n;
+
+	n = snprint(bigprog, sizeof bigprog, "x = 0\n");
+	for(i = 0; i < BIGSTMT; i++)
+		n += snprint(bigprog + n, sizeof bigprog - n, "x = x + 1\n");
+	snprint(bigprog + n, sizeof bigprog - n, "x\n");
+}
+
+/*
+ * Deeply nested brackets: exercises parser *recursion* (C stack) rather than
+ * the Bison stack, plus recursive Array#flatten.
+ */
+#define DEPTH 200
+static char deepprog[2 * DEPTH + 32];
+
+static void
+build_deep(void)
+{
+	int i, n = 0;
+
+	for(i = 0; i < DEPTH; i++)
+		deepprog[n++] = '[';
+	deepprog[n++] = '1';
+	for(i = 0; i < DEPTH; i++)
+		deepprog[n++] = ']';
+	snprint(deepprog + n, sizeof deepprog - n, ".flatten.size");
+}
+
+int
+main(void)
+{
+	mrb_state *mrb;
+
+	mrb = mrb_open();
+	if(mrb == 0) {
+		print("mrb_open failed\n");
+		return 1;
+	}
+
+	section("basics");
+	check(mrb, "map",	"[1,2,3].map { |x| x * 2 }",		"[2, 4, 6]");
+	check(mrb, "nested",	"def f(n); n == 0 ? 0 : f(n-1) + 1; end; f(200)", "200");
+	check(mrb, "string",	"\"abc\".inspect",			"\"\\\"abc\\\"\"");
+	check(mrb, "hash",	"h = Hash.new { |h,k| h[k] = k.to_s }; h[1]", "\"1\"");
+
+	section("exceptions (catch-handler table)");
+	check(mrb, "rescue",	"begin; raise 'boom'; rescue => e; e.message; end", "\"boom\"");
+	check(mrb, "ensure",	"a = []; begin; a << 1; ensure; a << 2; end; a", "[1, 2]");
+	check(mrb, "rescue.multi",
+		"def h; begin; raise 'a'; rescue; 1; end + begin; raise 'b'; rescue; 2; end; end; h", "3");
+	check(mrb, "rescue.nest",
+		"begin; begin; raise 'in'; rescue; raise 'out'; end; rescue => e; e.message; end", "\"out\"");
+	check(mrb, "ensure.ret",  "def g; begin; return 1; ensure; end; 2; end; g", "1");
+	check(mrb, "ensure.err",  "def g; begin; raise 'x'; ensure; end; rescue; 2; end; g", "2");
+	check(mrb, "ensure.break",
+		"a = []; 3.times { |i| begin; break if i == 1; ensure; a << i; end }; a", "[0, 1]");
+	check(mrb, "retry",	"n = 0; begin; n += 1; raise 'x' if n < 3; rescue; retry; end; n", "3");
+	check(mrb, "catch.throw",
+		"catch(:done) { 1.upto(5) { |i| throw :done, i if i == 3 }; 0 }", "3");
+
+	section("blocks, procs, dispatch");
+	check(mrb, "lambda",	"f = ->(x) { x * 2 }; f.(21)",			"42");
+	check(mrb, "closure",	"a = 10; f = proc { |x| a + x }; f.call(5)",	"15");
+	check(mrb, "symproc",	"%w[a b].map(&:upcase)",			"[\"A\", \"B\"]");
+	check(mrb, "defmethod",	"class C; define_method(:twice) { |x| x * 2 }; end; C.new.twice(4)", "8");
+	check(mrb, "missing",
+		"class M; def method_missing(n, *a); \"mm:#{n}\"; end; end; M.new.zzz", "\"mm:zzz\"");
+
+	section("fiber and enumerator");
+	check(mrb, "fiber",	"f = Fiber.new { Fiber.yield 1; 2 }; [f.resume, f.resume]", "[1, 2]");
+	check(mrb, "enum.next",	"e = [10,20].each; [e.next, e.next]",		"[10, 20]");
+	check(mrb, "enum.slice", "(1..3).each_slice(2).to_a",			"[[1, 2], [3]]");
+	check(mrb, "enum.lazy",
+		"(1..Float::INFINITY).lazy.map { |x| x * 2 }.first(3)",		"[2, 4, 6]");
+
+	section("integers and bignums");
+	check(mrb, "int.edge",	"[2**62, 2**63, -(2**63), 2**64]",
+		"[4611686018427387904, 9223372036854775808, -9223372036854775808, 18446744073709551616]");
+	check(mrb, "int.bits",	"(2**100).to_s(2).size",			"101");
+	check(mrb, "int.divmod", "[-7.divmod(2), -7 % 3]",			"[[-4, 1], 2]");
+	check(mrb, "int.roundtrip", "[(2**200).to_s.to_i == 2**200, \"-123456789012345678\".to_i]",
+		"[true, -123456789012345678]");
+	check(mrb, "bigint",	"(2**200).to_s",
+		"\"1606938044258990275541962092341162602522202993782792835301376\"");
+
+	section("floats and math9.c");
+	check(mrb, "float.inf",	"1.0/0",					"Infinity");
+	check(mrb, "float.nan",	"[(0.0/0.0).nan?, (1.0/0.0).infinite?]",	"[true, 1]");
+	check(mrb, "float.max",	"Float::MAX > 1.0e308",				"true");
+	check(mrb, "float.round", "[-2.5.round, 2.5.round]",			"[-3, 3]");
+	/*
+	 * String#to_f goes through libc strtod(), so this is the port-relevant
+	 * direction.  (Float#to_s uses mruby's own mrb_format_float() with 15
+	 * significant digits, which does not round-trip by design; that is
+	 * amalgam code, identical on every platform -- see diag.float.)
+	 */
+	check(mrb, "float.strtod",
+		"[\"0.3333333333333333\".to_f == 1.0/3,"
+		" \"0.30000000000000004\".to_f == 0.1 + 0.2,"
+		" \"1e10\".to_f == 1.0e10,"
+		" \"-0.0\".to_f == 0.0]",				"[true, true, true, true]");
+	check(mrb, "math.cbrt",	"Math.cbrt(27)",				"3.0");
+	check(mrb, "math.log2",	"Math.log2(8)",					"3.0");
+	check(mrb, "math.log1p", "Math.log1p(0.0)",				"0.0");
+	check(mrb, "math.expm1", "Math.expm1(0.0)",				"0.0");
+	check(mrb, "math.asinh", "Math.asinh(0.0)",				"0.0");
+	check(mrb, "math.atanh", "Math.atanh(0.0)",				"0.0");
+	check(mrb, "math.erf",	"Math.erf(0.0)",				"0.0");
+	check(mrb, "math.hypot", "Math.hypot(3,4)",				"5.0");
+	check(mrb, "rational",	"[(Rational(1,3) * 3).to_i, (Rational(1,3) + Rational(1,6)).to_s]",
+		"[1, \"1/2\"]");
+	check(mrb, "complex",	"Complex(3,4).abs",				"5.0");
+
+	section("strings and collections");
+	check(mrb, "str.nul",	"\"a\\0b\".bytes",				"[97, 0, 98]");
+	check(mrb, "str.mul",	"\"ab\" * 3",					"\"ababab\"");
+	check(mrb, "str.chars",	"\"abc\".each_char.to_a",			"[\"a\", \"b\", \"c\"]");
+	check(mrb, "array.nils", "Array.new(3)",				"[nil, nil, nil]");
+	check(mrb, "array.gap",	"a = []; a[3] = 1; a",				"[nil, nil, nil, 1]");
+	check(mrb, "hash.default", "h = Hash.new(0); h[:a] += 1; h[:a]",	"1");
+	check(mrb, "set.ops",	"(Set[1,2] | Set[2,3]).to_a.sort",		"[1, 2, 3]");
+
+	section("gc");
+	check(mrb, "gc.cycle",	"a = []; 100.times { a = [a, {k: a}] }; GC.start; a.size", "2");
+	check(mrb, "gc.strings", "s = []; 3000.times { |i| s << \"s#{i}\" }; GC.start; s[-1]",
+		"\"s2999\"");
+	check(mrb, "gc",	"a = []; 20000.times { a << 'x' * 50 }; GC.start; a.size", "20000");
+
+	section("parser (Bison alloca path, recursion)");
+	build_big();
+	check(mrb, "parser.big", bigprog, "2000");
+	build_deep();
+	check(mrb, "parser.deep", deepprog, "1");
+
+	/*
+	 * Informational: narrows down any negative-integer problem.  If
+	 * diag.lit is wrong, the literal is mis-emitted at compile time; if it
+	 * is right but diag.mod is wrong, the operator is at fault; if only
+	 * large magnitudes fail, the fixnum range/encode path is.
+	 */
+	section("diagnostics (informational)");
+	check(mrb, "diag.lit",	"[-7]",					0);
+	check(mrb, "diag.arith", "[-7, 0 - 7, 7 * -1, -(7), 7 - 14]",	0);
+	check(mrb, "diag.mag",	"[-1, -2, -7, -8, -100, -255, -256, -257]",	0);
+	check(mrb, "diag.mod",	"[-7 % 3, -8 % 3, 7 % 3, -7 % 2, -7 / 2]",	0);
+	check(mrb, "diag.fix",	"[2**40, (2**40) + 1, -(2**40), (1 << 40)]",	0);
+	check(mrb, "diag.cmp",	"[-7 < 0, -7 == -7, (-7).abs, -7.to_s]",	0);
+	check(mrb, "diag.float",	"[(1.0/3).to_s, (0.1 + 0.2).to_s, 1.0e20.to_s]",	0);
+
+	mrb_close(mrb);
+	print("\n%d cases, %d failed\n", ncase, nfail);
+	return nfail != 0;
+}

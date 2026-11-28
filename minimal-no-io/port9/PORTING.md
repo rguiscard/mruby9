@@ -1,0 +1,638 @@
+# Porting mruby to 9front — maintainer's guide
+
+How `port9/` adapts the generated `mruby.c`/`mruby.h` amalgamation to 9front,
+what to re-check when the amalgamation is regenerated (new mruby release, new
+gem set), and what to do when a new gem such as `mruby-io` arrives.
+
+Tested with: mruby amalgamation built on macOS/arm64 (23 gems, `MRB_INT64`,
+word boxing), 9front arm64, kencc `7c`/`7l`.
+
+| Document | Contents |
+|---|---|
+| §1 | ground rules |
+| §2 | what the port layer is |
+| §3 | the 9front facts everything else follows from |
+| §4 | workaround catalogue (symptom → cause → neutralisation → re-check) |
+| §5 | release upgrade procedure |
+| §6 | `check-port.sh` |
+| §7 | adding a gem: `mruby-io` worked example |
+| §8 | debugging playbook (error message → cause) |
+| §9 | invariants and their runtime checks |
+
+---
+
+## 1. Ground rules
+
+1. **`mruby.c` and `mruby.h` are never edited.** They are generated; hand edits
+   are lost on the next release and hide real incompatibilities. Everything
+   lives in `port9/` and is applied through three mechanisms only:
+   * `-D` flags on the `7c` command line (see the mkfile),
+   * headers in `port9/include/` that shadow the system ones on the `-I` path,
+   * our own `.c` files (`compat.c`, `math9.c`, `rodata.c`).
+2. **Every workaround must be justified by a kencc/9front fact, not by
+   taste.** §3 lists those facts with the source lines that establish them, so
+   a future maintainer can tell "still true" from "stale".
+3. **Re-check, don't assume.** `check-port.sh` (§6) mechanically verifies each
+   assumption against the current amalgamation.
+4. **Silence is not success.** The build runs with `-w` off and `-T` off
+   (§4.9), so warnings and type-signature mismatches are not reported. The
+   runtime layout check in `rodata.c` and `selftest` are the substitute.
+
+---
+
+## 2. What the port layer is
+
+```
+port9/
+  mkfile                  build (7c/7l), all flags documented inline
+  check-port.sh           verifies port9/'s assumptions against mruby.c/mruby.h
+  PORTING.md              this file
+  include/                missing ISO headers + guarded wrappers
+    u.h                   guarded shadow of /$objtype/include/u.h
+    libc.h                guarded wrapper: <u.h> then /sys/include/libc.h
+    stdio.h ctype.h       wrappers + the few missing declarations
+    stddef stdint inttypes limits float errno assert string stdlib
+    setjmp stdarg unistd sys/types math mruby9
+  compat.c                errno, exit, isatty, alloca, strndup, mrb_protect
+  math9.c                 C99 libm functions Plan 9 lacks
+  rodata.c                mrb_ro_data_p() + one-shot layout check
+  selftest.c              61-case regression test (exceptions, gems, GC, math, parser)
+```
+
+Total ≈1,250 lines against 90k lines of generated code.
+
+---
+
+## 3. The 9front facts that drive the port
+
+### 3.1 Plan 9 C is ILP32 with 64-bit pointers
+
+`cmd/7c/txt.c:1411` (`ewidth[]`), arm64:
+
+```
+SZ_CHAR 1   SZ_SHORT 2   SZ_INT 4   SZ_LONG 4   SZ_IND 8   SZ_VLONG 8   SZ_DOUBLE 8
+```
+
+`long` is **32-bit**, `vlong` is the 64-bit type, pointers are 8 bytes, and
+`u.h` provides the pointer-sized aliases `usize` and `uintptr`.
+
+Consequences for the shims:
+
+| ISO type | must be | never |
+|---|---|---|
+| `size_t` | `usize` | `unsigned long` |
+| `uintptr_t` | `uintptr` | `ulong` |
+| `ptrdiff_t`, `intptr_t`, `ssize_t`, `off_t` | `vlong` | `long` |
+| `int64_t` / `uint64_t` | `vlong` / `uvlong` | — |
+| `LONG_MAX` / `ULONG_MAX` | 2³¹−1 / 2³²−1 | LP64 values |
+
+Getting this wrong shows up as `stupid shift: 32` and
+`conversion of pointer to shorter integer` in mruby.h's boxing macros, and as
+silent 32-bit truncation everywhere else. `SIZE_MAX`/`UINT64_MAX` stay 2⁶⁴−1
+because `usize` is 8 bytes.
+
+### 3.2 No ANSI headers; `u.h` is not in `/sys/include`
+
+Native `/sys/include` has no `stdint.h`, `stddef.h`, `string.h`, `stdlib.h`,
+`limits.h`, `float.h`, `setjmp.h`, `errno.h`, `inttypes.h`, `assert.h`,
+`sys/types.h`, `unistd.h`, and **no `math.h`** (only APE has one).
+
+`<u.h>` lives in `/$objtype/include` (`/arm64/include/u.h`); cpp searches
+`/$objtype/include` before `/sys/include` (`cmd/cpp/nlist.c:83-96`).
+
+`<u.h>` and `<libc.h>` have **no include guards**, and `<libc.h>` assumes
+`<u.h>` was included first (it uses `usize`, `uintptr`, `Rune`, `Tm`,
+`jmp_buf`, `va_list`). Hence the guarded wrappers, and hence `include/u.h`
+pulling the real file in by arch path so `FPdbleword` cannot be declared
+twice.
+
+### 3.3 kencc's built-in preprocessor has no `#if`
+
+`cmd/cc/macbody`, `mactab[]` implements only `ifdef`, `ifndef`, `else`,
+`endif`, plus `line`, `define`, `include`, `undef`, `pragma`. There is no
+`#if <expr>` and no `#elif`. `-p` (`cmd/cc/lex.c:5,270`) runs `/bin/cpp`, which
+supports `#elif`, `#eval`, variadic macros (`cmd/cpp/macro.c:483`) and passes
+`#pragma` lines through to kencc (only `#pragma once` is consumed), so the
+`#pragma lib "…"` autolib records still work.
+
+### 3.4 Structs are padded to a multiple of 8 bytes
+
+`cmd/7c/swt.c:595` (`align()`, `Asu2`): `w = SZ_VLONG` at the end of a struct.
+So `struct mrb_irep_catch_handler` (1 + 4 + 4 + 4 = 13 bytes) is **16** here.
+
+Every in-memory use of the catch-handler table goes through that `sizeof`
+(codegen `mruby.c:46545`, packing `:46559`, irep copy `:46428`, VM walk
+`:27914`, `:28748`), so `rescue`/`ensure` are correct. Only the RITE binary
+format — which fixes the entry stride at 13 — disagrees, so
+`mrb_dump_irep`/`mrb_load_irep` do not interoperate with other mruby builds.
+`read_irep`'s own `mrb_static_assert(sizeof(...) == 13)` is one of the asserts
+disabled in §4.5.
+
+### 3.5 Other kencc properties the port relies on
+
+| Property | Evidence | Why it matters |
+|---|---|---|
+| `//` comments, `long long`→`vlong`, `LL`/`ULL` suffixes, `inline`, `restrict`, mixed declarations, `for (int i…)` | `cmd/cc/lex.c:624,869,956,1166`; `cmd/cc/sub.c:1229`; `cmd/cc/cc.y:379,424,1152` | mruby.c is C99-flavoured; none of this needs work |
+| `inline` is a **no-op specifier** (`cc.y:1152`), so `static inline` == `static` | as above | `MRB_INLINE` functions are emitted per-TU; no inline semantics to emulate |
+| bitfields on `char`/`uchar` are "int-like" | `cmd/cc/sub.c:1590` `typeiinit[]` includes `TCHAR`,`TUCHAR` | `mrb_bool x:1` compiles |
+| `const` is ignored in type compatibility | `cmd/cc/dcl.c:996` `rsametype()` compares `etype`+`GNORET` only | mruby passing `const char*` to Plan 9's `char*` prototypes is accepted |
+| compound literals `(T){…}` parse | `cmd/cc/cc.y:675` | but see the `OELEM` gap below |
+| designated initialisers parse | `cmd/cc/cc.y:302-312` | ditto |
+| designated init inside a compound literal does **not** type-check | `cmd/cc/com.c:81` — `tcom()` has no `OELEM` case → `unknown op in type complex: ELEM` | forces `-DMRB_BIGINT_POOL_SIZE=0` (§4.4) |
+| `-T` emits per-symbol type signatures | `cmd/7c/swt.c:472` `zname()`; `7l` compares them in `cmd/7l/obj.c:768` | false positives here (§4.9) |
+| `-B` downgrades "no return at end of function" | `cmd/cc/pgen.c:79` | §4.2 |
+| `-w` gates all warnings | `cmd/cc/sub.c:1267` | quiet build |
+
+### 3.6 Native libc coverage
+
+Available: `open create read write pread pwrite seek dup pipe fstat`(3-arg 9P
+stat)` dirstat dirfstat dirwstat access remove getpid time localtime gmtime
+tm2sec errstr fd2path readn qsort`, all `mem*`/`str*` (incl. `strdup`,
+`strtod`, `strtoll`), `setjmp/longjmp`, `atexit`, `abort`, `getenv`, ctype
+macros, and the C89 math set plus `NaN/Inf/isNaN/isInf`.
+
+`libstdio.a` adds `FILE`, `printf/fprintf/snprintf/vsnprintf`,
+`fopen/fdopen/fileno/fread/fwrite/fseek/ftell/feof/ferror/setvbuf/ungetc/putc`
+and a **static** `isatty`.
+
+Missing (supplied by `port9/`): `errno`, `exit(int)`, `isatty`, `alloca`,
+`strndup`, `mrb_protect`, `isfinite`, and the C99 libm functions
+`acosh asinh atanh cbrt copysign erf erfc expm1 fmax fmin log1p log2 round
+trunc`.
+
+---
+
+## 4. Workaround catalogue
+
+Each entry: **symptom** (what you see if it is missing), **cause** (with the
+source line), **neutralisation**, **re-check**.
+
+### 4.1 `-p` — use the external ANSI preprocessor
+
+* Symptom: `unknown #: if` / `unknown #: elif`, or nothing compiles at all.
+* Cause: §3.3. mruby.h is full of `#if defined(...) && ...`.
+* Neutralisation: `-p` in `XCFLAGS`.
+* Re-check: `grep -c '^#if ' mruby.h`.
+
+### 4.2 `-B` — lenient diagnostics
+
+* Symptom: `no return at end of function: .ret` (an error) for functions that
+  end in `mrb_raise()`, e.g. `mrb_str_bytesplice`.
+* Cause: `mrb_noreturn` expands to nothing for kencc (mruby.h's chain needs
+  `__STDC_VERSION__ >= 201112L`, `__GNUC__` or `_MSC_VER`), so kencc cannot
+  know `mrb_raise` never returns and `cmd/cc/pgen.c:77` treats the function as
+  reachable-fall-through.
+* Neutralisation: `-B` (also suppresses "function not declared",
+  `cmd/cc/com.c:621`).
+* Re-check: `grep -n 'define mrb_noreturn' mruby.h` — if the non-GCC branch
+  becomes `_Noreturn`, `-B` may be droppable (but is harmless).
+
+### 4.3 `-DMRB_LINK_TIME_RO_DATA_P` — defeat a misplaced `#define`
+
+* Symptom: `syntax error, last name: 0` in `rodata.c`, i.e. our
+  `mrb_bool mrb_ro_data_p(const char *p)` rewritten into `mrb_bool FALSE {`.
+* Cause: mruby.h:1541 puts
+  `#ifndef MRB_LINK_TIME_RO_DATA_P` / `# define mrb_ro_data_p(p) FALSE`
+  **outside** the `MRB_USE_CUSTOM_RO_DATA_P` branch, so defining only
+  `MRB_USE_CUSTOM_RO_DATA_P` still macro-rewrites the name. It also means
+  mruby.c's own calls never reach the function.
+* Neutralisation: define both `-DMRB_USE_CUSTOM_RO_DATA_P` and
+  `-DMRB_LINK_TIME_RO_DATA_P`.
+* Re-check: `grep -n 'define mrb_ro_data_p' mruby.h`.
+
+### 4.4 `-DMRB_BIGINT_POOL_SIZE=0` + `include/mruby9.h`
+
+* Symptom A: `unknown op in type complex: ELEM`, `constructor list too long`,
+  `incompatible types … for op "STRUCT"` — with the pool path (any non-zero
+  value, 512 default).
+* Cause A: `MPZ_CTX_INIT` uses a compound literal with designated
+  initialisers; kencc parses it but `tcom()` has no `OELEM` case (§3.5).
+* Symptom B: `external redeclaration of: mpz_mul` (and friends), with
+  `GLOBL FUNC INT` vs `STATIC FUNC(...) VOID`.
+* Cause B: the bigint forward declarations sit **inside** the
+  `#if MRB_BIGINT_POOL_SIZE == 0 … #else` branch (mruby.c:83151-83204), so
+  setting the size to 0 drops them; calls that precede the definitions then
+  become implicit `int` declarations, and the later `static void` definition
+  conflicts (`cmd/cc/dcl.c:1389`).
+* Neutralisation: pool size 0 **plus** K&R-style re-declarations in
+  `include/mruby9.h`, enabled only for the mruby.c compile
+  (`-DMRB9_BIGINT_FWD`, `$MRB9CFLAGS` in the mkfile). An empty parameter list
+  keeps `sametype()` happy (`rsametype()` returns 1 when one side has
+  `down == T`) and the linkage stays `static`.
+* Re-check: `check-port.sh` compares the names in `mruby9.h` against
+  `mruby.c`; if the build reports `external redeclaration of: mpz_*`, add the
+  new function to `mruby9.h`.
+
+### 4.5 `mrb_static_assert` → no-op
+
+* Symptom: `array size must be a positive constant`.
+* Cause: mruby.h's portable fallback is
+  `struct { char x[(exp) ? 1 : -1]; }`; kencc does not constant-fold `?:` in
+  an array size.
+* Neutralisation: `include/libc.h` defines `mrb_static_assert(...)` as
+  `extern int _mrb_static_assert_noop` (valid at file scope and inside
+  functions); mruby.h guards its own dispatcher with
+  `#ifndef mrb_static_assert`, so ours wins.
+* Consequence: the layout invariants are unchecked at compile time — hence the
+  runtime check in `rodata.c` (§9).
+* Re-check: `grep -n 'char x\[(exp) ? 1 : -1\]' mruby.h`.
+
+### 4.6 `#undef nil`
+
+* Symptom: `syntax error, last name: void`.
+* Cause: `<u.h>` defines `nil` as `((void*)0)`, but mruby uses `nil` as a
+  plain C identifier: `mrb_value nil = mrb_nil_value();` (mruby.c:12757,
+  `ary_fill_with_nil`), `*ptr++ = nil`, `NEW_NODE(nil, NODE_NIL)`.
+* Neutralisation: `#undef nil` at the end of `include/libc.h`. Nothing in
+  `libc.h`/`stdio.h`/`ctype.h` uses the macro.
+* Re-check: `check-port.sh`.
+
+### 4.7 Guarded `u.h` shadow
+
+* Symptom: `redeclare tag: FPdbleword`.
+* Cause: `/arm64/include/u.h` has no include guard and is pulled in twice (our
+  `libc.h` wrapper, plus `/sys/include/libc.h` itself on this build).
+* Neutralisation: `include/u.h` guards it and includes
+  `"/arm64/include/u.h"` by arch path. This is the **only** arch-specific line
+  in the layer; for amd64 change it to `/amd64/include/u.h`.
+* Re-check: `check-port.sh` (system headers section).
+
+### 4.8 `size_t`/`uintptr_t` = 64-bit
+
+* Symptom: `stupid shift: 32`, `conversion of pointer to shorter integer`,
+  and silent truncation.
+* Cause: §3.1 — `unsigned long` is 32-bit.
+* Neutralisation: `include/stddef.h`, `include/stdint.h`,
+  `include/sys/types.h`, `include/limits.h` use `usize`/`uintptr`/`vlong` and
+  32-bit `LONG_MAX`.
+* Re-check: `check-port.sh` (data model section) — it only verifies mruby
+  still boxes in `uintptr_t`; the type choice itself is a 9front fact.
+
+### 4.9 `CFLAGS=-FV` — drop `-T` and `-w`
+
+* Symptom: `incompatible type signatures ac47533(mruby.7) and
+  59c1f54b(hello.7) for mrb_open`.
+* Cause: `-T` (in 9front's default `CFLAGS=-FTVw`) makes `zname()`
+  (`cmd/7c/swt.c:472`) emit a signature per symbol, which `7l` compares
+  (`cmd/7l/obj.c:768`). `signat()` (`cmd/cc/dcl.c:1099`) hashes a struct's
+  **members**, and `struct mrb_state` is incomplete at mruby.h:1122 (the
+  boxing declarations) but complete at mruby.h:1915 — so the definition in
+  mruby.c and the header-inline uses get different hashes. The ABI is fine
+  (`mrb_state` is only passed by pointer).
+* Also: `-T` makes "function not declared" an error (`cmd/cc/com.c:623`), and
+  `-w` turns on ~400 warnings (`cmd/cc/sub.c:1267`).
+* Neutralisation: `CFLAGS=-FV` in the mkfile (overrides the platform default).
+* Re-check: if a future mruby moves the `mrb_state` definition before the
+  boxing declarations, `-T` could be re-enabled as an extra safety net.
+
+### 4.10 `mrb_protect` in `compat.c`
+
+* Symptom: `undefined: mrb_protect` when a host program (or `selftest.c`) uses
+  the documented API.
+* Cause: mruby.h:6342 declares it, but the amalgamation only emits
+  `mrb_protect_error` (mruby.c:27030).
+* Neutralisation: `compat.c` implements `mrb_protect` as a trampoline over
+  `mrb_protect_error`. **Remove it** if a future amalgam starts emitting
+  `mrb_protect()` — it would be a duplicate symbol.
+* Re-check: `check-port.sh`.
+
+### 4.11 `alloca` in `compat.c`
+
+* Symptom: `undefined: alloca`.
+* Cause: Bison's skeleton hardcodes `#define YYSTACK_USE_ALLOCA 1`
+  (mruby.c:46723) and, with no `__GNUC__`, expands `YYSTACK_ALLOC` to plain
+  `alloca()` (mruby.c:50268). `-DYYSTACK_USE_ALLOCA=0` cannot win (the
+  `#define` is later) and `YYSTACK_ALLOC` is redefined unconditionally.
+* Neutralisation: `compat.c` provides `alloca()` backed by `malloc()`,
+  declared in `include/stdlib.h` (an implicit declaration would truncate the
+  pointer to `int`). The initial parse stack is a local array, so this is only
+  reached by inputs that grow the stack; those leak a few hundred bytes per
+  large parse because `YYSTACK_FREE` is a no-op in that path.
+* Proper fix, if you control regeneration: build the amalgam with
+  `YYSTACK_USE_ALLOCA 0` to get Bison's `YYMALLOC`/`YYFREE`.
+* Re-check: `grep -n 'define YYSTACK_USE_ALLOCA' mruby.c`.
+
+### 4.12 `math9.c`, `float.h`, `isfinite`
+
+* Symptom: `undefined: asinh`, `undefined: isfinite`, or
+  `name not declared: DBL_MAX_10_EXP`.
+* Cause: Plan 9's libc has the C89 set only; mruby.h defines `isfinite` only
+  for old MSVC (mruby.h:642); mruby's own fallbacks for
+  `asinh`/`acosh`/`atanh`/`cbrt`/`erf`/`erfc` are inside
+  `#if defined _MSC_VER && _MSC_VER <= 1700`.
+* Neutralisation: `include/math.h` (declarations, `isnan`/`isinf`/`isfinite`/
+  `INFINITY`/`NAN`/`HUGE_VAL` mapped onto `isNaN`/`isInf`/`Inf`/`NaN`,
+  `signbit` as a `static inline` function) and `math9.c` (implementations).
+* Re-check: `check-port.sh` cross-checks every C99 math name mruby references
+  against `include/math.h`.
+
+### 4.13 Negative integer literals: two kencc miscompilations (open)
+
+* Symptom: `-7` evaluates to `4294967289` (= `0x00000000FFFFFFF9`, i.e. -7
+  zero-extended from 32 bits). `selftest`'s `int.divmod` asserts it and
+  `diag.*` localises it.
+* This is **two independent compiler bugs**; `diag.mag` separates them:
+
+  | Ruby literal | opcode | result |
+  |---|---|---|
+  | `-1` | `OP_LOADI__1` | -1 ✓ |
+  | `-2` … `-255` | `OP_LOADINEG` | 4294967294 … 4294967041 ✗ |
+  | `-256`, `-257` | `OP_LOADI16` | -256, -257 ✓ |
+
+#### (a) `unsigned short` promotes to `unsigned int`
+
+```c
+/* cmd/cc/com.c:809-819 -- kencc's integer promotion */
+case TCHAR:  case TSHORT:   t = types[TINT];  break;
+case TUCHAR: case TUSHORT:  t = types[TUINT]; break;   /* should be TINT */
+```
+
+C requires `unsigned short` to promote to `int` (which can represent every
+`unsigned short` value); kencc promotes it to `unsigned int`. The VM's handler
+is
+
+```c
+CASE(OP_LOADINEG, BB) { SET_FIXNUM_VALUE(regs[a], -b); NEXT; }   /* b is uint16_t */
+```
+
+so `-b` is an *unsigned* negation: `0xFFFFFFF9` instead of -7, and
+`WORDBOX_SET_SHIFT_VALUE`'s `(uintptr_t)(v)` then zero-extends it. `OP_LOADI16`
+survives because it carries an explicit `(mrb_int)(int16_t)b` cast.
+
+#### (b) `(vlong)` of a negative constant zero-extends
+
+`codegen_negate` (`mruby.c`, `int32_t value = int_node(tree)->value;`) passes an
+`int` **constant** to `gen_int(..., mrb_int)`. kencc's `gmove` only sign-extends
+register sources:
+
+```c
+/* cmd/7c/txt.c:745-748 */
+case TVLONG: case TUVLONG: case TIND:
+    if(typeu[ft]) a = AMOVWU;
+    else          a = (f->op == OREGISTER) ? ASXTW : AMOVW;
+```
+
+and `7l` expands `MOVW $const, R` with the **32-bit** forms (`cmd/7l/asmout.c:487-511`,
+`AMOVZW`/`AMOVNW`), which zero the upper 32 bits. Minimal repro, no mruby:
+
+```c
+#include <u.h>
+#include <libc.h>
+void f(vlong x) { print("%lld\n", x); }
+void main(void) { f(-7); }        /* prints 4294967289 */
+```
+
+#### Options
+
+1. **Fix kencc** (proper, worth reporting): promote `TUCHAR`/`TUSHORT` to
+   `TINT` in `com.c`, and make `gmove` sign-extend non-register signed
+   sources (e.g. `SXTW` through a temporary). Bug (a) alone explains the
+   Ruby-level breakage.
+2. **Generation-time transform** of the amalgamation, applied by a script at
+   regeneration time (reviewable, not a hand edit). Both are needed:
+   * VM: `SET_FIXNUM_VALUE(regs[a], -b);` → `SET_FIXNUM_VALUE(regs[a], -(mrb_int)b);`
+   * codegen: `int32_t value = int_node(tree)->value;` → `mrb_int value = ...;`
+3. **Do nothing.** Note that `-DMRB_INT32` and the codegen transform alone do
+   **not** fix bug (a): `-b` stays unsigned and `(uintptr_t)` still
+   zero-extends. This is why the port keeps the failure visible instead of
+   papering over it.
+
+`selftest` keeps `int.divmod` asserted (expected `[[-4, 1], 2]`) so this stays
+visible until one of the above lands; `diag.lit`/`diag.mag` pinpoint which of
+the two bugs is in play.
+
+---
+
+## 5. Release upgrade procedure
+
+1. **Regenerate** `mruby.c`/`mruby.h` on the machine that has the generator
+   (macOS/arm64 here), with the same configuration: word boxing, `MRB_INT64`,
+   and the gem set you want. Record the version in this file's "Tested with"
+   line.
+2. **`./check-port.sh mruby.c mruby.h`** — every `CHECK` line is a port9
+   assumption that no longer holds. Fix `port9/`, not `mruby.c`.
+3. **`mk clean && mk`** — compile errors will point at the shims; use §8.
+   Note that `mk` cannot see flag changes, which is why `mkfile` and every
+   header in `$HFILES` are prerequisites of the objects.
+4. **`mk selftest && ./selftest`** — expect `61 cases, 1 failed`: the known
+   kencc bug in §4.13. The most
+   informative cases are `rescue.multi`/`ensure.break` (catch-handler
+   table), `bigint`/`int.edge` (pool path) and `gc`/`gc.strings` (heap-copied
+   literals).  `parser.big` is the only case that reaches `alloca()`.
+5. **Watch stderr** for `port9:` lines from the layout check (§9). Only
+   unexpected values are printed; the 16-byte catch handler is expected.
+6. **Commit** the new amalgamation together with any `port9/` changes, and
+   update the "Tested with" line.
+
+If step 3 produces `undefined: X` at link time, the fix is one of:
+`math9.c` (C99 libm), `compat.c` (libc gaps), or — for a new gem — a new
+`posix9.c` (§7).
+
+---
+
+## 6. `check-port.sh`
+
+```
+./check-port.sh [mruby.c] [mruby.h]
+```
+
+Runs on any POSIX shell (run it on the machine where you regenerate). It
+verifies, by pattern rather than by line number:
+
+* preprocessor facts (`#if` present; `_Bool` behind the C99 guard; no
+  unguarded `_Static_assert`/`_Alignas`/`_Generic`/`typeof`),
+* the data-model assumption (mruby boxes in `uintptr_t`),
+* that the names in `include/mruby9.h` still exist in `mruby.c`,
+* that the `mrb_ro_data_p`, `mrb_static_assert` and `mrb_noreturn`
+  workarounds are still needed,
+* that `YYSTACK_USE_ALLOCA 1` and the missing `mrb_protect` are still there,
+* that computed goto is still auto-disabled for non-GCC,
+* that every C99 math function mruby references is declared in
+  `include/math.h`,
+* that `__int128` and SSE2 fast paths are still behind their guards,
+* that no **new** system header appeared that 9front cannot reach (this is
+  the check that catches most release-to-release surprises),
+* the current gem list (so a new gem is visible).
+
+Exit status 1 means "review the CHECK lines". It is not a build substitute —
+`mk` plus `selftest` remain authoritative.
+
+---
+
+## 7. Adding a gem: `mruby-io` worked example
+
+### 7.1 What changes in the amalgamation
+
+A new gem appears in `gem_funcs[]` (`mrb_mruby_io_gem_init`), `mruby.c` grows
+by the gem's C and mrblib, and `mruby.h` may gain declarations. Run
+`check-port.sh` afterwards: the gem list and the include set will tell you what
+moved.
+
+### 7.2 `errno` stops being decorative
+
+Today `errno` is a plain `int` that libc never writes, which is harmless
+because nothing in the current gem set reports system errors. **`mruby-io`
+changes that**: `mrb_sys_fail` (mruby.c:25865) formats `errno` with
+`strerror`-like semantics, and `IO`/`File` errors would otherwise read
+"Success".
+
+Work needed:
+* a `mrb9_seterrno()` that reads `errstr(buf, sizeof buf)` after a failed
+  syscall and maps the message to an `errno` value ("file does not exist" →
+  `ENOENT`, "permission denied" → `EACCES`, …),
+* `strerror(int)` returning a static table entry (or the last `errstr`),
+* every shim in `posix9.c` calling `mrb9_seterrno()` on failure.
+
+Keep the existing behaviour for `readint`/`readfloat` (they set `errno = 0`
+and check `ERANGE`); Plan 9's `strtod` does not report overflow that way, so
+those checks stay inert.
+
+### 7.3 The POSIX surface mruby-io wants
+
+| mruby-io needs | 9front native | action |
+|---|---|---|
+| `open(path, flags[, mode])` | `open(char*, int)` — 2 args, Plan 9 flags (`OREAD`, `OWRITE`, `ORDWR`, `OTRUNC`, `OCEXEC`, `ORCLOSE`, `OCREATE`) | shim: translate POSIX `O_*` to Plan 9 flags, ignore `mode` (set it with `dirwstat` after create) |
+| `close read write pread pwrite` | ✓ | — |
+| `lseek(fd, off, whence)` | `seek(fd, vlong, int)` | `#define lseek seek` (same `SEEK_*` values) |
+| `fstat(fd, &st)` | `fstat(int, uchar*, int)` is the raw 9P stat; `dirfstat(fd)` → `Dir*` | shim: fill `struct stat` from `Dir` |
+| `stat(path, &st)` | `dirstat(path)` → `Dir*` | shim |
+| `struct stat`, `S_ISDIR` etc. | none | `include/sys/stat.h` with `st_mode`/`st_size`/`st_mtime`/… and `S_IF*`/`S_IS*` derived from `Dir.mode` (`DMDIR`, `DMAPPEND`, `DMEXCL`, `DMTMP`, permission bits) |
+| `fcntl(fd, F_GETFL/F_SETFL)` | ✗ | stub returning sane flags, or raise `NotImplementedError` |
+| `select` (for `IO.select`) | ✗ (libthread has `alt()`) | either implement over `alt()` (links `libthread`) or raise `NotImplementedError` |
+| `isatty` | ✗ (libstdio's is static) | ✓ `compat.c` |
+| `dup`, `dup2` | `dup(int, int)` | `#define dup2(a, b) dup(a, b)` |
+| `pipe` | ✓ | — |
+| `chmod`, `mkdir`, `rename`, `umask` | ✗ (APE only) | implement over `dirwstat`/`create`/`remove` |
+| `unlink` | `remove()` | `#define unlink remove` |
+| `getpid`, `getenv`, `access` | ✓ | — |
+| `time`, `localtime`, `gmtime`, `tm2sec` | ✓ | — |
+| `mktime`, `strftime` | ✗ (APE only) | needed by `mruby-time` (`File::Stat#mtime`); shim or accept a failure there |
+
+`mruby-io` also expects `mruby-time` for `File::Stat#mtime/atime/ctime`, so
+plan for `time.h` shims (`time_t`, `struct tm` from `Tm`) at the same time.
+
+### 7.4 Structure: `posix9.c` and the macro-after-include pattern
+
+Put the shims in a new `port9/posix9.c` with headers
+`include/sys/stat.h`, `include/fcntl.h`, `include/time.h`.
+
+The tricky part is that Plan 9 already declares some of these names with
+different signatures (`open` takes 2 args, `fstat` takes 3). The pattern that
+works:
+
+```c
+/* include/sys/stat.h */
+#ifndef _PORT9_SYS_STAT_H
+#define _PORT9_SYS_STAT_H
+#include <libc.h>              /* first: declares int fstat(int, uchar*, int) */
+
+struct stat {
+	vlong	st_size;
+	ulong	st_mode;        /* translated from Dir.mode */
+	vlong	st_mtime;
+	vlong	st_ino;
+	/* ... */
+};
+#define S_IFDIR	0x80000000UL
+#define S_ISDIR(m) (((m) & S_IFDIR) != 0)
+
+int mrb9_fstat(int, struct stat*);
+int mrb9_stat(const char*, struct stat*);
+/* the macro must come AFTER libc.h's own prototype, or that prototype gets
+   rewritten too */
+#define fstat(fd, st)	mrb9_fstat((fd), (st))
+#define stat(p, st)	mrb9_stat((p), (st))
+#endif
+```
+
+Same for `open`, using a variadic macro (kencc supports `__VA_ARGS__`):
+
+```c
+int mrb9_open(const char*, int, ...);
+#define open(...)	mrb9_open(__VA_ARGS__)
+```
+
+Add the new headers to the mkfile's `HFILES`, the new `.c` to `CORE`, and if
+you use `alt()` add `/$objtype/lib/libthread.a` to `LIBS`.
+
+### 7.5 Testing the new gem
+
+Extend `selftest.c` before believing anything: write/read a file under
+`/tmp`, `File.size`, `File.exist?`, an `IO.pipe` round trip, `IO#gets`/`each_line`,
+`IO.select` (or the documented failure), `File.open { … }` block form, and one
+deliberate failure (opening a missing file) to check the `errno`/`strerror`
+path produces a sensible message.
+
+---
+
+## 8. Debugging playbook
+
+Every message below was actually hit while bringing this port up. The first
+two are mk/rc problems, not compiler problems.
+
+| Message | Cause | Fix |
+|---|---|---|
+| `mk: mkfile:NN: syntax error; missing variable name <(TARG)>` | `$(VAR)` is GNU make | `${VAR}` (or `$VAR`) in mk context |
+| `token '{': syntax error` from rc | `${VAR}` inside a **recipe** — recipes are run by rc, where `${…}` is a block | plain `$VAR` in recipes |
+| `skipping missing include file: '/arm64/mkfile>'` | stray `>` after the mk include line | first line must be exactly `</$objtype/mkfile` |
+| `don't know how to make 'mruby.hello.rodata…'` | that include failed, so `$O` is empty | fix the first line |
+| `mk: 7l -o hello …` with no `7c` lines | stale objects: mk cannot see flag changes | `mkfile` and `$HFILES` are prerequisites now; `mk clean` |
+| `Could not find include file "/sys/include/u.h"` | `u.h` is in `/$objtype/include` | guarded shadow in `include/u.h` |
+| `redeclare tag: FPdbleword` | `u.h` included twice (no guard) | the shadow's guard |
+| `Unterminated string or char const`, `not a function`, `syntax error, last name: str` | `*/` inside a block comment in a shim (e.g. `mem*/str*`) | reword the comment |
+| `stupid shift: 32`, `conversion of pointer to shorter integer` | `size_t`/`uintptr_t` were `unsigned long` (32-bit) | `usize`/`uintptr`/`vlong` |
+| `syntax error, last name: void` | `nil` macro from `u.h` expanded in `mrb_value nil = …` | `#undef nil` |
+| `syntax error, last name: 0` | mruby.h's `#define mrb_ro_data_p(p) FALSE` | `-DMRB_LINK_TIME_RO_DATA_P` |
+| `array size must be a positive constant` | `mrb_static_assert` `?:` fallback | no-op override |
+| `external redeclaration of: mpz_*` | pool=0 dropped the bigint forward declarations | `include/mruby9.h` |
+| `unknown op in type complex: ELEM`, `constructor list too long` | designated init in a compound literal (pool ≠ 0) | keep `-DMRB_BIGINT_POOL_SIZE=0` |
+| `incompatible type signatures … for mrb_open` | `-T` + `struct mrb_state` incomplete at the declaration | drop `-T` (`CFLAGS=-FV`) |
+| `no return at end of function: .ret` | `mrb_noreturn` empty for kencc | `-B` |
+| `name not declared: DBL_MAX_10_EXP` | `include/float.h` gap | add the macro |
+| `undefined: isfinite` | mruby.h defines it only for old MSVC | macro in `include/math.h` |
+| `undefined: asinh` (etc.) | mruby's fallbacks are MSVC-only | `math9.c` |
+| `undefined: alloca` | Bison's `YYSTACK_USE_ALLOCA 1` | `compat.c` |
+| `undefined: mrb_protect` | amalgam never defines it | `compat.c` |
+| `-7` evaluates to `4294967289` | two kencc bugs: `unsigned short` promotes to `unsigned int` (`OP_LOADINEG`), and `(vlong)` of a negative *constant* zero-extends (`MOVZW`/`MOVNW`) | PORTING.md §4.13 — fix kencc, or patch both the VM handler and `codegen_negate` |
+
+---
+
+## 9. Invariants and their runtime checks
+
+Because `mrb_static_assert` is disabled (§4.5), `rodata.c`'s `layout_check()`
+re-checks the important layout invariants once, the first time mruby calls
+`mrb_ro_data_p()`:
+
+| Check | Expected | If it fails |
+|---|---|---|
+| `sizeof(struct mrb_irep_catch_handler)` | 13 or 16 (16 is kencc's padding, §3.4) | unexpected size: revisit the `.mrb` note and the struct definition |
+| `sizeof(mrb_value) == sizeof(union mrb_value_)` | equal | boxing layout broken; nothing else will work |
+| `offsetof(struct RHash, iv) == offsetof(struct RObject, iv)` | equal | kencc's bitfield packing differs from mruby's assumption — the `uint32_t size` no longer fills the padding after `tt/gc_color/frozen/flags` |
+| `sizeof(void*)` | 8 | wrong target/objtype |
+
+`selftest.c` is the behavioural counterpart: `rescue`/`ensure` exercise the
+catch table, `bigint` the pool workaround, `gc` the heap-copied literals.
+
+---
+
+## 10. Open items
+
+1. **amd64** — one line in `include/u.h`; `SZ_LONG` is 4 and `SZ_IND` 8 there
+   too, so nothing else should move.
+2. **`mrb_ro_data_p()` via `etext`/`edata`** (`-DMRB9_ETEXT_RODATA`): lets
+   literals and interned symbols point at static storage instead of being
+   copied into the heap. Startup-time win only.
+3. **`errno`** — a `strtod`/`strtoll` wrapper in `compat.c` could set `ERANGE`
+   from the result (`isinf` / clamping), restoring `RangeError` on overflow.
+4. **`alloca`** — bump arena instead of `malloc`, or regenerate with
+   `YYSTACK_USE_ALLOCA 0`.
+5. **`.mrb` interop** — needs `sizeof(struct mrb_irep_catch_handler) == 13`,
+   i.e. `#pragma pack`-style control that cannot be scoped to one struct from
+   outside the amalgamation. Regenerating with a packed-layout option, if one
+   ever exists upstream, is the only clean route.
+6. **Negative integer literals** — see §4.13. Two kencc bugs turn `-2`…`-255`
+   into `4294967294`…`4294967041`. This is the one open correctness bug.
+7. **More coverage** — the amalgamation ships no test suite, so either port
+   mruby's `test/` tree against this build or keep extending `selftest.c`
+   (Fiber, `Enumerable`, `Struct`, `sprintf`-free formatting, larger GC
+   pressure).
