@@ -4,7 +4,10 @@ How `port9/` adapts the generated `mruby.c`/`mruby.h` amalgamation to 9front,
 what to re-check when the amalgamation is regenerated (new mruby release, new
 gem set), and what to do when a new gem such as `mruby-io` arrives.
 
-Tested with: mruby amalgamation built on macOS/arm64 (27 gems, `MRB_INT64`,
+For what Ruby code can actually use, see `RUBY.md` — this file is about
+keeping the port building.
+
+Tested with: mruby amalgamation built on macOS/arm64 (36 gems, `MRB_INT64`,
 word boxing), 9front arm64, kencc `7c`/`7l`.
 
 | Document | Contents |
@@ -46,7 +49,8 @@ word boxing), 9front arm64, kencc `7c`/`7l`.
 port9/
   mkfile                  build (7c/7l), all flags documented inline
   check-port.sh           verifies port9/'s assumptions against mruby.c/mruby.h
-  PORTING.md              this file
+  PORTING.md              this file (maintainer guide)
+  RUBY.md                 what Ruby you can write: available, differing, absent
   include/                missing ISO headers + guarded wrappers
     u.h                   guarded shadow of /$objtype/include/u.h
     libc.h                guarded wrapper: <u.h> then /sys/include/libc.h
@@ -64,7 +68,7 @@ port9/
                           alloca, strndup, mrb_protect
   math9.c                 C99 libm functions Plan 9 lacks
   rodata.c                mrb_ro_data_p() + one-shot layout check
-  selftest.c              111-case regression test (exceptions, gems, io, GC, math, parser)
+  selftest.c              112-case regression test (exceptions, gems, io, GC, math, parser)
 
 Total ≈2,000 lines against 97k lines of generated code.
 
@@ -492,7 +496,7 @@ object (e.g. `nil.to_i` → `NoMethodError`).
 3. **`mk clean && mk`** — compile errors will point at the shims; use §8.
    Note that `mk` cannot see flag changes, which is why `mkfile` and every
    header in `$HFILES` are prerequisites of the objects.
-4. **`mk selftest && ./selftest`** — expect `111 cases, 1 failed`: the known
+4. **`mk selftest && ./selftest`** — expect `112 cases, 1 failed`: the known
    kencc bug in §4.13. The most
    informative cases are `rescue.multi`/`ensure.break` (catch-handler
    table), `bigint`/`int.edge` (pool path) and `gc`/`gc.strings` (heap-copied

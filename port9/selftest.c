@@ -550,6 +550,13 @@ main(void)
 	check(mrb, "diag.mod",	"[-7 % 3, -8 % 3, 7 % 3, -7 % 2, -7 / 2]",	0);
 	check(mrb, "diag.fix",	"[2**40, (2**40) + 1, -(2**40), (1 << 40)]",	0);
 	check(mrb, "diag.cmp",	"[-7 < 0, -7 == -7, (-7).abs, -7.to_s]",	0);
+	/*
+	 * Does the 4.13 bug affect *runtime* arithmetic, or only constants folded
+	 * at compile time?  Every element here is computed from a variable, so a
+	 * correct port prints [-7, -7, -7, -7].  This is what justifies the
+	 * workaround recommended in RUBY.md.
+	 */
+	check(mrb, "diag.neg",	"[a = 7; 0 - a, a * -1, -a, a - 14]",	0);
 	check(mrb, "diag.float",	"[(1.0/3).to_s, (0.1 + 0.2).to_s, 1.0e20.to_s]",	0);
 	/* shows the machine clock: a bogus date here explains any Time failure */
 	check(mrb, "diag.time",	"[Time.now.to_i, Time.now.to_s]",	0);

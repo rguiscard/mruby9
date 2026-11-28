@@ -4,10 +4,14 @@
 (generated on macOS/arm64), copied into this directory.  This directory adds
 everything needed to build them with the 9front toolchain (`7c`/`7l`).
 Nothing here edits the generated files: all adaptation happens through `-D`
-flags, shadowing headers on the `-I` path, and four extra object files.
+flags, shadowing headers on the `-I` path, and seven extra object files.
 `hello.c` is ours (a 20-line smoke test, now printing through the port's IO
 layer); `selftest.c` is the regression suite.
 
+> **Writing Ruby:** read `RUBY.md` — what is available, what differs from
+> CRuby (negative constants, `defined?`, `Dir` entries, 32-bit `Time`), and
+> what is absent with the workaround.
+>
 > **Maintaining this against a new mruby release:** read `PORTING.md` and run
 > `./check-port.sh mruby.c mruby.h` after regenerating the amalgamation.  The
 > guide records why each workaround exists, how to tell whether it is still
@@ -211,7 +215,7 @@ Design notes:
 
 ```
 mk selftest
-./selftest        # 111 cases, 1 failed (the kencc bug in PORTING.md 4.13)
+./selftest        # 112 cases, 1 failed (the kencc bug in PORTING.md 4.13)
 ```
 
 Self-checking: each case compares `result.inspect` against an expected string,
@@ -239,7 +243,7 @@ longjmps to `mrb->jmp == NULL` and `exc_throw()` calls `mrb_print_error()` +
 ## Status
 
 Working on 9front/arm64: `hello` prints `Result: [2, 4, 6]` (from Ruby, via the
-port's `puts`) and `mk selftest` passes 110 of 111 — the single failure is the
+port's `puts`) and `mk selftest` passes 111 of 112 — the single failure is the
 kencc bug in `PORTING.md` §4.13, kept on purpose — covering
 `rescue`/`ensure`/`retry`/`throw`, `Set`, `Rational`, `Complex`, mruby-bigint
 boundaries, every `math9.c` fill-in, fibers, enumerators, three GC stress
@@ -262,7 +266,7 @@ The questions that shaped the port are all answered:
 ## Suggested next steps
 
 Done: `mruby.7` compiles, `hello` links and prints `Result: [2, 4, 6]`, and
-`mk selftest` passes 110 of 111 (the one failure is §4.13).
+`mk selftest` passes 111 of 112 (the one failure is §4.13).
 
 See `PORTING.md` §10 for the full list.  In short:
 
