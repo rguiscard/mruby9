@@ -37,6 +37,7 @@
 # Redrawing uses only \r, spaces and \b: no ANSI, so it works on any console.
 
 PROMPT = "; "
+CONT = "> "            # prompt for a continued line
 HISTMAX = 200
 HISTFILE = ".rbedit.history"
 
@@ -289,6 +290,33 @@ class Editor
   end
 end
 
+# Does rc still want input?  True for an unclosed '{', an unclosed '...', and
+# a trailing backslash.  rc joins backslash-newline itself (lex.c:getnext), so
+# this only decides when to keep reading; the joining is rc's job, and so is
+# telling us the line was malformed.
+def incomplete(s)
+  depth = 0
+  i = 0
+  n = s.length
+  while i < n
+    c = s[i]
+    if c == "'"
+      j = s.index("'", i + 1)
+      return true if j.nil?
+      i = j + 1
+    elsif c == "#"
+      j = s.index("\n", i)
+      i = j.nil? ? n : j + 1
+    else
+      depth += 1 if c == "{"
+      depth -= 1 if c == "}"
+      i += 1
+    end
+  end
+  return true if depth > 0
+  s.end_with?("\\")
+end
+
 # --- environment and history files ---------------------------------------
 
 def env(name)
@@ -328,55 +356,69 @@ end
 # whatever a previous, longer line left behind), the second repaints the
 # prompt and the part of the line before the cursor, which puts the cursor in
 # the right column by construction.
-def draw(out, ed, pad, fresh)
+def draw(out, ed, pad, fresh, prompt)
   pad = 0 if fresh
-  s = PROMPT + ed.line
+  s = prompt + ed.line
   n = s.length
   width = n > pad ? n : pad
   out.write("\r" + s)
   out.write(" " * (width - n)) if width > n
-  out.write("\r" + PROMPT + ed.line[0, ed.cursor])
+  out.write("\r" + prompt + ed.line[0, ed.cursor])
   width
 end
 
-# Read one line from the console.  Returns the exit status for rbsh: 0 when
-# there is a line to run (or nothing to run), 1 at end of input.
+# Read one command from the console, continuing while rc would still want
+# input (see incomplete()).  Returns the exit status for rbsh: 0 when there is
+# something to run (or nothing to run), 1 at end of input.
 def readline
   inp = IO.open("/dev/cons", "r")
   out = IO.open("/dev/cons", "w")
   ctl = IO.open("/dev/consctl", "w")
   hist = history_load
   ctl.write("rawon")
-  code = 1
+  text = ""
+  prompt = PROMPT
+  eof = false
   begin
-    ed = Editor.new(hist)
-    pad = draw(out, ed, 0, true)
-    until ed.done
-      b = inp.read(1)
-      if b.nil?
-        ed.eof!
+    loop do
+      ed = Editor.new(hist)
+      pad = draw(out, ed, 0, true, prompt)
+      until ed.done
+        b = inp.read(1)
+        if b.nil?
+          ed.eof!
+          break
+        end
+        ed.feed(b.getbyte(0))
+        pad = draw(out, ed, pad, false, prompt)
+      end
+      out.write("\n")
+      if ed.outcome == :eof
+        eof = true
+        text = ""
         break
       end
-      ed.feed(b.getbyte(0))
-      pad = draw(out, ed, pad, false)
+      if ed.outcome == :interrupt
+        text = ""               # ^C abandons the whole construct
+        break
+      end
+      text = (text == "") ? ed.line : text + "\n" + ed.line
+      break unless incomplete(text)
+      prompt = CONT
     end
-    out.write("\n")
-    if ed.outcome == :line
-      hist << ed.line
-      hist.shift while hist.length > HISTMAX
-      history_save(hist)
-      $stdout.write(ed.line + "\n")
-      code = 0
-    elsif ed.outcome == :eof
-      code = 1
-    else
-      code = 0                    # empty line or ^C: run nothing
+    if !eof && text != ""
+      if !text.include?("\n")      # the history file is line based
+        hist << text
+        hist.shift while hist.length > HISTMAX
+        history_save(hist)
+      end
+      $stdout.write(text + "\n")
     end
   ensure
     ctl.write("rawoff")
     ctl.close
   end
-  code
+  eof ? 1 : 0
 end
 
 # --- byte tracer (step 1) ------------------------------------------------

@@ -124,6 +124,21 @@ check("outcome: spaces only", ed("   \n").outcome, :empty)
 check("outcome: ^C runs nothing", ed("abc\x03").outcome, :interrupt)
 check("outcome: ^D ends the shell", ed("\x04").outcome, :eof)
 
+# --- when does rc want more input? ---
+check("incomplete: plain line", incomplete("ls -l"), false)
+check("incomplete: trailing backslash", incomplete("ls -l \\"), true)
+check("incomplete: backslash then space", incomplete("ls -l \\ "), false)
+check("incomplete: open brace", incomplete("for(i in a b){"), true)
+check("incomplete: closed brace", incomplete("for(i in a b){echo $i}"), false)
+check("incomplete: nested braces", incomplete("if(test -e x){{echo hi}"), true)
+check("incomplete: open quote", incomplete("echo 'abc"), true)
+check("incomplete: closed quote", incomplete("echo 'abc'"), false)
+check("incomplete: brace inside quotes", incomplete("echo '}'"), false)
+check("incomplete: backslash inside quotes", incomplete("echo 'a\\'"), false)
+check("incomplete: brace in a comment", incomplete("echo hi # {"), false)
+check("incomplete: multiline block", incomplete("fn f {\n\techo hi\n"), true)
+check("incomplete: completed block", incomplete("fn f {\n\techo hi\n}"), false)
+
 if $fail == 0
   puts "all ok"
 else
