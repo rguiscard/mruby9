@@ -29,7 +29,15 @@ mk mruby      # builds ./mruby, the script runner
 ./mruby examples/hello.rb one two
 ./mruby examples/cal.rb 11 2026
 ./mruby examples/wttr.rb            # needs: h9 --net-allow 'tcp!wttr.in!80' rc
+./mruby examples/rbedit_test.rb     # editor tests, no console needed
+rc examples/rbsh                    # rc with editing, history, completion
 ```
+
+`examples/rbsh` is an installed-shaped tool, not a demo: the header has the
+three `cp` lines that put `mruby` in `/$cputype/bin`, `rbedit.rb` in
+`/rc/lib` and `rbsh` in `/rc/bin`, after which `rbsh` is just a command.  It
+is a *front end* to rc -- the line is edited in Ruby and executed by rc with
+`. -i` -- so nothing about rc's semantics changes.
 
 Manual equivalent (what the mkfile does):
 

@@ -1,6 +1,8 @@
+#!/bin/rc
 # examples/rbsh -- rc with line editing, history and completion in front of it.
 #
-#   cd port9 && rc examples/rbsh
+#   rc examples/rbsh            (from the port directory)
+#   rbsh                        (once installed, see below)
 #
 # There is no new shell here: the editor (rbedit) writes one command line to
 # stdout, and '. -i' runs that line in this rc, so variables, functions and
@@ -21,19 +23,33 @@
 # top of the body would save the wrong thing.  It is saved right after the
 # user's command, and restored right before the next one.
 #
-# To install: copy this to /rc/bin/rbsh and set $rbedit, e.g.
-#	rbedit=(mruby /usr/glenda/port9/examples/rbedit.rb)
+# Installing.  Plan 9 has no /usr/local: /bin is a union of /$cputype/bin and
+# /rc/bin (cmd/lp/lp.rc: bind /$cputype/bin /bin; bind -a /rc/bin /bin), so
+# compiled programs go in /$cputype/bin and scripts in /rc/bin.  /rc/lib holds
+# rc's own library files (rcmain lives there), which is where rbedit.rb belongs.
+#
+#	cp mruby              /$cputype/bin/mruby
+#	cp examples/rbedit.rb /rc/lib/rbedit.rb
+#	cp examples/rbsh      /rc/bin/rbsh
+#
+# The kernel honours #!, so /rc/bin/rbsh is executable as it stands (9/port/
+# sysproc.c: a file without an a.out magic is retried as "#! interpreter").
 #
 # $rbedit must hold *absolute* paths: the shell changes directory, and a
 # relative script path (or an interpreter found through '.' in $path) stops
-# resolving after the first cd.  So both are resolved here, once, before the
-# loop starts -- using the port's own ./mruby when it is sitting next to us.
+# resolving after the first cd.  So both are resolved once, here, before the
+# loop starts: the installed location first, else the port directory, using
+# the port's own ./mruby when it is sitting next to us.
 
 if(~ $#rbedit 0) {
-	p=`{pwd}
-	rbedit=(mruby $p^/examples/rbedit.rb)
-	if(test -x $p^/mruby)
-		rbedit=($p^/mruby $p^/examples/rbedit.rb)
+	if(test -e /rc/lib/rbedit.rb)
+		rbedit=(mruby /rc/lib/rbedit.rb)
+	if not {
+		p=`{pwd}
+		rbedit=(mruby $p^/examples/rbedit.rb)
+		if(test -x $p^/mruby)
+			rbedit=($p^/mruby $p^/examples/rbedit.rb)
+	}
 }
 
 fn sigexit { rm -f /tmp/rbsh.$pid }

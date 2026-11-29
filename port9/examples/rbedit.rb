@@ -39,7 +39,7 @@
 PROMPT = "; "
 CONT = "> "            # prompt for a continued line
 HISTMAX = 200
-HISTFILE = ".rbedit.history"
+HISTFILE = "rbedit.history"    # under $home/lib: Plan 9 has no dotfile habit
 LISTMAX = 40           # more candidates than this are counted, not printed
 
 NAMES = {
@@ -361,7 +361,7 @@ end
 def hist_path
   home = env("home")
   home = Dir.pwd if home.nil?
-  home + "/" + HISTFILE
+  home + "/lib/" + HISTFILE
 end
 
 def history_load
@@ -375,8 +375,17 @@ def history_load
 end
 
 def history_save(hist)
+  p = hist_path
+  i = p.rindex("/")
+  if i != nil && i > 0
+    d = p[0, i]
+    begin
+      Dir.mkdir(d) unless File.exist?(d)
+    rescue
+    end
+  end
   begin
-    File.write(hist_path, hist.join("\n") + "\n")
+    File.write(p, hist.join("\n") + "\n")
   rescue
   end
 end
