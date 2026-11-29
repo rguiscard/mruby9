@@ -29,6 +29,7 @@ mk mruby      # builds ./mruby, the script runner
 ./mruby examples/hello.rb one two
 ./mruby examples/cal.rb 11 2026
 ./mruby examples/wttr.rb            # needs: h9 --net-allow 'tcp!wttr.in!80' rc
+rc examples/https example.com       # https via /bin/tlsclient (TLS 1.2)
 ./mruby examples/rbedit_test.rb     # editor tests, no console needed
 rc examples/rbsh                    # rc with editing, history, completion
 ```

@@ -1,0 +1,43 @@
+#!/bin/rc
+# examples/https -- fetch a URL over https through /bin/tlsclient.
+#
+#   rc examples/https example.com            (from the port directory)
+#   https example.com                        (once installed)
+#   rc examples/https example.com / head     (default: path /, mode head)
+#   rc examples/https 1.1.1.1 /cdn-cgi/trace body
+#
+# tlsclient owns the handshake and dups the plaintext connection to stdin and
+# stdout; https.rb writes the request to stdout and reads the response from
+# stdin.  See the top of https.rb for why TLS is not done in Ruby.
+#
+# In-tree, $rb falls back to ./mruby next to us; installed, mruby comes from
+# $path and the script from /rc/lib.
+
+if(~ $#* 0) {
+	echo 'usage: https HOST [PATH]' >[1=2]
+	exit usage
+}
+
+# The TLS device is #a, and the boot script binds it into /net
+# (9/boot/bootrc: bind -qa '#a' /net).  Without that bind /net/tls does not
+# exist and tlsclient fails with "file does not exist: '/net/tls'", which
+# says nothing about whether the kernel has the device at all.
+if(! test -e /net/tls) {
+	bind -a '#a' /net >[2]/dev/null
+	if(! test -e /net/tls) {
+		echo 'https: no TLS device: /net/tls missing, and bind -a #a /net failed' >[1=2]
+		echo 'https: this kernel has no devtls; webfs is the user-space alternative' >[1=2]
+		exit 'no tls'
+	}
+}
+
+if(test -e /rc/lib/https.rb)
+	rb=(mruby /rc/lib/https.rb)
+if not {
+	p=`{pwd}
+	rb=(mruby $p^/examples/https.rb)
+	if(test -x $p^/mruby)
+		rb=($p^/mruby $p^/examples/https.rb)
+}
+
+tlsclient -n $1 'tcp!'^$1^'!443' $rb $1 $2 $3

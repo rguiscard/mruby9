@@ -227,8 +227,63 @@ that bite if you skip them:
 
 ### https
 
-Not possible this way: TLS is libsec's `tlsClient()`, not a file. The route is
-`webfs`, which speaks HTTP *and* https and exposes each URL as files:
+TLS is not a file you can open: the kernel's `#a` device is only the record
+layer — its ctl takes `fd`, `version`, `secret`, `changecipher`, `opened`,
+i.e. keys already derived — while the handshake and the certificate work are
+libsec's `tlsClient()` in user space. So you cannot speak TLS from Ruby, and
+binding `pushtls` would not help either (it wants a pre-shared secret).
+
+Let `/bin/tlsclient` do the handshake and hand your script the plaintext
+socket. `examples/https.rb` is the whole recipe; the shape is:
+
+```rc
+# in rc, once, before the first https fetch:
+bind -a '#a' /net
+
+tlsclient -n example.com 'tcp!example.com!443' mruby https.rb example.com /
+```
+
+`tlsclient` dups the connection to stdin and stdout and leaves stderr alone,
+so inside the script:
+
+```ruby
+net = IO.new(1)          # the TLS connection, outbound
+con = IO.new(0)          # the same connection, inbound
+net.write("GET / HTTP/1.0\r\nHost: example.com\r\nConnection: close\r\n\r\n")
+head = ""
+loop do
+  c = con.read(1)
+  break if c.nil?
+  head += c
+  break if head.end_with?("\r\n\r\n")
+end
+$stderr.write(head)      # fd 2 is the terminal; fd 1 is the network
+```
+
+Three things to get right:
+
+* **`bind -a '#a' /net` first.** `/net/tls` exists only because the boot script
+  makes it (`9/boot/bootrc`: `bind -qa '#a' /net`). Without it `tlsclient`
+  fails with `file does not exist: '/net/tls'`, which is a namespace problem,
+  not a missing driver. Verified on this image: the device is present.
+* **`-n host` is not optional.** SNI is sent only when `conn->serverName` is
+  set (`libsec/port/tlshand.c:502`), and most hosts behind a CDN serve nothing
+  useful without it.
+* **No certificate is verified** unless you add `-t /sys/lib/tls/<name>`. That
+  proves TLS *works*, not that the peer is *trusted*.
+* **A TLS stream has no end of file.** When the peer closes, the device reports
+  `tls hungup` (EIO) rather than returning 0 — a clean `close_notify` takes the
+  same path (`9/port/devtls.c:1079`). So `read` with no argument always raises
+  on a TLS connection, and because our `read_all` buffers before raising, the
+  bytes already read are lost with it. Read a known `Content-Length` exactly,
+  or a byte at a time and treat the error as end of stream — that is what
+  `examples/https.rb` does.
+
+This 9front's TLS tops out at **1.2** (`libsec/port/tlshand.c`:
+`ProtocolVersion = TLS12Version`), so a host that requires TLS 1.3 cannot be
+reached at all. Verified against `example.com` (Cloudflare, 1.2 accepted).
+
+`webfs` is the alternative, and it does TLS in user space so it needs no `#a`:
 
 ```
 f = IO.open("/mnt/web/clone", "r+")
@@ -238,11 +293,9 @@ f.close
 puts File.read("/mnt/web/#{n}/body")
 ```
 
-Caveats: `webfs -A curl` must already be running with `/mnt/web` mounted (a
-script cannot do the `bind`), and this 9front's TLS tops out at **1.2**
-(`libsec/port/tlshand.c`: `ProtocolVersion = TLS12Version`), so a host that
-requires TLS 1.3 cannot be reached at all. https through webfs has not been
-verified on this image yet.
+but `webfs -A curl` must already be running with `/mnt/web` mounted — a script
+cannot do the `bind` itself — which is why `tlsclient` is the recommended
+route.
 
 ---
 
@@ -411,7 +464,7 @@ needing threads or sockets.
 | `sleep 0.5` | `sleep 0.5` — works, and really is half a second |
 | `$stdin.gets` / `gets` | `IO.new(0).gets` |
 | `t.to_s` for exact floats | `sprintf("%.17g", t)` |
-| `Net::HTTP.get(uri)` | §2a: `/net/tcp` by hand for http; `webfs` for https |
+| `Net::HTTP.get(uri)` | §2a: `/net/tcp` by hand for http; `tlsclient` for https |
 
 ---
 
