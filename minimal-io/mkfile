@@ -1,0 +1,153 @@
+</$objtype/mkfile
+
+# mruby on 9front -- prototype build.
+#
+# mruby.c and mruby.h live in this directory (unmodified amalgam); hello.c and
+# selftest.c are the port's own host programs.
+# Nothing in this directory patches them.
+#
+#   mk            build ./hello  (7c/7l on arm64)
+#   mk selftest   build the regression test
+#   mk mruby      build the script runner (mruby9.c)
+#   mk clean
+#
+# Maintaining this against a new mruby release: see PORTING.md, and run
+# ./check-port.sh mruby.c mruby.h after regenerating the amalgamation.
+#
+# Flags, and why each one is needed:
+#
+#   -p                            kencc's built-in preprocessor implements
+#                                 only #ifdef/#ifndef/#else/#endif; it has no
+#                                 #if <expr> and no #elif (cmd/cc/macbody,
+#                                 mactab[]).  mruby.h is full of #if, so the
+#                                 external /bin/cpp must preprocess.
+#                                 #pragma lines are passed through by cpp, so
+#                                 the autolib pragmas in the Plan 9 headers
+#                                 still reach the loader.
+#   -Iinclude                     our shims; they shadow <u.h>/<libc.h> with
+#                                 guarded wrappers and add the ANSI headers
+#                                 Plan 9 lacks.
+#   -I.                           where mruby.h lives.
+#   -B                            lenient mode: "no return at end of function"
+#                                 becomes a warning (cmd/cc/pgen.c:79) instead of
+#                                 an error, and "function not declared" is not
+#                                 reported (cmd/cc/com.c:621).  Needed because
+#                                 mrb_noreturn expands to nothing under kencc
+#                                 (no __STDC_VERSION__, no __GNUC__), so
+#                                 functions ending in mrb_raise() look like they
+#                                 fall off the end (e.g. mrb_str_bytesplice).
+#   -DMRB_64BIT                   skip mruby.h's UINT64_MAX==SIZE_MAX probe.
+#   -DMRB_LINK_TIME_RO_DATA_P     mruby.h line 1541 has
+#                                 `#ifndef MRB_LINK_TIME_RO_DATA_P` /
+#                                 `# define mrb_ro_data_p(p) FALSE` OUTSIDE the
+#                                 MRB_USE_CUSTOM_RO_DATA_P branch, so without
+#                                 this define our own function definition is
+#                                 rewritten into `mrb_bool FALSE {`.
+#   -DMRB_USE_CUSTOM_RO_DATA_P    mrb_ro_data_p() is supplied by rodata.c.
+#   -DMRB_USE_VM_SWITCH_DISPATCH  belt and braces: the amalgamation already
+#                                 selects switch dispatch for non-GCC
+#                                 compilers (mruby.c:28031).
+#
+# NOTE: MRB_BIGINT_POOL_SIZE=0 is required.  The pool path (any non-zero
+# value; 512 is the default) needs a compound literal with designated
+# initialisers in MPZ_CTX_INIT, and kencc's tcom() has no OELEM case
+# (cmd/cc/com.c:81, "unknown op in type complex: ELEM").  Setting it to 0
+# drops the bigint forward declarations, because they sit inside the #else
+# branch, so include/mruby9.h re-declares the five affected functions for the
+# mruby.c compile only (MRB9CFLAGS).
+#
+# SYNTAX NOTE: mk parses the left-hand side of rules and expands ${...} there,
+# but recipe lines are handed verbatim to rc (see cmd/mk/plan9.c: pipecmd()
+# runs "rc -e -Ic <recipe>").  rc has no ${...} - that is rc's block syntax -
+# so recipes use plain $var, which rc expands from the environment mk exports.
+
+TARG=hello
+CORE=mruby.$O rodata.$O math9.$O compat.$O io9.$O time9.$O posix9.$O
+OFILES=$CORE hello.$O
+SELFTEST=selftest
+SELFTESTOFILES=$CORE selftest.$O
+RUNNER=mruby
+RUNNEROFILES=$CORE mruby9.$O
+
+# 9front's /$objtype/mkfile sets CFLAGS=-FTVw; we override it:
+#
+#   -T   makes zname() (cmd/7c/swt.c:472) emit a type signature per symbol,
+#        which 7l cross-checks.  signat() (cmd/cc/dcl.c:1099) hashes a
+#        struct's *members*, and struct mrb_state is incomplete at
+#        mruby.h:1122 (the boxing declarations) but complete at mruby.h:1915,
+#        so one symbol gets two hashes -- e.g.
+#            incompatible type signatures ... for mrb_open
+#        The ABI is fine (mrb_state is only passed as a pointer); this is a
+#        declaration-order artifact, so the check has to go.
+#   -w   prints warnings (warn() in cmd/cc/sub.c:1267 is gated on it).
+#        Dropped for a quiet build; add -w to the CFLAGS below to see them.
+CFLAGS=-FV
+
+XCFLAGS=-p -Iinclude -I. -B -DMRB_64BIT -DMRB_BIGINT_POOL_SIZE=0 -DMRB_LINK_TIME_RO_DATA_P -DMRB_USE_CUSTOM_RO_DATA_P -DMRB_USE_VM_SWITCH_DISPATCH
+
+# mruby.c only: the bigint forward declarations from include/mruby9.h.
+MRB9CFLAGS=-DMRB9_BIGINT_FWD
+
+# Everything the objects are built from.  The shims and this mkfile are listed
+# as prerequisites so that changing a flag or a header forces a rebuild --
+# mk has no idea that CFLAGS changed, which is how a stale -T build survived.
+HFILES=include/assert.h include/ctype.h include/errno.h include/float.h\
+	include/inttypes.h include/libc.h include/limits.h include/math.h\
+	include/mruby9.h include/port9.h include/setjmp.h include/stdarg.h\
+	include/stddef.h include/stdint.h include/stdio.h include/stdlib.h\
+	include/dirent.h include/sys/stat.h include/sys/time.h include/time.h\
+	include/string.h\
+	include/u.h include/unistd.h include/sys/types.h
+
+# Autolib pragmas do reach the loader; naming the libraries here as well is
+# belt-and-braces (7l's addlib() de-duplicates by path).
+# libstdio before libc.
+LIBS=/$objtype/lib/libstdio.a /$objtype/lib/libc.a
+
+all:V: $TARG
+
+$TARG: $OFILES
+	$LD -o $target $prereq $LIBS
+
+# Smoke test: exercises rescue/ensure (the catch-handler table), the gems,
+# the C99 math fill-ins and the GC.  Build with `mk selftest`.
+$SELFTEST: $SELFTESTOFILES
+	$LD -o $target $prereq $LIBS
+
+# $prereq is not used in the compile recipes: the header must not be handed
+# to 7c as an input file.
+mruby.$O: mruby.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS $MRB9CFLAGS -o $target mruby.c
+
+hello.$O: hello.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target hello.c
+
+rodata.$O: rodata.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target rodata.c
+
+math9.$O: math9.c $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target math9.c
+
+posix9.$O: posix9.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target posix9.c
+
+time9.$O: time9.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target time9.c
+
+io9.$O: io9.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target io9.c
+
+compat.$O: compat.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target compat.c
+
+selftest.$O: selftest.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target selftest.c
+
+$RUNNER: $RUNNEROFILES
+	$LD -o $target $prereq $LIBS
+
+mruby9.$O: mruby9.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target mruby9.c
+
+clean:V:
+	rm -f *.$O $TARG $SELFTEST $RUNNER

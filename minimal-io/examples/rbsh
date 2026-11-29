@@ -1,0 +1,67 @@
+#!/bin/rc
+# examples/rbsh -- rc with line editing, history and completion in front of it.
+#
+#   rc examples/rbsh            (from the port directory)
+#   rbsh                        (once installed, see below)
+#
+# There is no new shell here: the editor (rbedit) writes one command line to
+# stdout, and '. -i' runs that line in this rc, so variables, functions and
+# the working directory all persist.
+#
+# '-i' is load bearing.  On ^C, rc unwinds to the frame that has iflag set
+# (trap.c:dotrap: "run the stack down until we uncover the command reading
+# loop"), and only '. -i' sets it.  With plain '.', ^C would exit the whole
+# shell instead of the command.
+#
+# ^C at the prompt is byte 03 in raw mode, handled by the editor; ^C during a
+# command is a note that rc handles as usual.  The editor has always exited by
+# then, so the console is in cooked mode and nothing is competing for it.
+#
+# $status has to survive the loop, or `false` followed by `echo $status` would
+# print the editor's status instead.  Note where the save happens: the loop
+# condition (`~ 1 1`) is itself a command and clears $status, so saving at the
+# top of the body would save the wrong thing.  It is saved right after the
+# user's command, and restored right before the next one.
+#
+# Installing.  Plan 9 has no /usr/local: /bin is a union of /$cputype/bin and
+# /rc/bin (cmd/lp/lp.rc: bind /$cputype/bin /bin; bind -a /rc/bin /bin), so
+# compiled programs go in /$cputype/bin and scripts in /rc/bin.  /rc/lib holds
+# rc's own library files (rcmain lives there), which is where rbedit.rb belongs.
+#
+#	cp mruby              /$cputype/bin/mruby
+#	cp examples/rbedit.rb /rc/lib/rbedit.rb
+#	cp examples/rbsh      /rc/bin/rbsh
+#
+# The kernel honours #!, so /rc/bin/rbsh is executable as it stands (9/port/
+# sysproc.c: a file without an a.out magic is retried as "#! interpreter").
+#
+# $rbedit must hold *absolute* paths: the shell changes directory, and a
+# relative script path (or an interpreter found through '.' in $path) stops
+# resolving after the first cd.  So both are resolved once, here, before the
+# loop starts: the installed location first, else the port directory, using
+# the port's own ./mruby when it is sitting next to us.
+
+if(~ $#rbedit 0) {
+	if(test -e /rc/lib/rbedit.rb)
+		rbedit=(mruby /rc/lib/rbedit.rb)
+	if not {
+		p=`{pwd}
+		rbedit=(mruby $p^/examples/rbedit.rb)
+		if(test -x $p^/mruby)
+			rbedit=($p^/mruby $p^/examples/rbedit.rb)
+	}
+}
+
+fn sigexit { rm -f /tmp/rbsh.$pid }
+rm -f /tmp/rbsh.$pid
+
+st=''
+while(~ 1 1) {
+	if($rbedit > /tmp/rbsh.$pid) {
+		status=$st                  # the command sees the previous $status
+		. -i /tmp/rbsh.$pid
+		st=$status                  # ... and we keep what it left behind
+	}
+	if not
+		exit
+}
