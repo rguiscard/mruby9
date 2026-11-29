@@ -139,6 +139,29 @@ check("incomplete: brace in a comment", incomplete("echo hi # {"), false)
 check("incomplete: multiline block", incomplete("fn f {\n\techo hi\n"), true)
 check("incomplete: completed block", incomplete("fn f {\n\techo hi\n}"), false)
 
+# --- completion listing ---
+e = ed("/dev/con")
+feed(e, "\t")
+check("first tab extends", e.line, "/dev/cons")
+check("first tab does not list", e.listing.length, 0)
+feed(e, "\t")
+check("second tab lists", e.listing, ["/dev/cons", "/dev/consctl"])
+check("take_listing hands them over", e.take_listing, ["/dev/cons", "/dev/consctl"])
+check("listing is cleared after take", e.listing.length, 0)
+check("listing leaves the line alone", e.line, "/dev/cons")
+
+check("format: a few", format_list(["a", "b"]), "a b")
+many = []
+60.times { |i| many << "c" + i.to_s }
+check("format: too many", format_list(many), "60 candidates")
+
+# --- $prompt ---
+check("prompt: rc's two words", split_prompt(["% ", "\t"]), ["% ", "\t"])
+check("prompt: unset falls back", split_prompt([]), [PROMPT, CONT])
+check("prompt: one word keeps our continuation", split_prompt(["$ "]), ["$ ", CONT])
+check("prompt: empty first word falls back", split_prompt(["", "\t"]), [PROMPT, "\t"])
+check("prompt: empty continuation falls back", split_prompt(["% ", ""]), ["% ", CONT])
+
 if $fail == 0
   puts "all ok"
 else

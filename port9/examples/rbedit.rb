@@ -40,6 +40,7 @@ PROMPT = "; "
 CONT = "> "            # prompt for a continued line
 HISTMAX = 200
 HISTFILE = ".rbedit.history"
+LISTMAX = 40           # more candidates than this are counted, not printed
 
 NAMES = {
   0x03 => "^C", 0x04 => "^D", 0x08 => "^H", 0x09 => "TAB", 0x0a => "LF",
@@ -51,7 +52,7 @@ NAMES = {
 # whole thing can be driven from a test (see rbedit_test.rb).
 #
 class Editor
-  attr_reader :cursor, :done, :aborted, :eof
+  attr_reader :cursor, :done, :aborted, :eof, :listing
 
   def initialize(history = [])
     @history = history
@@ -63,6 +64,14 @@ class Editor
     @esc = 0               # 0 normal, 1 after ESC, 2 after ESC [
     @histidx = @history.length
     @saved = []            # the line being edited, stashed when browsing history
+    @listing = []          # candidates for the display layer to print
+  end
+
+  # The display layer prints this, then redraws the line.
+  def take_listing
+    l = @listing
+    @listing = []
+    l
   end
 
   def line
@@ -224,7 +233,11 @@ class Editor
       replace_word(i, rep)
     else
       pre = common_prefix(cands)
-      replace_word(i, pre) if pre.length > word.length
+      if pre.length > word.length
+        replace_word(i, pre)           # first tab: extend as far as possible
+      else
+        @listing = cands               # second tab: no progress, show them
+      end
     end
   end
 
@@ -326,6 +339,25 @@ def env(name)
   s.nil? ? nil : s.strip
 end
 
+# Array variables in /env are NUL separated words with a trailing NUL, so
+# $prompt=('% ' '\t') reads back as two words.  Ruby's split drops the
+# trailing empty field for us.
+def envlist(name)
+  p = "/env/" + name
+  return [] unless File.exist?(p)
+  s = File.read(p)
+  s.nil? ? [] : s.split("\0")
+end
+
+# rc's $prompt is (primary continuation): the second word is what it prints
+# while a construct is still open, usually a tab.  Fall back to our own
+# prompts when it is unset or empty.
+def split_prompt(w)
+  first = (w.length > 0 && w[0] != "") ? w[0] : PROMPT
+  cont = (w.length > 1 && w[1] != "") ? w[1] : CONT
+  [first, cont]
+end
+
 def hist_path
   home = env("home")
   home = Dir.pwd if home.nil?
@@ -356,6 +388,15 @@ end
 # whatever a previous, longer line left behind), the second repaints the
 # prompt and the part of the line before the cursor, which puts the cursor in
 # the right column by construction.
+# Candidates are printed space separated and left to wrap: the console decides
+# the width, and asking it (/dev/wctl) is not worth the parsing.  A huge list
+# (a tab on an empty line would match every command in $path) is counted
+# instead of printed.
+def format_list(lst)
+  return lst.length.to_s + " candidates" if lst.length > LISTMAX
+  lst.join(" ")
+end
+
 def draw(out, ed, pad, fresh, prompt)
   pad = 0 if fresh
   s = prompt + ed.line
@@ -377,7 +418,9 @@ def readline
   hist = history_load
   ctl.write("rawon")
   text = ""
-  prompt = PROMPT
+  pr = split_prompt(envlist("prompt"))
+  prompt = pr[0]
+  cont = pr[1]
   eof = false
   begin
     loop do
@@ -390,7 +433,13 @@ def readline
           break
         end
         ed.feed(b.getbyte(0))
-        pad = draw(out, ed, pad, false, prompt)
+        lst = ed.take_listing
+        if lst.length > 0
+          out.write("\n" + format_list(lst) + "\n")
+          pad = draw(out, ed, 0, true, prompt)
+        else
+          pad = draw(out, ed, pad, false, prompt)
+        end
       end
       out.write("\n")
       if ed.outcome == :eof
@@ -404,7 +453,7 @@ def readline
       end
       text = (text == "") ? ed.line : text + "\n" + ed.line
       break unless incomplete(text)
-      prompt = CONT
+      prompt = cont
     end
     if !eof && text != ""
       if !text.include?("\n")      # the history file is line based
