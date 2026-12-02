@@ -1,0 +1,80 @@
+# quit.rb -- the Quit app's interface, written as files.
+#
+#	./quit			live: click the button, the app quits
+#
+# ARGV[0] is the mount point of the app's uitree. Nothing here is a
+# binding: a control is a directory under win/main, a property is a file
+# in it, a command is a line written to its ctl file, and a click is a
+# line read from its events file. libux serves that tree and draws it;
+# this builds the one button and waits for it.
+#
+# The layout goes to the app's ctl (the root), where paths are
+# win/NAME/...; a node's own ctl resolves paths against that node.
+
+app = ARGV[0]
+# the host may pass the mount point, or only set $ui (uxkit does the latter)
+app = File.read("/env/ui").chomp if app.nil?
+if app.nil? || app.empty?
+  $stderr.puts("usage: mruby quit.rb MOUNTPOINT")
+  exit(1)
+end
+win = app + "/win/main"
+
+def get(path)
+  File.read(path).chomp
+end
+
+def put(path, text)
+  File.write(path, text)
+end
+
+def say(s)
+  $stderr.puts("quit: " + s)
+end
+
+# An event file has no end, so a line is read a byte at a time: read with
+# no argument waits for end of file, which never comes.
+def getline(io)
+  line = ""
+  loop do
+    c = io.read(1)
+    return nil if c.nil?
+    line += c
+    return line if c == "\n"
+  end
+end
+
+# The whole window in one write. The first line is the window's root, the
+# rest are its children, two spaces deeper. The root's style centres its
+# one child, the button.
+layout = "tree win/main <<END\n"
+layout += "div main : h-flex items-center justify-center size-full\n"
+layout += "  button quit tag=quit label=Quit\n"
+layout += "END\n"
+
+say("version " + get(app + "/version"))
+begin
+  put(app + "/ctl", "window main title=Quit\n")
+  put(app + "/ctl", layout)
+rescue => e
+  say("the layout was refused: " + e.message)
+  exit(1)
+end
+
+say("click Quit to stop")
+# the window's stream: the button's click, and "gone" when the window
+# is closed (the close box), which ends the app the same way
+ev = IO.open(win + "/events")
+say("listening")
+
+loop do
+  line = getline(ev)
+  break if line.nil?
+  say("event: " + line.chomp)
+  f = line.split(" ")
+  break if f[0] == "gone"
+  if f[0] == "click" && f[1] == "quit"
+    put(app + "/ctl", "quit\n")
+    break
+  end
+end

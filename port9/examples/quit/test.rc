@@ -1,0 +1,106 @@
+#!/bin/rc
+# Headless smoke test: the host serves the tree, quit.rb puts the button
+# in it, and a click on the button quits the app.
+#
+#	mk test
+
+rfork ne
+
+out=/tmp/quit-test.$pid
+mkdir -p $out
+
+rb=../../mruby
+if(! test -x $rb){
+	echo 'SKIP quit: no mruby runner (mk mruby in mruby9/port9)'
+	exit ''
+}
+
+srvname=ux.$user.quit
+srv=/srv/$srvname
+mnt=$out/app
+mkdir -p $mnt
+rm -f $srv
+hostpid=()
+
+fn cleanup {
+	# the app may have quit already: /proc/$hostpid is then gone, and
+	# rc reports a failed redirect before the command's stderr is set up
+	if(! ~ $#hostpid 0 && test -e /proc/$hostpid/ctl)
+		echo kill >/proc/$hostpid/ctl >[2]/dev/null
+	unmount $mnt >[2]/dev/null
+	rm -rf $out
+	rm -f $srv
+}
+
+fn fail {
+	echo 'FAIL quit: '$* >[1=2]
+	if(test -e $out/host.err)
+		sed 's/^/	host: /' $out/host.err >[1=2]
+	cleanup
+	exit fail
+}
+
+fn sigexit {
+	cleanup
+}
+
+# rc has no break, so wait with a flag: the loop still runs 100 times,
+# but only sleeps until the file is there (or gone, in waitgone).
+fn waitfor {
+	found=0
+	for(i in `{seq 100}){
+		if(test -e $1)
+			found=1
+		if(~ $found 0)
+			sleep 0.05
+	}
+	~ $found 1
+}
+
+fn waitgone {
+	found=0
+	for(i in `{seq 100}){
+		if(! test -e $1)
+			found=1
+		if(~ $found 0)
+			sleep 0.05
+	}
+	~ $found 1
+}
+
+# uxpublic=1 also posts the tree at /srv, so the test can click it from
+# outside; the host runs quit.rb itself either way.
+uxheadless=1 uxpublic=1 ./quithost $rb quit.rb 200x120 >[2] $out/host.err &
+hostpid=$apid
+
+if(! waitfor $srv)
+	fail 'the app did not publish its tree'
+
+if(! mount -c $srv $mnt)
+	fail 'mount '$srv' failed'
+
+btn=$mnt/win/main/quit
+if(! waitfor $btn/ctl)
+	fail 'no button in the tree'
+
+# wait until the script has the events file open, then click: an event
+# only reaches a reader that is already subscribed
+found=0
+for(i in `{seq 100}){
+	if(grep -s listening $out/host.err)
+		found=1
+	if(~ $found 0)
+		sleep 0.05
+}
+if(~ $found 0)
+	fail 'the script never opened the events file'
+
+echo click >$btn/ctl
+
+# the app exits when the script does; its /srv entry goes with it
+if(! waitgone $srv)
+	fail 'the app was still serving after the click'
+
+cleanup
+echo PASS quit
+exit ''

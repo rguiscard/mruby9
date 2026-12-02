@@ -1,0 +1,33 @@
+#!/bin/rc
+# examples/quit -- a window with one button: libux draws it, mruby drives it.
+#
+#	mk && ./quit		the window, live
+#
+# host.c starts a uitree, mounts it for the client at /mnt/quit, runs the
+# client (the mruby runner with quit.rb) and draws the tree. quit.rb puts
+# the window and the button in that tree and reads its events: a control
+# is a node under win/main, a command is a line written to a ctl file, and
+# a click is a line read from the events file.
+
+# a private namespace: the host mounts the tree at /mnt/quit, and two
+# runs must not replace each other's mount
+rfork n
+
+p=`{pwd}
+host=$p/quithost
+if(! test -x $host){
+	echo 'quit: run mk first' >[1=2]
+	exit 'no host'
+}
+if(! test -e $p/quit.rb){
+	echo 'quit: no quit.rb' >[1=2]
+	exit 'no script'
+}
+rb=$p^/../../mruby
+if(! test -x $rb)
+	rb=mruby
+
+err=/tmp/9ux/quit.err
+mkdir -p /tmp/9ux
+
+exec $host $rb $p/quit.rb 200x120 >[2] $err

@@ -1,0 +1,9 @@
+#!/bin/rc
+# Quit: a libux window with one Quit button, drawn by libux and driven by
+# the mruby example in mruby9/port9/examples/quit. The example's host mounts
+# the uitree and runs the script.
+#
+# Put this under /9ux/web/ so that /9ux/web/apps/Quit (create one if none) can call it via 'exec rc /9ux/web/quit.rc'
+# /9ux/web/apps/Quit will show up as a icon in the Applications window.
+cd /9ux/mruby9/port9/examples/quit
+exec ./quit

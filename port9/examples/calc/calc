@@ -1,0 +1,33 @@
+#!/bin/rc
+# examples/calc -- a calculator: libux draws it, mruby drives it.
+#
+#	mk && ./calc		the window, live
+#
+# host.c starts a uitree, mounts it for the client at /mnt/calc, runs the
+# client (the mruby runner with calc.rb) and draws the tree. calc.rb puts
+# the display and the keys in that tree, reads their events, and does the
+# arithmetic: a control is a node under win/main, a command is a line
+# written to a ctl file, and a click is a line read from the events file.
+
+# a private namespace: the host mounts the tree at /mnt/calc, and two
+# runs must not replace each other's mount
+rfork n
+
+p=`{pwd}
+host=$p/calchost
+if(! test -x $host){
+	echo 'calc: run mk first' >[1=2]
+	exit 'no host'
+}
+if(! test -e $p/calc.rb){
+	echo 'calc: no calc.rb' >[1=2]
+	exit 'no script'
+}
+rb=$p^/../../mruby
+if(! test -x $rb)
+	rb=mruby
+
+err=/tmp/9ux/calc.err
+mkdir -p /tmp/9ux
+
+exec $host $rb $p/calc.rb 240x300 >[2] $err
