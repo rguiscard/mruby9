@@ -12,19 +12,19 @@ is for writing programs with it.
 ## Running a script
 
 ```
-mk mruby                       # build the runner (once)
+mk mruby9                      # build the runner (once)
 
-./mruby script.rb [args...]    # run a file
-./mruby -e 'puts 1 + 1'        # run a string
-./mruby - [args...]            # run standard input
-./mruby -v script.rb           # print the version, then run
+./mruby9 script.rb [args...]   # run a file
+./mruby9 -e 'puts 1 + 1'       # run a string
+./mruby9 - [args...]           # run standard input
+./mruby9 -v script.rb          # print the version, then run
 ```
 
 * `$0` is the script name (`-e` or `-` for the other forms), `ARGV` the rest.
 * `exit(n)` is honoured; the status is reported as `exit n`.
 * An uncaught exception prints a backtrace naming the real file and exits.
 * There is no `require` — see §8 for the `eval(File.read(...))` substitute.
-* Plan 9 has no shebang, so `#!/bin/mruby` on line 1 does nothing — but it is a
+* Plan 9 has no shebang, so `#!/bin/mruby9` on line 1 does nothing — but it is a
   Ruby comment, so it is harmless if you write one.
 
 Reading standard input from a script (there is no `$stdin`, but any descriptor
@@ -36,7 +36,7 @@ line = io.gets        # one line, nil at EOF
 all  = io.read        # everything
 ```
 
-Note that `mruby -` already consumes stdin for the script itself, so pick one:
+Note that `mruby9 -` already consumes stdin for the script itself, so pick one:
 either run a file and read stdin, or pipe the script in and take parameters
 from `ARGV`.
 
@@ -128,7 +128,7 @@ If you need exact decimal output, use `sprintf("%.17g", x)`.
 | `catch`, `throw` | **same** | `mruby-catch` |
 | `at_exit` | **absent** | `mruby-exit` does not provide it |
 | `abort`, `printf` | **absent** | use `puts sprintf(...)`; for `abort`, `warn`+`exit(1)` — note `warn` is also absent, use `$stderr.puts` |
-| `gets` (top level), `$stdin`, `STDIN` | **absent** | `IO.new(0)` gives you standard input: `io.gets`, `io.read`. (With `mruby -` stdin is the *script*, so read `ARGV` or a file instead.) |
+| `gets` (top level), `$stdin`, `STDIN` | **absent** | `IO.new(0)` gives you standard input: `io.gets`, `io.read`. (With `mruby9 -` stdin is the *script*, so read `ARGV` or a file instead.) |
 | `require`, `load` | **absent** | mruby has no `require` at all. Use `eval(File.read(path))` for a config file |
 | `system`, backticks, `exec` | **absent** | no process API in this build |
 
@@ -240,7 +240,7 @@ socket. `examples/https.rb` is the whole recipe; the shape is:
 # in rc, once, before the first https fetch:
 bind -a '#a' /net
 
-tlsclient -n example.com 'tcp!example.com!443' mruby https.rb example.com /
+tlsclient -n example.com 'tcp!example.com!443' mruby9 https.rb example.com /
 ```
 
 `tlsclient` dups the connection to stdin and stdout and leaves stderr alone,

@@ -28,7 +28,7 @@
 # compiled programs go in /$cputype/bin and scripts in /rc/bin.  /rc/lib holds
 # rc's own library files (rcmain lives there), which is where rbedit.rb belongs.
 #
-#	cp mruby              /$cputype/bin/mruby
+#	cp mruby9             /$cputype/bin/mruby9
 #	cp examples/rbedit.rb /rc/lib/rbedit.rb
 #	cp examples/rbsh      /rc/bin/rbsh
 #
@@ -39,16 +39,16 @@
 # relative script path (or an interpreter found through '.' in $path) stops
 # resolving after the first cd.  So both are resolved once, here, before the
 # loop starts: the installed location first, else the port directory, using
-# the port's own ./mruby when it is sitting next to us.
+# the port's own ./mruby9 when it is sitting next to us.
 
 if(~ $#rbedit 0) {
 	if(test -e /rc/lib/rbedit.rb)
-		rbedit=(mruby /rc/lib/rbedit.rb)
+		rbedit=(mruby9 /rc/lib/rbedit.rb)
 	if not {
 		p=`{pwd}
-		rbedit=(mruby $p^/examples/rbedit.rb)
-		if(test -x $p^/mruby)
-			rbedit=($p^/mruby $p^/examples/rbedit.rb)
+		rbedit=(mruby9 $p^/examples/rbedit.rb)
+		if(test -x $p^/mruby9)
+			rbedit=($p^/mruby9 $p^/examples/rbedit.rb)
 	}
 }
 

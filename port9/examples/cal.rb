@@ -6,7 +6,7 @@
 #
 # Run it with the port's runner:
 #
-#   ./mruby examples/cal.rb 11 2026
+#   ./mruby9 examples/cal.rb 11 2026
 #
 # Differences from Unix cal, both deliberate to keep it small:
 #   - months of a year are stacked, not printed three across;

@@ -10,7 +10,7 @@
 # stdout; https.rb writes the request to stdout and reads the response from
 # stdin.  See the top of https.rb for why TLS is not done in Ruby.
 #
-# In-tree, $rb falls back to ./mruby next to us; installed, mruby comes from
+# In-tree, $rb falls back to ./mruby9 next to us; installed, mruby9 comes from
 # $path and the script from /rc/lib.
 
 if(~ $#* 0) {
@@ -32,12 +32,12 @@ if(! test -e /net/tls) {
 }
 
 if(test -e /rc/lib/https.rb)
-	rb=(mruby /rc/lib/https.rb)
+	rb=(mruby9 /rc/lib/https.rb)
 if not {
 	p=`{pwd}
-	rb=(mruby $p^/examples/https.rb)
-	if(test -x $p^/mruby)
-		rb=($p^/mruby $p^/examples/https.rb)
+	rb=(mruby9 $p^/examples/https.rb)
+	if(test -x $p^/mruby9)
+		rb=($p^/mruby9 $p^/examples/https.rb)
 }
 
 tlsclient -n $1 'tcp!'^$1^'!443' $rb $1 $2 $3

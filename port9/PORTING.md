@@ -68,7 +68,7 @@ port9/
                           alloca, strndup, mrb_protect
   math9.c                 C99 libm functions Plan 9 lacks
   rodata.c                mrb_ro_data_p() + one-shot layout check
-  mruby9.c                the script runner (`mruby file.rb`, `-e`, `-`, `-v`)
+  mruby9.c                the script runner (`mruby9 file.rb`, `-e`, `-`, `-v`)
   selftest.c              113-case regression test (exceptions, gems, io, GC, math, parser)
 
 Total ≈2,000 lines against 97k lines of generated code.

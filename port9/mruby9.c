@@ -1,5 +1,5 @@
 /*
- * port9/mruby9.c -- the script runner: `mruby script.rb [args...]`.
+ * port9/mruby9.c -- the script runner: `mruby9 script.rb [args...]`.
  *
  * Why not mruby-bin-mruby: its distinguishing features are -b (load bytecode)
  * and -c (compile to bytecode), and .mrb interoperability is precisely what
@@ -9,10 +9,10 @@
  * does is the ~200 lines below.
  *
  * Usage:
- *	mruby script.rb [args...]	run a file
- *	mruby -e 'code' [args...]	run a string
- *	mruby - [args...]		run standard input
- *	mruby -v ...			print the version first
+ *	mruby9 script.rb [args...]	run a file
+ *	mruby9 -e 'code' [args...]	run a string
+ *	mruby9 - [args...]		run standard input
+ *	mruby9 -v ...			print the version first
  *
  * Sets $0 to the script name ("-e" or "-" for the other forms) and ARGV to
  * the remaining arguments.
@@ -125,7 +125,7 @@ main(int argc, char **argv)
 	mrb = mrb_open();
 	if(mrb == NULL){
 		fprint(2, "%s: cannot initialise mruby\n", argv0);
-		exits("mruby");
+		exits("mruby9");
 	}
 	mrb9_errno_init(mrb);
 	mrb9_io_init(mrb);
@@ -178,7 +178,7 @@ main(int argc, char **argv)
 		}
 		mrb_print_error(mrb);
 		mrb_close(mrb);
-		exits("mruby");
+		exits("mruby9");
 	}
 	mrb_close(mrb);
 	exits(0);

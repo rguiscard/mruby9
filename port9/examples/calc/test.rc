@@ -10,9 +10,9 @@ rfork ne
 out=/tmp/calc-test.$pid
 mkdir -p $out
 
-rb=../../mruby
+rb=../../mruby9
 if(! test -x $rb){
-	echo 'SKIP calc: no mruby runner (mk mruby in mruby9/port9)'
+	echo 'SKIP calc: no mruby9 runner (mk mruby9 in port9)'
 	exit ''
 }
 

@@ -15,7 +15,7 @@ app = ARGV[0]
 # the host may pass the mount point, or only set $ui (uxkit does the latter)
 app = File.read("/env/ui").chomp if app.nil?
 if app.nil? || app.empty?
-  $stderr.puts("usage: mruby quit.rb MOUNTPOINT")
+  $stderr.puts("usage: mruby9 quit.rb MOUNTPOINT")
   exit(1)
 end
 win = app + "/win/main"

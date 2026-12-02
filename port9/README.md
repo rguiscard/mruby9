@@ -23,19 +23,19 @@ layer); `selftest.c` is the regression suite.
 cd /workspace/port9
 mk            # or: mk all — builds ./hello
 mk selftest   # builds ./selftest (113 cases)
-mk mruby      # builds ./mruby, the script runner
+mk mruby9     # builds ./mruby9, the script runner
 
 ./hello       # expected: Result: [2, 4, 6]
-./mruby examples/hello.rb one two
-./mruby examples/cal.rb 11 2026
-./mruby examples/wttr.rb            # needs: h9 --net-allow 'tcp!wttr.in!80' rc
+./mruby9 examples/hello.rb one two
+./mruby9 examples/cal.rb 11 2026
+./mruby9 examples/wttr.rb           # needs: h9 --net-allow 'tcp!wttr.in!80' rc
 rc examples/https example.com       # https via /bin/tlsclient (TLS 1.2)
-./mruby examples/rbedit_test.rb     # editor tests, no console needed
+./mruby9 examples/rbedit_test.rb    # editor tests, no console needed
 rc examples/rbsh                    # rc with editing, history, completion
 ```
 
 `examples/rbsh` is an installed-shaped tool, not a demo: the header has the
-three `cp` lines that put `mruby` in `/$cputype/bin`, `rbedit.rb` in
+three `cp` lines that put `mruby9` in `/$cputype/bin`, `rbedit.rb` in
 `/rc/lib` and `rbsh` in `/rc/bin`, after which `rbsh` is just a command.  It
 is a *front end* to rc -- the line is edited in Ruby and executed by rc with
 `. -i` -- so nothing about rc's semantics changes.

@@ -4,7 +4,7 @@
 #	mk && ./calc		the window, live
 #
 # host.c starts a uitree, mounts it for the client at /mnt/calc, runs the
-# client (the mruby runner with calc.rb) and draws the tree. calc.rb puts
+# client (the mruby9 runner with calc.rb) and draws the tree. calc.rb puts
 # the display and the keys in that tree, reads their events, and does the
 # arithmetic: a control is a node under win/main, a command is a line
 # written to a ctl file, and a click is a line read from the events file.
@@ -23,9 +23,9 @@ if(! test -e $p/calc.rb){
 	echo 'calc: no calc.rb' >[1=2]
 	exit 'no script'
 }
-rb=$p^/../../mruby
+rb=$p^/../../mruby9
 if(! test -x $rb)
-	rb=mruby
+	rb=mruby9
 
 err=/tmp/9ux/calc.err
 mkdir -p /tmp/9ux

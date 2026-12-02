@@ -2,8 +2,8 @@
 # completion.  It reads one line and writes it to stdout; it never executes
 # anything.  rc does that: see examples/rbsh.
 #
-#   mruby examples/rbedit.rb         read one line, write it to stdout
-#   mruby examples/rbedit.rb -d      byte tracer (kept: it is how the console
+#   mruby9 examples/rbedit.rb         read one line, write it to stdout
+#   mruby9 examples/rbedit.rb -d      byte tracer (kept: it is how the console
 #                                    was characterised)
 #
 # Exit status, which is what the rbsh loop keys on:
@@ -525,7 +525,7 @@ def rbedit_main
   elsif ARGV[0].nil?
     exit(readline)
   else
-    $stderr.puts "usage: mruby examples/rbedit.rb [-d]"
+    $stderr.puts "usage: mruby9 examples/rbedit.rb [-d]"
     exit(1)
   end
 end

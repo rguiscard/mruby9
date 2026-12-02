@@ -1,10 +1,10 @@
 # examples/rbedit_test.rb -- tests for the editor state machine in rbedit.rb
 #
-#   cd port9 && mruby examples/rbedit_test.rb
+#   cd port9 && mruby9 examples/rbedit_test.rb
 #
 # No console is touched: bytes are fed straight into Editor, so this runs in a
 # plain harness.  What it does not cover is the redraw loop (draw/repl) -- that
-# needs a terminal and is checked by hand with `mruby examples/rbedit.rb`.
+# needs a terminal and is checked by hand with `mruby9 examples/rbedit.rb`.
 
 $RBEDIT_TEST = true
 eval(File.read("examples/rbedit.rb"))

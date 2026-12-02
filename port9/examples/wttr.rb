@@ -1,12 +1,12 @@
 # examples/wttr.rb -- fetch a plain-HTTP URL through the /net file tree.
 #
-#   ./mruby examples/wttr.rb                      wttr.in, current conditions
-#   ./mruby examples/wttr.rb wttr.in /?T          same, spelled out
-#   ./mruby examples/wttr.rb example.com /        any plain-HTTP host
+#   ./mruby9 examples/wttr.rb                      wttr.in, current conditions
+#   ./mruby9 examples/wttr.rb wttr.in /?T          same, spelled out
+#   ./mruby9 examples/wttr.rb example.com /        any plain-HTTP host
 #
 # The network must be allowed for that name:
 #
-#   h9 --net-allow 'tcp!wttr.in!80' --rc 'mruby examples/wttr.rb'
+#   h9 --net-allow 'tcp!wttr.in!80' --rc 'mruby9 examples/wttr.rb'
 #
 # Plain HTTP only.  This talks TCP through /net/tcp; TLS lives in libsec, not
 # in the file tree, so https:// needs webfs (see RUBY.md).

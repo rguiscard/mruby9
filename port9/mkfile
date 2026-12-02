@@ -8,7 +8,7 @@
 #
 #   mk            build ./hello  (7c/7l on arm64)
 #   mk selftest   build the regression test
-#   mk mruby      build the script runner (mruby9.c)
+#   mk mruby9     build the script runner (mruby9.c)
 #   mk clean
 #
 # Maintaining this against a new mruby release: see PORTING.md, and run
@@ -66,7 +66,7 @@ CORE=mruby.$O rodata.$O math9.$O compat.$O io9.$O time9.$O posix9.$O
 OFILES=$CORE hello.$O
 SELFTEST=selftest
 SELFTESTOFILES=$CORE selftest.$O
-RUNNER=mruby
+RUNNER=mruby9
 RUNNEROFILES=$CORE mruby9.$O
 
 # 9front's /$objtype/mkfile sets CFLAGS=-FTVw; we override it:

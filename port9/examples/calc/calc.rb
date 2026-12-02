@@ -11,7 +11,7 @@
 app = ARGV[0]
 app = File.read("/env/ui").chomp if app.nil?
 if app.nil? || app.empty?
-  $stderr.puts("usage: mruby calc.rb MOUNTPOINT")
+  $stderr.puts("usage: mruby9 calc.rb MOUNTPOINT")
   exit(1)
 end
 win = app + "/win/main"

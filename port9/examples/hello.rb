@@ -1,6 +1,6 @@
 # hello.rb -- sample script for the runner.
 #
-#   ./mruby hello.rb one two
+#   ./mruby9 hello.rb one two
 #
 # Demonstrates $0, ARGV, Dir.pwd and Dir.entries in one place. It lists
 # current directory.

@@ -1,6 +1,6 @@
 # examples/https.rb -- https, by borrowing /bin/tlsclient.
 #
-#   tlsclient -n example.com 'tcp!example.com!443' /path/to/mruby \
+#   tlsclient -n example.com 'tcp!example.com!443' /path/to/mruby9 \
 #       examples/https.rb example.com / head
 #
 # args: HOST [PATH [head|body|all]]   (default path /, default mode head)
@@ -27,7 +27,7 @@ host = ARGV[0]
 path = ARGV[1]
 mode = ARGV[2]
 if host.nil?
-  $stderr.puts("usage: tlsclient -n HOST 'tcp!HOST!443' mruby https.rb HOST [PATH [head|body|all]]")
+  $stderr.puts("usage: tlsclient -n HOST 'tcp!HOST!443' mruby9 https.rb HOST [PATH [head|body|all]]")
   exit(1)
 end
 path = "/" if path.nil? || path == ""
