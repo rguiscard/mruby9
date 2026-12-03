@@ -99,7 +99,7 @@ Weather report: City, Country
 An prototype shell-like mruby script with autocompletion and history support.
 `rbsh` is a rc script to run `rbedit.rb` for autocompletion and history.
 After compile mruby executable, run `h9 --rc 'examples/rbsh'`. Use up/down arrow key for history.
-<TAB> for completion. Ctrl+D to quit. Ctrl+C to disrupt. 
+\<TAB\> for completion. Ctrl+D to quit. Ctrl+C to disrupt. 
 It does not function well, serves as a demo or prototype.
 
 ### https and https.rb
@@ -169,8 +169,3 @@ In 'port9' directory, run `h9 --rc 'mk'` to compile and `h9 --rc 'hello'` to run
 This includes many io fuctions, and an io extension for 9front. mruby-io is not included because it fits posix, not 9front.
 Besides hello.c as an example, it also provide a mruby executable to run mruby script.
 `h9 --rc 'mk mruby'` to compile mruby executable. `h9 --rc 'mruby examples/cal.rb'` to run examples cal.rb.
-
-#### rbsh
-
-
-
