@@ -155,6 +155,21 @@ $ mk
 $ ./calc
 ```
 
+## Graphic Application
+
+9ux uses uitree for rendering.
+For each application, there is a `host` (host.c) in C language to serve as a node in the uitree.
+This host is invariant to the nature of application. It just allows mruby script to communicate with 9front.
+mruby script will write to the node so that user interface will be rendered.
+This is the 'everything is file' concept of Plan 9.
+
+Using `calc` as an example, there are three files: `calc`, `host` (complied from host.c) and `calc.rb`.
+`calc` is a rc script to ensure host and mruby script exist.
+It runs `host` and `host` runs `mruby calc.rb` which is the actual application.
+This design can probably be simplified in the future, but it is what works now.
+
+[1] https://github.com/progrium/9ux/blob/main/docs/protocols/uitree.md
+
 ## old mruby variants
 
 There are two old variants, minimal-no-io and minimal-io. They are generated amalgam source code with corresponding build_option 'minimal.rb'. They include different mrbgems. For example, minimal-io has 'mruby-sprintf' while minimal-no-io doesn't. 
