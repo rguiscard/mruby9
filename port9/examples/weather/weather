@@ -1,0 +1,33 @@
+#!/bin/rc
+# examples/weather -- a window with two buttons: libux draws it, mruby drives it.
+#
+#	mk && ./weather		the window, live
+#
+# host.c starts a uitree, mounts it for the client at /mnt/weather, runs the
+# client (the mruby9 runner with weather.rb) and draws the tree. weather.rb puts
+# the window and its buttons in that tree and reads its events: a control
+# is a node under win/main, a command is a line written to a ctl file, and
+# a click is a line read from the events file.
+
+# a private namespace: the host mounts the tree at /mnt/weather, and two
+# runs must not replace each other's mount
+rfork n
+
+p=`{pwd}
+host=$p/weatherhost
+if(! test -x $host){
+	echo 'weather: run mk first' >[1=2]
+	exit 'no host'
+}
+if(! test -e $p/weather.rb){
+	echo 'weather: no weather.rb' >[1=2]
+	exit 'no script'
+}
+rb=$p^/../../mruby9
+if(! test -x $rb)
+	rb=mruby9
+
+err=/tmp/9ux/weather.err
+mkdir -p /tmp/9ux
+
+exec $host $rb $p/weather.rb 200x120 >[2] $err

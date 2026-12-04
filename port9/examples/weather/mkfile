@@ -1,0 +1,31 @@
+</$objtype/mkfile
+# examples/weather -- build the C half. Then run ./weather.
+#
+# libux is built by the tree's top-level mk, so $UXLIB is the archive for
+# this objtype. The rule below builds it if this is the first thing run.
+
+TARG=weatherhost
+OFILES=host.$O
+HFILES=../../../../libux/tree.h ../../../../libux/ux.h
+CFLAGS=$CFLAGS -I../../../../libux
+UXLIB=../../../../libux/libux.a$O
+LIBS=$UXLIB /$objtype/lib/lib9p.a /$objtype/lib/libdraw.a /$objtype/lib/libthread.a /$objtype/lib/libc.a
+
+all:V: $TARG
+
+$TARG: $OFILES $LIBS
+	$LD -o $TARG $OFILES $LIBS
+
+$UXLIB:
+	cd ../../../../libux && mk
+
+%.$O: %.c $HFILES
+	$CC $CFLAGS $stem.c
+
+test:V: all
+	rc test.rc
+
+clean:V:
+	rm -f *.$O $TARG
+
+nuke:V: clean
