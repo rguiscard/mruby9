@@ -28,6 +28,7 @@ fn cleanup {
 	if(! ~ $#hostpid 0 && test -e /proc/$hostpid/ctl)
 		echo kill >/proc/$hostpid/ctl >[2]/dev/null
 	unmount $mnt >[2]/dev/null
+	unmount /tmp/weather-net >[2]/dev/null
 	rm -rf $out
 	rm -f $srv
 }

@@ -1,6 +1,11 @@
 # weather.rb -- the Weather app's interface, written as files.
 #
-#	./weather		live: Refresh prints, Quit stops the app
+#	./weather		live: Refresh prints the trace, Quit stops the app
+#
+# Refresh asks the host's https service (mounted at $https) for
+# https://1.1.1.1/cdn-cgi/trace and prints the body.  The service is
+# netfs.c in the host: ctl takes "get URL", body holds the response body,
+# status says "http CODE BYTES" or "error: ...".
 #
 # ARGV[0] is the mount point of the app's uitree. Nothing here is a
 # binding: a control is a directory under win/main, a property is a file
@@ -19,6 +24,14 @@ if app.nil? || app.empty?
   exit(1)
 end
 win = app + "/win/main"
+
+# the host mounts its https service before it forks us; $https is the path
+https = nil
+begin
+  https = File.read("/env/https").chomp
+rescue
+  https = nil
+end
 
 def get(path)
   File.read(path).chomp
@@ -75,7 +88,21 @@ loop do
   f = line.split(" ")
   break if f[0] == "gone"
   if f[0] == "click" && f[1] == "refresh"
-    puts("Refresh...")
+    if https.nil? || https.empty?
+      $stderr.puts("weather: no https service (run ./weather)")
+    else
+      begin
+        File.write(https + "/ctl", "get https://1.1.1.1/cdn-cgi/trace\n")
+        status = File.read(https + "/status").chomp
+        if status.split(" ")[0] == "http"
+          puts File.read(https + "/body")
+        else
+          $stderr.puts("weather: " + status)
+        end
+      rescue => e
+        $stderr.puts("weather: refresh failed: " + e.message)
+      end
+    end
     next
   end
   if f[0] == "click" && f[1] == "quit"

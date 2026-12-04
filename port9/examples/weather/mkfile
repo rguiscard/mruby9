@@ -3,13 +3,17 @@
 #
 # libux is built by the tree's top-level mk, so $UXLIB is the archive for
 # this objtype. The rule below builds it if this is the first thing run.
+#
+# host.c serves the uitree; netfs.c serves the https helper and https.c
+# does dial/tlsClient for it.  Only libsec and libmp are needed for TLS
+# without certificate verification.
 
 TARG=weatherhost
-OFILES=host.$O
-HFILES=../../../../libux/tree.h ../../../../libux/ux.h
+OFILES=host.$O netfs.$O https.$O
+HFILES=../../../../libux/tree.h ../../../../libux/ux.h https.h netfs.h
 CFLAGS=$CFLAGS -I../../../../libux
 UXLIB=../../../../libux/libux.a$O
-LIBS=$UXLIB /$objtype/lib/lib9p.a /$objtype/lib/libdraw.a /$objtype/lib/libthread.a /$objtype/lib/libc.a
+LIBS=$UXLIB /$objtype/lib/lib9p.a /$objtype/lib/libdraw.a /$objtype/lib/libthread.a /$objtype/lib/libsec.a /$objtype/lib/libmp.a /$objtype/lib/libc.a
 
 all:V: $TARG
 
@@ -25,7 +29,13 @@ $UXLIB:
 test:V: all
 	rc test.rc
 
+nettest:V: all
+	rc nettest.rc
+
+netfstest:V: netfstest.$O netfs.$O https.$O
+	$LD -o netfstest netfstest.$O netfs.$O https.$O /$objtype/lib/lib9p.a /$objtype/lib/libthread.a /$objtype/lib/libsec.a /$objtype/lib/libmp.a /$objtype/lib/libc.a
+
 clean:V:
-	rm -f *.$O $TARG
+	rm -f *.$O $TARG netfstest
 
 nuke:V: clean

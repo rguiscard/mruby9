@@ -10,6 +10,11 @@
  *	host RUNNER SCRIPT [WxH]	mount the tree at /mnt/weather, run
  *					RUNNER SCRIPT $ui, draw the tree
  *
+ * The host also serves the app's https helper at /tmp/weather-net
+ * (netfs.c): ctl takes "get URL", body holds the response body, and
+ * status says "http CODE BYTES" or "error: ...".  tlsClient() runs here,
+ * not in the mruby script; the script reaches it through those files.
+ *
  * WxH asks rio for that window size first, through /dev/wctl, so the app
  * is a small window rather than the terminal it was started from.
  *
@@ -24,6 +29,8 @@
 #include <thread.h>
 #include <9p.h>
 #include <tree.h>
+#include <libsec.h>
+#include "netfs.h"
 
 #define Appname	"weather"
 #define Mtpt	"/mnt/weather"
@@ -51,8 +58,9 @@ setsize(char *s)
 
 /*
  * The client runs in a copy of our namespace and environment, so it sees
- * the mount at mtpt and $ui. fork, as uxkit does: everything it needs is
- * made before the fork, since the heap may be mid-change here.
+ * the mount at mtpt, the https service at /tmp/weather-net, and $ui/$https.
+ * fork, as uxkit does: everything it needs is made before the fork, since
+ * the heap may be mid-change here.
  */
 static void
 client(void *v)
@@ -94,6 +102,28 @@ threadmain(int argc, char **argv)
 	setsize(argc > 3 ? argv[3] : nil);
 
 	initapp();
+
+	/*
+	 * Seed libsec's genrandom before libux starts.  genrandom's state
+	 * and lock live in the shared data segment; initializing here keeps
+	 * the netfs server proc from being the first user of /dev/random.
+	 */
+	{
+		uchar seed[1];
+
+		genrandom(seed, 1);
+	}
+
+	/*
+	 * Bind #a and start netfs before libux creates its windows and
+	 * worker procs.  The netfs server is then forked from a plain
+	 * process, as in netfstest, instead of inheriting the state of a
+	 * live libux session.
+	 */
+	if(bind("#a", "/net", MBEFORE) < 0)
+		fprint(2, "weather: bind #a /net: %r\n");
+	netfsstart(Netmtpt);
+
 	drawing = 1;
 	uistart(Appname, treepost);
 	treeserve(nil, mtpt);

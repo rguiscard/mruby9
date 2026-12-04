@@ -1,0 +1,71 @@
+#!/bin/rc
+# Network smoke test for the weather app's https service.
+#
+# The host serves ctl/body/status at /tmp/weather-net.  A get on ctl
+# fetches https://1.1.1.1/cdn-cgi/trace; body is the trace text and
+# status is "http CODE BYTES".
+#
+#	mk nettest
+
+rfork ne
+
+# host.c binds #a before it starts netfs; do not bind it twice here.
+
+out=/tmp/weather-nettest.$pid
+mkdir -p $out
+
+rb=../../mruby9
+if(! test -x $rb){
+	echo 'SKIP weather nettest: no mruby9 runner (mk mruby9 in port9)'
+	exit ''
+}
+
+hostpid=()
+
+fn cleanup {
+	if(! ~ $#hostpid 0 && test -e /proc/$hostpid/ctl)
+		echo kill >/proc/$hostpid/ctl >[2]/dev/null
+	unmount /tmp/weather-net >[2]/dev/null
+	unmount /mnt/weather >[2]/dev/null
+	rm -rf $out
+}
+
+fn fail {
+	echo 'FAIL weather nettest: '$* >[1=2]
+	if(test -e $out/host.err)
+		sed 's/^/	host: /' $out/host.err >[1=2]
+	cleanup
+	exit fail
+}
+
+fn sigexit {
+	cleanup
+}
+
+uxheadless=1 ./weatherhost $rb weather.rb 200x120 >[2] $out/host.err &
+hostpid=$apid
+
+found=0
+for(i in `{seq 100}){
+	if(test -e /tmp/weather-net/ctl)
+		found=1
+	if(~ $found 0)
+		sleep 0.05
+}
+if(~ $found 0)
+	fail 'the https service did not appear at /tmp/weather-net'
+
+echo get https://1.1.1.1/cdn-cgi/trace >/tmp/weather-net/ctl
+
+if(! grep -s '^http ' /tmp/weather-net/status)
+	fail 'get failed: '^`{cat /tmp/weather-net/status}
+
+if(! grep -s 'visit_scheme=https' /tmp/weather-net/body)
+	fail 'unexpected body: '^`{cat /tmp/weather-net/body}
+
+if(grep -s '^HTTP/' /tmp/weather-net/body)
+	fail 'body still contains the response headers'
+
+cleanup
+echo PASS weather nettest
+exit ''
