@@ -4,15 +4,16 @@
 #
 # The host's https service (mounted at $https) supplies Open-Meteo's current
 # weather and 7-day daily forecast for the selected city.  The script parses
-# the JSON with JSON.parse (port9/json9.c) and shows a short summary in the
-# result area.  The service is netfs.c in the host: ctl takes "get URL", body
+# the JSON with JSON.parse (port9/json9.c), shows the current conditions in a
+# 60x60 icon slot plus labels, and the daily rows in a read-only textarea.
+# The service is netfs.c in the host: ctl takes "get URL", body
 # holds the response body, status says "http CODE BYTES" or "error: ...".
 #
 # ARGV[0] is the mount point of the app's uitree. Nothing here is a
 # binding: a control is a directory under win/main, a property is a file
 # in it, a command is a line written to its ctl file, and a click is a
 # line read from its events file. libux serves that tree and draws it;
-# this builds the result area and waits for events.
+# this builds the current block and daily textarea and waits for events.
 #
 # The layout goes to the app's ctl (the root), where paths are
 # win/NAME/...; a node's own ctl resolves paths against that node.
@@ -96,44 +97,80 @@ def weather_name(code)
   WMO[code] || ("code " + code.to_s)
 end
 
-# Turn Open-Meteo's current_weather + daily objects into the text the result
-# area shows.  Missing fields are left empty rather than raising; a malformed
-# response is caught by the caller's rescue.
-def forecast_text(city, data)
+# Split Open-Meteo's current_weather and daily objects into the values the
+# current block shows and the rows the daily textarea shows.
+def forecast_parts(city, data)
   cur = data["current_weather"] || {}
   daily = data["daily"] || {}
   cu = data["current_weather_units"] || {}
   du = data["daily_units"] || {}
   tempunit = cu["temperature"] || du["temperature_2m_max"] || "C"
   windunit = cu["windspeed"] || "km/h"
-  coords = CITIES[city] || CITIES["Berlin"]
   times = daily["time"] || []
   codes = daily["weathercode"] || []
   mins = daily["temperature_2m_min"] || []
   maxs = daily["temperature_2m_max"] || []
-  lines = []
-
-  lines << city + "  " + (data["timezone"] || "Open-Meteo") + "  " +
-           coords[0].to_s + ", " + coords[1].to_s
-  lines << "Now " + cur["time"].to_s + ": " + cur["temperature"].to_s +
-           tempunit + "  " + weather_name(cur["weathercode"]) +
-           "  wind " + cur["windspeed"].to_s + " " + windunit
-  lines << ""
-  lines << "Daily forecast (" + times.length.to_s + " days):"
+  current = {
+    "place" => city + "  " + (data["timezone"] || "Open-Meteo"),
+    "temp" => cur["temperature"].to_s + tempunit,
+    "condition" => weather_name(cur["weathercode"]),
+    "wind" => "wind " + cur["windspeed"].to_s + " " + windunit
+  }
+  days = []
   i = 0
   while i < times.length
-    lines << times[i].to_s + "  " + mins[i].to_s + ".." + maxs[i].to_s +
-             tempunit + "  " + weather_name(codes[i])
+    days << {
+      "date" => times[i].to_s,
+      "min" => mins[i].to_s,
+      "max" => maxs[i].to_s,
+      "condition" => weather_name(codes[i])
+    }
     i += 1
+  end
+  [current, days, tempunit]
+end
+
+def daily_text(days, tempunit)
+  lines = []
+  days.each do |d|
+    lines << d["date"] + "  " + d["min"] + ".." + d["max"] +
+             tempunit + "  " + d["condition"]
   end
   lines.join("\n") + "\n"
 end
 
-def fetch_and_show(https, result, city)
+def set_label(path, text)
+  put(path + "/ctl", "set . 'text=" + text.gsub("'", "''") + "'\n")
+end
+
+def show_loading(ui, city)
+  set_label(ui["place"], city)
+  set_label(ui["temp"], "Loading...")
+  set_label(ui["condition"], "")
+  set_label(ui["wind"], "")
+  put(ui["daily"] + "/value", "\n")
+end
+
+def show_error(ui, msg)
+  set_label(ui["condition"], msg)
+  set_label(ui["temp"], "")
+  set_label(ui["wind"], "")
+  put(ui["daily"] + "/value", "\n")
+end
+
+def show_forecast(ui, current, days, tempunit)
+  set_label(ui["place"], current["place"])
+  set_label(ui["temp"], current["temp"])
+  set_label(ui["condition"], current["condition"])
+  set_label(ui["wind"], current["wind"])
+  put(ui["daily"] + "/value", daily_text(days, tempunit))
+end
+
+def fetch_and_show(https, ui, city)
   if https.nil? || https.empty?
     msg = "weather: no https service (run ./weather)"
     $stderr.puts(msg)
-    put(result + "/value", msg + "\n")
+    show_error(ui, msg)
     return
   end
 
@@ -144,18 +181,18 @@ def fetch_and_show(https, result, city)
     status = File.read(https + "/status").chomp
     if status.split(" ")[0] == "http"
       body = File.read(https + "/body")
-      text = forecast_text(city, JSON.parse(body))
-      put(result + "/value", text)
+      current, days, tempunit = forecast_parts(city, JSON.parse(body))
+      show_forecast(ui, current, days, tempunit)
       say("forecast updated for " + city)
     else
       msg = "weather: " + status
       $stderr.puts(msg)
-      put(result + "/value", msg + "\n")
+      show_error(ui, msg)
     end
   rescue => e
     msg = "weather: fetch failed: " + e.message
     $stderr.puts(msg)
-    put(result + "/value", msg + "\n")
+    show_error(ui, msg)
   end
 end
 
@@ -172,20 +209,33 @@ def getline(io)
 end
 
 # The whole window in one write. The first line is the window's root, the
-# rest are its children, two spaces deeper. The result area fills the
-# window; there is no Refresh button.  Quit is in the File menu, made by
-# host.c.
-result = win + "/output"
+# rest are its children, two spaces deeper. The current conditions sit in a
+# 60x60 icon slot plus labels; the daily forecast fills the rest.
+ui = {
+  "place" => win + "/current/current-text/current-place",
+  "temp" => win + "/current/current-text/current-temp",
+  "condition" => win + "/current/current-text/current-condition",
+  "wind" => win + "/current/current-text/current-wind",
+  "daily" => win + "/daily"
+}
 layout = "tree win/main <<END\n"
-layout += "div main : v-flex size-full p=8\n"
-layout += "  textarea output readonly : w-full h=full text-sm\n"
+layout += "div main : v-flex size-full p=8 gap=8\n"
+layout += "  div current : h-flex items-start gap=10\n"
+layout += "    div icon-slot : w=60 h=60 border-1\n"
+layout += "    div current-text : v-flex flex-1 gap=2\n"
+layout += "      text current-place : font-bold\n"
+layout += "      text current-temp : text-lg font-bold\n"
+layout += "      text current-condition : text-sm\n"
+layout += "      text current-wind : text-sm\n"
+layout += "  div divider : w-full h=1 bg=border\n"
+layout += "  textarea daily readonly : w-full flex-1 text-sm\n"
 layout += "END\n"
 
 say("version " + get(app + "/version"))
 begin
   put(app + "/ctl", "window main 'title=Weather - " + selected + "'\n")
   put(app + "/ctl", layout)
-  put(result + "/value", "Loading " + selected + "...\n")
+  show_loading(ui, selected)
 rescue => e
   say("the layout was refused: " + e.message)
   exit(1)
@@ -198,7 +248,7 @@ ev = IO.open(app + "/events")
 say("listening")
 
 # No Refresh button: fetch the default city once, then follow Locations.
-fetch_and_show(https, result, selected)
+fetch_and_show(https, ui, selected)
 
 loop do
   line = getline(ev)
@@ -212,7 +262,8 @@ loop do
       selected = city
       begin
         put(win + "/title", "Weather - " + city + "\n")
-        fetch_and_show(https, result, selected)
+        show_loading(ui, selected)
+        fetch_and_show(https, ui, selected)
       rescue => e
         say("location failed: " + e.message)
       end

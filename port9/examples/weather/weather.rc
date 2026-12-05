@@ -1,6 +1,6 @@
 #!/bin/rc
-# Weather: a libux window with a result area and File/Locations menus,
-# drawn by libux and driven by the mruby example in
+# Weather: a libux window with current conditions, a daily forecast and
+# File/Locations menus, drawn by libux and driven by the mruby example in
 # mruby9/port9/examples/weather. The example's host mounts
 # the uitree and runs the script.
 #

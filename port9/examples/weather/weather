@@ -1,6 +1,6 @@
 #!/bin/rc
-# examples/weather -- a window with a result area and File/Locations menus:
-# libux draws it, mruby drives it.
+# examples/weather -- a window with current conditions, a daily forecast and
+# File/Locations menus: libux draws it, mruby drives it.
 #
 #	mk && ./weather		the window, live
 #
@@ -33,5 +33,5 @@ mkdir -p /tmp/9ux
 
 # stdout is the window's console, not a log: libux draws over it, and
 # anything written there reappears only until the next repaint.  Keep the
-# app's output in the result area and its diagnostics in $err.
+# app's output in the tree and its diagnostics in $err.
 exec $host $rb $p/weather.rb 480x360 >[2] $err >[1] /dev/null
