@@ -92,55 +92,6 @@ fail:
         return -1;
 }
 
-static int
-httpsdebugtrace(char *fmt, ...)
-{
-        va_list va;
-
-        va_start(va, fmt);
-        fprint(2, "tls: ");
-        vfprint(2, fmt, va);
-        fprint(2, "\n");
-        va_end(va);
-        return 0;
-}
-
-static void
-tlsprobe(void)
-{
-        char buf[16], dname[64];
-        int ctl, hand, data, n;
-        void *p;
-
-        fprint(2, "probe: open clone\n");
-        ctl = open("/net/tls/clone", ORDWR|OCEXEC);
-        fprint(2, "probe: clone %d %r\n", ctl);
-        if(ctl < 0)
-                return;
-        n = read(ctl, buf, sizeof buf - 1);
-        fprint(2, "probe: read %d %r\n", n);
-        if(n <= 0)
-                return;
-        buf[n] = 0;
-        snprint(dname, sizeof dname, "/net/tls/%s/hand", buf);
-        fprint(2, "probe: open %s\n", dname);
-        hand = open(dname, ORDWR|OCEXEC);
-        fprint(2, "probe: hand %d %r\n", hand);
-        snprint(dname, sizeof dname, "/net/tls/%s/data", buf);
-        fprint(2, "probe: open %s\n", dname);
-        data = open(dname, ORDWR);
-        fprint(2, "probe: data %d %r\n", data);
-
-        fprint(2, "probe: malloc\n");
-        p = malloc(1);
-        fprint(2, "probe: malloc %p\n", p);
-        free(p);
-
-        fprint(2, "probe: genrandom\n");
-        genrandom((uchar*)buf, 1);
-        fprint(2, "probe: genrandom ok\n");
-}
-
 Https*
 httpsDial(char *url, char *pinfile, char *tag)
 {
@@ -150,30 +101,19 @@ httpsDial(char *url, char *pinfile, char *tag)
         char *host, *port, *path, *addr;
         int netfd, tlsfd;
 
-        if(getenv("httpsdebug") != nil)
-                fprint(2, "httpsDial: start %s\n", url);
-
         host = port = path = nil;
         pins = nil;
         netfd = tlsfd = -1;
         memset(&tls, 0, sizeof tls);
-        if(getenv("httpsdebug") != nil)
-                tls.trace = httpsdebugtrace;
 
         if(parseurl(url, &host, &port, &path) < 0)
                 goto error;
-        if(getenv("httpsdebug") != nil)
-                fprint(2, "httpsDial: parsed %s %s %s\n", host, port, path);
 
         /* Build "tcp!host!service" ourselves; netmkaddr uses a static buffer. */
         addr = smprint("tcp!%s!%s", host, port);
         if(addr == nil)
                 goto error;
-        if(getenv("httpsdebug") != nil)
-                fprint(2, "httpsDial: dial %s\n", addr);
         netfd = dial(addr, nil, nil, nil);
-        if(getenv("httpsdebug") != nil)
-                fprint(2, "httpsDial: dial returned %d %r\n", netfd);
         free(addr);
         if(netfd < 0)
                 goto error;
@@ -181,13 +121,7 @@ httpsDial(char *url, char *pinfile, char *tag)
         /* SNI: most hosts behind a CDN need it. */
         tls.serverName = host;
 
-        if(getenv("httpsdebug") != nil)
-                fprint(2, "httpsDial: tlsClient\n");
-        if(getenv("tlsprobe") != nil)
-                tlsprobe();
         tlsfd = tlsClient(netfd, &tls);
-        if(getenv("httpsdebug") != nil)
-                fprint(2, "httpsDial: tlsClient returned %d %r\n", tlsfd);
         if(tlsfd < 0){
                 netfd = -1;     /* tlsClient already closed netfd */
                 goto error;

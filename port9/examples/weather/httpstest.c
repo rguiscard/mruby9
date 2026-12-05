@@ -1,3 +1,6 @@
+/*
+ * If it complains 'no /net/tls', run "bind -a '#a' /net" first to create /net/tls.
+ */
    #include <u.h>
    #include <libc.h>
    #include "https.h"

@@ -38,7 +38,6 @@ static long nbody;
 static char status[256];
 static char *ctlbuf;
 static long nctlbuf;
-static int netdebug;
 
 static void
 seterr(char *msg)
@@ -69,31 +68,23 @@ fetch(char *url)
 	snprint(status, sizeof status, "error: not fetched");
 	qunlock(&netlk);
 
-	if(netdebug)
-		fprint(2, "netfs: calling httpsDial\n");
 	if((h = httpsDial(url, nil, nil)) == nil){
 		errstr(err, sizeof err);
 		seterr(err);
 		return;
 	}
-	if(netdebug)
-		fprint(2, "netfs: dialed %s\n", url);
 	if(httpsGet(h) < 0){
 		errstr(err, sizeof err);
 		httpsClose(h);
 		seterr(err);
 		return;
 	}
-	if(netdebug)
-		fprint(2, "netfs: sent request\n");
 
 	resp = nil;
 	cap = 0;
 	len = 0;
 	for(;;){
 		n = httpsRead(h, buf, sizeof buf);
-		if(netdebug)
-			fprint(2, "netfs: read %ld\n", n);
 		if(n < 0){
 			errstr(err, sizeof err);
 			httpsClose(h);
@@ -197,8 +188,6 @@ netopen(Req *r)
 	int q;
 
 	q = (int)(uintptr)r->fid->file->aux;
-	if(netdebug)
-		fprint(2, "netfs: open q=%d mode=%ux\n", q, r->ifcall.mode);
 	if(q == Qctl && (r->ifcall.mode & OTRUNC)){
 		qlock(&netlk);
 		free(ctlbuf);
@@ -240,8 +229,6 @@ processctl(char *line)
 {
 	char *url, *e;
 
-	if(netdebug)
-		fprint(2, "netfs: ctl %s\n", line);
 
 	/* trim trailing CR/spaces; the newline was consumed by the caller */
 	e = line + strlen(line);
@@ -282,8 +269,6 @@ netwrite(Req *r)
 	 * it, and the error replies ignore it.
 	 */
 	r->ofcall.count = r->ifcall.count;
-	if(netdebug)
-		fprint(2, "netfs: write q=%d count=%ld\n", q, r->ifcall.count);
 	if(r->ifcall.count > Maxctl){
 		seterr("ctl write too large");
 		respond(r, nil);
@@ -345,7 +330,6 @@ void
 netfsstart(char *mtpt)
 {
 	snprint(status, sizeof status, "error: not fetched");
-	netdebug = getenv("netfsdebug") != nil;
 	netfs.tree = alloctree(nil, nil, DMDIR|0777, nil);
 	if(netfs.tree == nil)
 		sysfatal("netfs: alloctree: %r");
@@ -374,7 +358,5 @@ netfsstart(char *mtpt)
 	 */
 	threadpostmountsrv(&netfs, nil, mtpt, MREPL|MCREATE);
 	werrstr("");
-	if(netdebug)
-		fprint(2, "netfs: mounted %s\n", mtpt);
 	putenv("https", mtpt);
 }
