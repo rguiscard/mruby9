@@ -130,6 +130,7 @@ main(int argc, char **argv)
 	mrb9_errno_init(mrb);
 	mrb9_io_init(mrb);
 	mrb9_time_init(mrb);
+	mrb9_json_init(mrb);
 
 	if(verbose)
 		mrb_show_version(mrb);

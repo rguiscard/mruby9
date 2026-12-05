@@ -62,7 +62,7 @@
 # so recipes use plain $var, which rc expands from the environment mk exports.
 
 TARG=hello
-CORE=mruby.$O rodata.$O math9.$O compat.$O io9.$O time9.$O posix9.$O
+CORE=mruby.$O rodata.$O math9.$O compat.$O io9.$O time9.$O posix9.$O json9.$O
 OFILES=$CORE hello.$O
 SELFTEST=selftest
 SELFTESTOFILES=$CORE selftest.$O
@@ -101,8 +101,8 @@ HFILES=include/assert.h include/ctype.h include/errno.h include/float.h\
 
 # Autolib pragmas do reach the loader; naming the libraries here as well is
 # belt-and-braces (7l's addlib() de-duplicates by path).
-# libstdio before libc.
-LIBS=/$objtype/lib/libstdio.a /$objtype/lib/libc.a
+# libstdio before libc; libjson provides JSON.parse's parser.
+LIBS=/$objtype/lib/libstdio.a /$objtype/lib/libjson.a /$objtype/lib/libc.a
 
 all:V: $TARG
 
@@ -133,6 +133,9 @@ posix9.$O: posix9.c mruby.h $HFILES mkfile
 
 time9.$O: time9.c mruby.h $HFILES mkfile
 	$CC $CFLAGS $XCFLAGS -o $target time9.c
+
+json9.$O: json9.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target json9.c
 
 io9.$O: io9.c mruby.h $HFILES mkfile
 	$CC $CFLAGS $XCFLAGS -o $target io9.c

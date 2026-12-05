@@ -29,6 +29,7 @@ main(void)
 	mrb9_errno_init(mrb);
 	mrb9_io_init(mrb);
 	mrb9_time_init(mrb);
+	mrb9_json_init(mrb);
 
 	mrb_load_string(mrb, code);
 	if(mrb->exc){

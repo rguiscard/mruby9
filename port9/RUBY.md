@@ -422,7 +422,7 @@ Dir.entries(d).sort
 
 ## 7. Numbers, strings, collections
 
-Everything here is core mruby or a phase-1 gem, and behaves as in Ruby:
+Everything here is core mruby, a phase-1 gem, or one of the port layers below, and behaves as in Ruby:
 
 * `Integer` — arbitrary precision (`mruby-bigint`), `divmod`, `%`, `**`, `digits`,
   `bit_length`, `gcd`, `to_s(base)`, `times`/`upto`/`downto`/`step` — with the
@@ -439,9 +439,12 @@ Everything here is core mruby or a phase-1 gem, and behaves as in Ruby:
   `sort_by`, `zip`, `flat_map` (`mruby-enum-ext`), `lazy` (`mruby-enum-lazy`)
 * `Set`, `Struct`, `pack`/`unpack`, `ObjectSpace`, `GC`, `Fiber`, `Enumerator`,
   `Method`, `Object#then`/`tap`/`itself`, `Comparable#clamp`
+* `JSON` — `JSON.parse` and `JSON::ParserError`, ours (`json9.c`) on top of
+  9front's libjson; numbers become `Integer` when integral and in range,
+  otherwise `Float`
 
-Absent: `JSON`, `Marshal`, `String#encode`, `Data`, `require`, and anything
-needing threads or sockets.
+Absent: `JSON.generate`, `Marshal`, `String#encode`, `Data`, `require`, and
+anything needing threads or sockets.
 
 ---
 

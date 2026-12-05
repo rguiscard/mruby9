@@ -180,6 +180,7 @@ main(void)
 	mrb9_errno_init(mrb);
 	mrb9_io_init(mrb);
 	mrb9_time_init(mrb);
+	mrb9_json_init(mrb);
 
 	section("basics");
 	check(mrb, "map",	"[1,2,3].map { |x| x * 2 }",		"[2, 4, 6]");
@@ -533,6 +534,20 @@ main(void)
 		" File.delete(\"/tmp/port9.t1\");"
 		" [m.class.to_s, m.to_i > 1000000000, a.class.to_s]",
 		"[\"Time\", true, \"Time\"]");
+
+	section("json (port9/json9.c)");
+	check(mrb, "json.obj",	"JSON.parse('{\"a\":1}')['a']", "1");
+	check(mrb, "json.arr",	"JSON.parse('[1,2.5,false]')[1]", "2.5");
+	check(mrb, "json.bool",	"JSON.parse('{\"b\":true}')['b']", "true");
+	check(mrb, "json.null",	"JSON.parse('null').inspect", "\"nil\"");
+	check(mrb, "json.true",	"JSON.parse('true')", "true");
+	check(mrb, "json.false",	"JSON.parse('false')", "false");
+	check(mrb, "json.str",	"JSON.parse('\"x\"').length", "1");
+	check(mrb, "json.size",	"JSON.parse('[1,2,3]').size", "3");
+	check(mrb, "json.nested",
+		"JSON.parse('{\"a\":[{\"b\":7}]}')['a'][0]['b']", "7");
+	check(mrb, "json.bad",	"begin; JSON.parse('{'); rescue JSON::ParserError; 1; end", "1");
+	check(mrb, "json.trailing",	"begin; JSON.parse('{}x'); rescue JSON::ParserError; 1; end", "1");
 
 	section("gc");
 	check(mrb, "gc.cycle",	"a = []; 100.times { a = [a, {k: a}] }; GC.start; a.size", "2");

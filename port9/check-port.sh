@@ -241,7 +241,7 @@ echo "port9/ self-check"
 # Only the port's own sources: mruby.c legitimately uses `nil' as a C
 # identifier, which is exactly why libc.h #undefs it.
 nilbad=0
-for f in io9.c compat.c math9.c rodata.c selftest.c; do
+for f in io9.c json9.c compat.c math9.c rodata.c selftest.c; do
 	[ -f "$DIR/$f" ] || continue
 	# neutralise escaped quotes, then strip string literals: the Ruby sugar
 	# legitimately says "nil"

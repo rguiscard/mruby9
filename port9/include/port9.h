@@ -48,4 +48,12 @@ void	mrb9_io_init(mrb_state *mrb);
  */
 void	mrb9_time_init(mrb_state *mrb);
 
+/*
+ * JSON layer (json9.c).  Defines JSON.parse and JSON::ParserError on top of
+ * 9front's libjson.  parse returns Hash, Array, String, Integer, Float, true,
+ * false or nil.  Call after mrb_open(); it has no dependency on the other
+ * port layers.
+ */
+void	mrb9_json_init(mrb_state *mrb);
+
 #endif

@@ -62,6 +62,7 @@ port9/
                           IO#gets/each_line/seek/pos/eof?, File::Stat
                           from Dir, File.read/write/exist?/size/delete
   time9.c                 POSIX time layer (Tm <-> struct tm) + Kernel#sleep
+  json9.c                 JSON.parse and JSON::ParserError on 9front libjson
   posix9.c                POSIX dir/stat shims for hal-posix-dir (opendir,
                           readdir, seekdir/telldir, mkdir/rmdir/getcwd, stat)
   compat.c                errno (+ 9front errstr mapping), exit, isatty,
@@ -69,7 +70,7 @@ port9/
   math9.c                 C99 libm functions Plan 9 lacks
   rodata.c                mrb_ro_data_p() + one-shot layout check
   mruby9.c                the script runner (`mruby9 file.rb`, `-e`, `-`, `-v`)
-  selftest.c              113-case regression test (exceptions, gems, io, GC, math, parser)
+  selftest.c              124-case regression test (exceptions, gems, io, GC, math, parser)
 
 Total ≈2,000 lines against 97k lines of generated code.
 
@@ -82,8 +83,9 @@ Total ≈2,000 lines against 97k lines of generated code.
 | `io9.c` | `compat.c` (`mrb9_sys_fail`) | soft-needs `mruby-time`: `File::Stat#mtime` returns `Time` when the gem is linked and Integer seconds otherwise |
 | `time9.c` | nothing from the port | plain POSIX shims over `Tm`/`nsec()` |
 | `posix9.c` | `compat.c` (`mrb9_seterrno`) | serves `mruby-dir`'s HAL |
+| `json9.c` | nothing from the port | `JSON.parse` over 9front libjson; numbers become Integer/Float |
 | `math9.c`, `rodata.c` | nothing | independent |
-| `hello.c`, `selftest.c`, `mruby9.c` | all of the above | call `mrb9_errno_init` → `mrb9_io_init` → `mrb9_time_init`, in that order |
+| `hello.c`, `selftest.c`, `mruby9.c` | all of the above | call `mrb9_errno_init` → `mrb9_io_init` → `mrb9_time_init` → `mrb9_json_init`, in that order |
 
 Nothing in `time9.c` or `mruby-time`/`mruby-strftime` refers to `IO`, `File`
 or `Dir`: the amalgamation links without `mruby-io`, which is the proof. The
@@ -514,7 +516,7 @@ object (e.g. `nil.to_i` → `NoMethodError`).
 3. **`mk clean && mk`** — compile errors will point at the shims; use §8.
    Note that `mk` cannot see flag changes, which is why `mkfile` and every
    header in `$HFILES` are prerequisites of the objects.
-4. **`mk selftest && ./selftest`** — expect `113 cases, 1 failed`: the known
+4. **`mk selftest && ./selftest`** — expect `124 cases, 1 failed`: the known
    kencc bug in §4.13. The most
    informative cases are `rescue.multi`/`ensure.break` (catch-handler
    table), `bigint`/`int.edge` (pool path) and `gc`/`gc.strings` (heap-copied
@@ -920,7 +922,8 @@ tables plus the `gem_mrblib_*_syms_*` lists for Ruby-level methods):
 | `Method`, `Object#method` | `mruby-method` |
 | `Errno`, `SystemCallError` | `mruby-errno` |
 | `Dir` | `mruby-dir`, with `posix9.c` shimming its HAL |
-| `require`, `load`, `String#encode`, `Marshal`, `JSON` | **absent** from this build |
+| `JSON.parse` / `JSON::ParserError` | **ours** (`json9.c`, on 9front's libjson); no `JSON.generate` |
+| `require`, `load`, `String#encode`, `Marshal` | **absent** from this build |
 
 Two lessons that cost time during this port:
 
