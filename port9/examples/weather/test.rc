@@ -72,7 +72,7 @@ fn waitgone {
 
 # uxpublic=1 also posts the tree at /srv, so the test can choose a
 # menu item from outside; the host runs weather.rb itself either way.
-uxheadless=1 uxpublic=1 ./weatherhost $rb weather.rb 200x120 >[2] $out/host.err &
+uxheadless=1 uxpublic=1 ./weatherhost $rb weather.rb 480x360 >[2] $out/host.err &
 hostpid=$apid
 
 if(! waitfor $srv)

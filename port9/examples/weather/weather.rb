@@ -1,11 +1,12 @@
 # weather.rb -- the Weather app's interface, written as files.
 #
-#	./weather		live: Refresh shows the forecast JSON, Quit stops the app
+#	./weather		live: Refresh shows the forecast, Quit stops the app
 #
 # Refresh asks the host's https service (mounted at $https) for Open-Meteo's
-# current weather and 7-day daily forecast, and shows the raw JSON body in the
-# result area.  The service is netfs.c in the host: ctl takes "get URL", body
-# holds the response body, status says "http CODE BYTES" or "error: ...".
+# current weather and 7-day daily forecast, parses the JSON with JSON.parse
+# (port9/json9.c), and shows a short summary in the result area.  The service
+# is netfs.c in the host: ctl takes "get URL", body holds the response body,
+# status says "http CODE BYTES" or "error: ...".
 #
 # ARGV[0] is the mount point of the app's uitree. Nothing here is a
 # binding: a control is a directory under win/main, a property is a file
@@ -30,11 +31,26 @@ LATITUDE = 52.52
 LONGITUDE = 13.405
 UNIT = "celsius"          # or "fahrenheit"
 
+# WMO weather interpretation codes, as used by Open-Meteo.
+WMO = {
+  0 => "clear", 1 => "mainly clear", 2 => "partly cloudy", 3 => "overcast",
+  45 => "fog", 48 => "riming fog",
+  51 => "light drizzle", 53 => "drizzle", 55 => "heavy drizzle",
+  56 => "freezing drizzle", 57 => "heavy freezing drizzle",
+  61 => "light rain", 63 => "rain", 65 => "heavy rain",
+  66 => "freezing rain", 67 => "heavy freezing rain",
+  71 => "light snow", 73 => "snow", 75 => "heavy snow", 77 => "snow grains",
+  80 => "light showers", 81 => "showers", 82 => "violent showers",
+  85 => "snow showers", 86 => "heavy snow showers",
+  95 => "thunderstorm", 96 => "thunderstorm with hail",
+  99 => "heavy thunderstorm with hail"
+}
+
 def forecast_url(lat, lon, unit)
   url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat.to_s
   url += "&longitude=" + lon.to_s
   url += "&daily=weathercode,temperature_2m_max,temperature_2m_min"
-  url += "&current_weather=true&timeformat=unixtime&timezone=auto"
+  url += "&current_weather=true&timeformat=iso8601&timezone=auto"
   url += "&forecast_days=7"
   url += "&temperature_unit=" + unit
   url
@@ -60,6 +76,42 @@ end
 
 def say(s)
   $stderr.puts("weather: " + s)
+end
+
+def weather_name(code)
+  WMO[code] || ("code " + code.to_s)
+end
+
+# Turn Open-Meteo's current_weather + daily objects into the text the result
+# area shows.  Missing fields are left empty rather than raising; a malformed
+# response is caught by the caller's rescue.
+def forecast_text(data)
+  cur = data["current_weather"] || {}
+  daily = data["daily"] || {}
+  cu = data["current_weather_units"] || {}
+  du = data["daily_units"] || {}
+  tempunit = cu["temperature"] || du["temperature_2m_max"] || "C"
+  windunit = cu["windspeed"] || "km/h"
+  times = daily["time"] || []
+  codes = daily["weathercode"] || []
+  mins = daily["temperature_2m_min"] || []
+  maxs = daily["temperature_2m_max"] || []
+  lines = []
+
+  lines << (data["timezone"] || "Open-Meteo") + "  " +
+           LATITUDE.to_s + ", " + LONGITUDE.to_s
+  lines << "Now " + cur["time"].to_s + ": " + cur["temperature"].to_s +
+           tempunit + "  " + weather_name(cur["weathercode"]) +
+           "  wind " + cur["windspeed"].to_s + " " + windunit
+  lines << ""
+  lines << "Daily forecast (" + times.length.to_s + " days):"
+  i = 0
+  while i < times.length
+    lines << times[i].to_s + "  " + mins[i].to_s + ".." + maxs[i].to_s +
+             tempunit + "  " + weather_name(codes[i])
+    i += 1
+  end
+  lines.join("\n") + "\n"
 end
 
 # An event file has no end, so a line is read a byte at a time: read with
@@ -89,7 +141,7 @@ say("version " + get(app + "/version"))
 begin
   put(app + "/ctl", "window main title=Weather\n")
   put(app + "/ctl", layout)
-  put(result + "/value", "Press Refresh to fetch Open-Meteo JSON.\n")
+  put(result + "/value", "Press Refresh to fetch the forecast.\n")
 rescue => e
   say("the layout was refused: " + e.message)
   exit(1)
@@ -118,8 +170,9 @@ loop do
         status = File.read(https + "/status").chomp
         if status.split(" ")[0] == "http"
           body = File.read(https + "/body")
-          puts body
-          put(result + "/value", body)
+          text = forecast_text(JSON.parse(body))
+          put(result + "/value", text)
+          say("forecast updated")
         else
           msg = "weather: " + status
           $stderr.puts(msg)

@@ -1,6 +1,7 @@
 #!/bin/rc
-# Weather: a libux window with Refresh and Quit buttons, drawn by libux and
-# driven by the mruby example in mruby9/port9/examples/weather. The example's host mounts
+# Weather: a libux window with a Refresh button, a result area and a File
+# menu, drawn by libux and driven by the mruby example in
+# mruby9/port9/examples/weather. The example's host mounts
 # the uitree and runs the script.
 #
 # Put this under /9ux/web/ so that /9ux/web/apps/Weather (create one if none) can call it via 'exec rc /9ux/web/weather.rc'

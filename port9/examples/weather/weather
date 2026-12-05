@@ -1,11 +1,12 @@
 #!/bin/rc
-# examples/weather -- a window with two buttons: libux draws it, mruby drives it.
+# examples/weather -- a window with a Refresh button, a result area and a
+# File menu: libux draws it, mruby drives it.
 #
 #	mk && ./weather		the window, live
 #
 # host.c starts a uitree, mounts it for the client at /mnt/weather, runs the
 # client (the mruby9 runner with weather.rb) and draws the tree. weather.rb puts
-# the window and its buttons in that tree and reads its events: a control
+# the window and its controls in that tree and reads its events: a control
 # is a node under win/main, a command is a line written to a ctl file, and
 # a click is a line read from the events file.
 
@@ -30,4 +31,7 @@ if(! test -x $rb)
 err=/tmp/9ux/weather.err
 mkdir -p /tmp/9ux
 
-exec $host $rb $p/weather.rb 200x120 >[2] $err
+# stdout is the window's console, not a log: libux draws over it, and
+# anything written there reappears only until the next repaint.  Keep the
+# app's output in the result area and its diagnostics in $err.
+exec $host $rb $p/weather.rb 480x360 >[2] $err >[1] /dev/null
