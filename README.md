@@ -159,15 +159,23 @@ $ ./calc
 
 ### Weather
 
-A simple application to retrieve https endpoint. For some reasons, `webfs` does not work, but `tlsclient` works.
+A simple application to retrieve https endpoint via tlsClient().
+This allows mruby script to connect via https more freely than using `tlsclient`.
+For some reasons, `webfs` does not work, but `tlsclient` works.
 So this application also serves as a test for accessing https endpoint.
 
 ```
-$ cd muby9/port9/examples/weather
+$ cd muby9/port9/
+$ mk mruby9
+$ cd examples/weather
 $ mk              # builds weatherhost, as before
-$ mk netfstest    # builds the netfs standalone test
+$ ./weather
+
+# for testing. If there is no `/net/tls`, run `bind -a '#a' /net` first.
 $ mk httpstest    # builds httpstest from httpstest.c + https.c
 $ ./httpstest     # test calling tlsClient(). It should work if above htts and https.rb using tlsclient tool works.
+$ mk netfstest    # builds the netfs standalone test
+$ mk nettest      # to run test on netfstest
 ```
 
 ## Graphic Application
@@ -182,6 +190,9 @@ Using `calc` as an example, there are three files: `calc`, `host` (complied from
 `calc` is a rc script to ensure host and mruby script exist.
 It runs `host` and `host` runs `mruby calc.rb` which is the actual application.
 This design can probably be simplified in the future, but it is what works now.
+
+In 'weather' example, the menu is created by host. 
+Therefore, there is a mechanism to pass action of menu item in c to mruby script.
 
 [1] https://github.com/progrium/9ux/blob/main/docs/protocols/uitree.md
 
