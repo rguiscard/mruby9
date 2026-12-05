@@ -63,6 +63,16 @@ WMO = {
   99 => "heavy thunderstorm with hail"
 }
 
+# SVG icons converted from assets/*.svg.  A code with no file leaves the
+# icon slot empty.  The icon set names moderate rain 62, while WMO uses 63.
+ICON_CODES = [0, 1, 2, 3, 45, 48, 51, 53, 55, 61, 62, 65, 66, 67,
+              71, 73, 75, 77, 80, 81, 82, 85, 86, 95, 96, 99]
+ICONS = {}
+ICON_CODES.each do |code|
+  ICONS[code] = "assets/" + code.to_s + "-libux.svg"
+end
+ICONS[63] = ICONS[62]
+
 def forecast_url(lat, lon, unit)
   url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat.to_s
   url += "&longitude=" + lon.to_s
@@ -114,7 +124,8 @@ def forecast_parts(city, data)
     "place" => city + "  " + (data["timezone"] || "Open-Meteo"),
     "temp" => cur["temperature"].to_s + tempunit,
     "condition" => weather_name(cur["weathercode"]),
-    "wind" => "wind " + cur["windspeed"].to_s + " " + windunit
+    "wind" => "wind " + cur["windspeed"].to_s + " " + windunit,
+    "code" => cur["weathercode"]
   }
   days = []
   i = 0
@@ -143,11 +154,21 @@ def set_label(path, text)
   put(path + "/ctl", "set . 'text=" + text.gsub("'", "''") + "'\n")
 end
 
+def set_icon(path, code)
+  src = code.nil? ? nil : ICONS[code.to_i]
+  if src.nil?
+    put(path + "/ctl", "set . src=''\n")
+  else
+    put(path + "/ctl", "set . src=" + src + "\n")
+  end
+end
+
 def show_loading(ui, city)
   set_label(ui["place"], city)
   set_label(ui["temp"], "Loading...")
   set_label(ui["condition"], "")
   set_label(ui["wind"], "")
+  set_icon(ui["icon"], nil)
   put(ui["daily"] + "/value", "\n")
 end
 
@@ -155,6 +176,7 @@ def show_error(ui, msg)
   set_label(ui["condition"], msg)
   set_label(ui["temp"], "")
   set_label(ui["wind"], "")
+  set_icon(ui["icon"], nil)
   put(ui["daily"] + "/value", "\n")
 end
 
@@ -163,6 +185,7 @@ def show_forecast(ui, current, days, tempunit)
   set_label(ui["temp"], current["temp"])
   set_label(ui["condition"], current["condition"])
   set_label(ui["wind"], current["wind"])
+  set_icon(ui["icon"], current["code"])
   put(ui["daily"] + "/value", daily_text(days, tempunit))
 end
 
@@ -216,12 +239,14 @@ ui = {
   "temp" => win + "/current/current-text/current-temp",
   "condition" => win + "/current/current-text/current-condition",
   "wind" => win + "/current/current-text/current-wind",
+  "icon" => win + "/current/icon-slot/current-icon",
   "daily" => win + "/daily"
 }
 layout = "tree win/main <<END\n"
 layout += "div main : v-flex size-full p=8 gap=8\n"
 layout += "  div current : h-flex items-start gap=10\n"
-layout += "    div icon-slot : w=60 h=60 border-1\n"
+layout += "    div icon-slot : w=60 h=60 bg=muted\n"
+layout += "      svg current-icon src=assets/0-libux.svg : w=60 h=60\n"
 layout += "    div current-text : v-flex flex-1 gap=2\n"
 layout += "      text current-place : font-bold\n"
 layout += "      text current-temp : text-lg font-bold\n"
