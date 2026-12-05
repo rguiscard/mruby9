@@ -10,3 +10,4 @@ port9/mruby
 *.8
 *.swp
 mruby9
+.DS_Store

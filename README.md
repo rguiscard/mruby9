@@ -7,6 +7,8 @@ It can run command-line tools and graphic applications.
 - [2] https://github.com/progrium/hyper9
 - [3] https://github.com/progrium/9ux
 
+![Calculator and Weather](screenshots/20261205.png)
+
 ## Prerequisite
 
 You need to install and be able to run hyper9 (for command-line tool) and 9ux (for graphic application) first.
