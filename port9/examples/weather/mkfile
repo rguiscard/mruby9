@@ -9,6 +9,7 @@
 # without certificate verification.
 
 TARG=weatherhost
+RES=weather.rsrc
 OFILES=host.$O netfs.$O https.$O
 HFILES=../../../../libux/tree.h ../../../../libux/ux.h https.h netfs.h
 CFLAGS=$CFLAGS -I../../../../libux
@@ -17,8 +18,15 @@ LIBS=$UXLIB /$objtype/lib/lib9p.a /$objtype/lib/libdraw.a /$objtype/lib/libthrea
 
 all:V: $TARG
 
-$TARG: $OFILES $LIBS
+$TARG: $OFILES $LIBS $RES
 	$LD -o $TARG $OFILES $LIBS
+
+# weather.rsrc sits next to weatherhost; uxres looks for <app>.rsrc there
+$RES: weather.res ../../../../resfs/$O.rescomp
+	../../../../resfs/$O.rescomp -o $RES weather.res
+
+../../../../resfs/$O.rescomp:
+	cd ../../../../resfs && mk $O.rescomp
 
 $UXLIB:
 	cd ../../../../libux && mk
@@ -35,7 +43,11 @@ nettest:V: all
 netfstest:V: netfstest.$O netfs.$O https.$O
 	$LD -o netfstest netfstest.$O netfs.$O https.$O /$objtype/lib/lib9p.a /$objtype/lib/libthread.a /$objtype/lib/libsec.a /$objtype/lib/libmp.a /$objtype/lib/libc.a
 
+# standalone https.c test: no libux, no lib9p, no netfs
+httpstest:V: httpstest.$O https.$O
+	$LD -o httpstest httpstest.$O https.$O /$objtype/lib/libsec.a /$objtype/lib/libmp.a /$objtype/lib/libc.a
+
 clean:V:
-	rm -f *.$O $TARG netfstest
+	rm -f *.$O $TARG $RES netfstest httpstest
 
 nuke:V: clean

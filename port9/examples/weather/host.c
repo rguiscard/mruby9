@@ -29,6 +29,7 @@
 #include <thread.h>
 #include <9p.h>
 #include <tree.h>
+#include <ux.h>
 #include <libsec.h>
 #include "netfs.h"
 
@@ -90,9 +91,18 @@ client(void *v)
 	threadexitsall("no client");
 }
 
+static void
+quithandler(Uxev *e, void *v)
+{
+	USED(v);
+	if(e->type == UXaction)
+		uxquit();
+}
+
 void
 threadmain(int argc, char **argv)
 {
+	argv0 = argv[0];
 	if(argc < 3 || argc > 4){
 		fprint(2, "usage: %s RUNNER SCRIPT [WxH]\n", argv0);
 		threadexitsall("usage");
@@ -126,6 +136,14 @@ threadmain(int argc, char **argv)
 
 	drawing = 1;
 	uistart(Appname, treepost);
+
+	/* the File menu: weather.res -> weather.rsrc, read through resfs */
+	if(uxres(nil) < 0)
+		sysfatal("weather: resources: %r");
+	if(uxresmenu(128) == nil)
+		sysfatal("weather: menu: %r");
+	uxaction("quit", quithandler, nil);
+
 	treeserve(nil, mtpt);
 	putenv("ui", mtpt);
 

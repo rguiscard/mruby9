@@ -2,8 +2,8 @@
 # Network smoke test for the weather app's https service.
 #
 # The host serves ctl/body/status at /tmp/weather-net.  A get on ctl
-# fetches https://1.1.1.1/cdn-cgi/trace; body is the trace text and
-# status is "http CODE BYTES".
+# fetches Open-Meteo's current weather and 7-day daily forecast; body is
+# the raw JSON and status is "http CODE BYTES".
 #
 #	mk nettest
 
@@ -42,7 +42,7 @@ fn sigexit {
 	cleanup
 }
 
-uxheadless=1 ./weatherhost $rb weather.rb 200x120 >[2] $out/host.err &
+uxheadless=1 ./weatherhost $rb weather.rb 480x360 >[2] $out/host.err &
 hostpid=$apid
 
 found=0
@@ -55,12 +55,12 @@ for(i in `{seq 100}){
 if(~ $found 0)
 	fail 'the https service did not appear at /tmp/weather-net'
 
-echo get https://1.1.1.1/cdn-cgi/trace >/tmp/weather-net/ctl
+echo 'get https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.405&daily=weathercode,temperature_2m_max,temperature_2m_min&current_weather=true&timeformat=unixtime&timezone=auto&forecast_days=7&temperature_unit=celsius' >/tmp/weather-net/ctl
 
 if(! grep -s '^http ' /tmp/weather-net/status)
 	fail 'get failed: '^`{cat /tmp/weather-net/status}
 
-if(! grep -s 'visit_scheme=https' /tmp/weather-net/body)
+if(! grep -s 'current_weather' /tmp/weather-net/body)
 	fail 'unexpected body: '^`{cat /tmp/weather-net/body}
 
 if(grep -s '^HTTP/' /tmp/weather-net/body)

@@ -155,6 +155,19 @@ $ mk
 $ ./calc
 ```
 
+### Weather
+
+A simple application to retrieve https endpoint. For some reasons, `webfs` does not work, but `tlsclient` works.
+So this application also serves as a test for accessing https endpoint.
+
+```
+$ cd muby9/port9/examples/weather
+$ mk              # builds weatherhost, as before
+$ mk netfstest    # builds the netfs standalone test
+$ mk httpstest    # builds httpstest from httpstest.c + https.c
+$ ./httpstest     # test calling tlsClient(). It should work if above htts and https.rb using tlsclient tool works.
+```
+
 ## Graphic Application
 
 9ux uses uitree for rendering.

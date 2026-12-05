@@ -1,6 +1,7 @@
 #!/bin/rc
-# Headless smoke test: the host serves the tree, weather.rb puts the buttons
-# in it, and a click on Quit quits the app.
+# Headless smoke test: the host serves the tree and its File menu,
+# weather.rb puts the Refresh button in it, and the app quits from its
+# ctl.  The menu action itself is checked by hand with ./weather.
 #
 #	mk test
 
@@ -69,8 +70,8 @@ fn waitgone {
 	~ $found 1
 }
 
-# uxpublic=1 also posts the tree at /srv, so the test can click it from
-# outside; the host runs weather.rb itself either way.
+# uxpublic=1 also posts the tree at /srv, so the test can choose a
+# menu item from outside; the host runs weather.rb itself either way.
 uxheadless=1 uxpublic=1 ./weatherhost $rb weather.rb 200x120 >[2] $out/host.err &
 hostpid=$apid
 
@@ -80,12 +81,11 @@ if(! waitfor $srv)
 if(! mount -c $srv $mnt)
 	fail 'mount '$srv' failed'
 
-btn=$mnt/win/main/quit
-if(! waitfor $btn/ctl)
-	fail 'no button in the tree'
+menu=$mnt/menu/file
+if(! waitfor $menu)
+	fail 'no File menu in the tree'
 
-# wait until the script has the events file open, then click: an event
-# only reaches a reader that is already subscribed
+# wait until the script has the events file open before the menu action
 found=0
 for(i in `{seq 100}){
 	if(grep -s listening $out/host.err)
@@ -96,11 +96,11 @@ for(i in `{seq 100}){
 if(~ $found 0)
 	fail 'the script never opened the events file'
 
-echo click >$btn/ctl
+echo quit >$mnt/ctl
 
-# the app exits when the script does; its /srv entry goes with it
+# the app exits when its ctl gets quit; its /srv entry goes with it
 if(! waitgone $srv)
-	fail 'the app was still serving after the click'
+	fail 'the app was still serving after quit'
 
 cleanup
 echo PASS weather
