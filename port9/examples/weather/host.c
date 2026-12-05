@@ -99,6 +99,25 @@ quithandler(Uxev *e, void *v)
 		uxquit();
 }
 
+/*
+ * A Locations item arrives as an action: either through _menuaction (bar),
+ * or through _uitreeaction (uxd's invoke path).  In the second case libux
+ * does not emit a tree event, and _actionhook may be nil in the linked
+ * libux.  Emit a small app event ourselves instead, under a name that the
+ * event hook does not mistake for another action (so this cannot recurse).
+ * The script handles loc-berlin, loc-new-york, and so on.
+ */
+static void
+locforward(Uxev *e, void *v)
+{
+	if(e->type != UXaction)
+		return;
+	fprint(2, "weather: location action %s\n", e->action != nil ? e->action : "-");
+	lockmodel();
+	emit("loc", (char*)v, "-", "via=menu", "main", nil, 0, 0);
+	unlockmodel();
+}
+
 void
 threadmain(int argc, char **argv)
 {
@@ -137,12 +156,18 @@ threadmain(int argc, char **argv)
 	drawing = 1;
 	uistart(Appname, treepost);
 
-	/* the File menu: weather.res -> weather.rsrc, read through resfs */
+	/* the File and Locations menus: weather.res -> weather.rsrc */
 	if(uxres(nil) < 0)
 		sysfatal("weather: resources: %r");
 	if(uxresmenu(128) == nil)
-		sysfatal("weather: menu: %r");
+		sysfatal("weather: File menu: %r");
+	if(uxresmenu(129) == nil)
+		sysfatal("weather: Locations menu: %r");
 	uxaction("quit", quithandler, nil);
+	uxaction("berlin", locforward, "loc-berlin");
+	uxaction("new-york", locforward, "loc-new-york");
+	uxaction("london", locforward, "loc-london");
+	uxaction("tokyo", locforward, "loc-tokyo");
 
 	treeserve(nil, mtpt);
 	putenv("ui", mtpt);

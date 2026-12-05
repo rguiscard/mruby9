@@ -1,7 +1,7 @@
 #!/bin/rc
-# Headless smoke test: the host serves the tree and its File menu,
-# weather.rb puts the Refresh button in it, and the app quits from its
-# ctl.  The menu action itself is checked by hand with ./weather.
+# Headless smoke test: the host serves the tree and its File/Locations
+# menus, weather.rb puts the Refresh button in it, and the app quits from
+# its ctl.  Menu actions themselves are checked by hand with ./weather.
 #
 #	mk test
 
@@ -85,7 +85,11 @@ menu=$mnt/menu/file
 if(! waitfor $menu)
 	fail 'no File menu in the tree'
 
-# wait until the script has the events file open before the menu action
+locs=$mnt/menu/locations
+if(! waitfor $locs)
+	fail 'no Locations menu in the tree'
+
+# wait until the script has the events file open before quitting
 found=0
 for(i in `{seq 100}){
 	if(grep -s listening $out/host.err)

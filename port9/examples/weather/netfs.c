@@ -186,7 +186,7 @@ fetch(char *url)
 	free(body);
 	body = nb;
 	nbody = blen;
-	snprint(status, sizeof status, "http %d %ld", code, blen);
+	snprint(status, sizeof status, "http %d %d", code, (int)blen);
 	qunlock(&netlk);
 	free(resp);
 }

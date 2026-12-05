@@ -16,7 +16,7 @@ CFLAGS=$CFLAGS -I../../../../libux
 UXLIB=../../../../libux/libux.a$O
 LIBS=$UXLIB /$objtype/lib/lib9p.a /$objtype/lib/libdraw.a /$objtype/lib/libthread.a /$objtype/lib/libsec.a /$objtype/lib/libmp.a /$objtype/lib/libc.a
 
-all:V: $TARG
+all:V: $RES $TARG
 
 $TARG: $OFILES $LIBS $RES
 	$LD -o $TARG $OFILES $LIBS
