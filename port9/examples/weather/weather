@@ -1,6 +1,6 @@
 #!/bin/rc
-# examples/weather -- a window with a Refresh button, a result area and
-# File/Locations menus: libux draws it, mruby drives it.
+# examples/weather -- a window with a result area and File/Locations menus:
+# libux draws it, mruby drives it.
 #
 #	mk && ./weather		the window, live
 #

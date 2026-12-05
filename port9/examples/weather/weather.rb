@@ -2,9 +2,9 @@
 #
 #	./weather		live: Locations selects a city, Quit stops the app
 #
-# Refresh asks the host's https service (mounted at $https) for Open-Meteo's
-# current weather and 7-day daily forecast for the selected city, parses the
-# JSON with JSON.parse (port9/json9.c), and shows a short summary in the
+# The host's https service (mounted at $https) supplies Open-Meteo's current
+# weather and 7-day daily forecast for the selected city.  The script parses
+# the JSON with JSON.parse (port9/json9.c) and shows a short summary in the
 # result area.  The service is netfs.c in the host: ctl takes "get URL", body
 # holds the response body, status says "http CODE BYTES" or "error: ...".
 #
@@ -12,7 +12,7 @@
 # binding: a control is a directory under win/main, a property is a file
 # in it, a command is a line written to its ctl file, and a click is a
 # line read from its events file. libux serves that tree and draws it;
-# this builds the Refresh button and result area and waits for events.
+# this builds the result area and waits for events.
 #
 # The layout goes to the app's ctl (the root), where paths are
 # win/NAME/...; a node's own ctl resolves paths against that node.
@@ -153,7 +153,7 @@ def fetch_and_show(https, result, city)
       put(result + "/value", msg + "\n")
     end
   rescue => e
-    msg = "weather: refresh failed: " + e.message
+    msg = "weather: fetch failed: " + e.message
     $stderr.puts(msg)
     put(result + "/value", msg + "\n")
   end
@@ -172,31 +172,33 @@ def getline(io)
 end
 
 # The whole window in one write. The first line is the window's root, the
-# rest are its children, two spaces deeper. The root's style stacks the
-# Refresh button and the result area.  Quit is in the File menu, made by
+# rest are its children, two spaces deeper. The result area fills the
+# window; there is no Refresh button.  Quit is in the File menu, made by
 # host.c.
 result = win + "/output"
 layout = "tree win/main <<END\n"
-layout += "div main : v-flex items-center justify-center size-full gap=8 p=8\n"
-layout += "  button refresh tag=refresh label=Refresh\n"
-layout += "  textarea output readonly : w-full h=220 text-sm\n"
+layout += "div main : v-flex size-full p=8\n"
+layout += "  textarea output readonly : w-full h=full text-sm\n"
 layout += "END\n"
 
 say("version " + get(app + "/version"))
 begin
   put(app + "/ctl", "window main 'title=Weather - " + selected + "'\n")
   put(app + "/ctl", layout)
-  put(result + "/value", "Select a location or press Refresh.\n")
+  put(result + "/value", "Loading " + selected + "...\n")
 rescue => e
   say("the layout was refused: " + e.message)
   exit(1)
 end
 
-say("Select a location or press Refresh; File > Quit stops")
+say("Select a location; File > Quit stops")
 # The app's stream, not just the window's: menu actions are app events, and
 # some of them carry no win=.  Sapp subscriptions see every event.
 ev = IO.open(app + "/events")
 say("listening")
+
+# No Refresh button: fetch the default city once, then follow Locations.
+fetch_and_show(https, result, selected)
 
 loop do
   line = getline(ev)
@@ -216,9 +218,5 @@ loop do
       end
       next
     end
-  end
-  if f[0] == "click" && f[1] == "refresh"
-    fetch_and_show(https, result, selected)
-    next
   end
 end

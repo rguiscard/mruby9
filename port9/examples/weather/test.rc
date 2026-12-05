@@ -1,7 +1,7 @@
 #!/bin/rc
 # Headless smoke test: the host serves the tree and its File/Locations
-# menus, weather.rb puts the Refresh button in it, and the app quits from
-# its ctl.  Menu actions themselves are checked by hand with ./weather.
+# menus, weather.rb builds the result area, and the app quits from its
+# ctl.  Menu actions themselves are checked by hand with ./weather.
 #
 #	mk test
 
