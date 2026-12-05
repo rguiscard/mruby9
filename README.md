@@ -165,7 +165,7 @@ For some reasons, `webfs` does not work, but `tlsclient` works.
 So this application also serves as a test for accessing https endpoint.
 
 ```
-$ cd muby9/port9/
+$ cd mruby9/port9/
 $ mk mruby9
 $ cd examples/weather
 $ mk              # builds weatherhost, as before
