@@ -145,12 +145,25 @@ inputhandler(Uxev *e, void *v)
 }
 
 /*
+ * File > Choose…: the window is the script's, a plain tree window with a
+ * table of the current directory. Like Input and Help, this only forwards
+ * the menu action as an app event.
+ */
+static void
+choosehandler(Uxev *e, void *v)
+{
+	USED(v);
+	logf("choosehandler: type=%d action=%s", e->type, e->action != nil ? e->action : "-");
+	if(e->type != UXaction)
+		return;
+	lockmodel();
+	emit("choose", "open", "-", "via=menu", "main", nil, 0, 0);
+	unlockmodel();
+}
+
+/*
  * The File and Help menus. Made here, in C, because the bar is a C API.
- * Quit is ours; Input and Help's two items are forwarded to the script.
- *
- * Help has "Help" (a plain window, titled by rio) and "About" (an
- * alert-dialog overlay, no title bar). Their action IDs stay distinct
- * (help-open, about-open) so each handler knows which is which.
+ * Quit is ours; Input, Choose and Help's two items are the script's.
  */
 static void
 menus(void)
@@ -159,15 +172,17 @@ menus(void)
 
 	m = uxmenu("file", "File");
 	uxitem(m, "input-open", "Input…", nil);
+	uxitem(m, "choose-open", "Choose…", nil);
 	uxitem(m, "quit", "Quit", "q");
 	m = uxmenu("help", "Help");
 	uxitem(m, "help-open", "Help", nil);
 	uxitem(m, "about-open", "About", nil);
 	uxaction("quit", quithandler, nil);
 	uxaction("input-open", inputhandler, nil);
+	uxaction("choose-open", choosehandler, nil);
 	uxaction("help-open", helpforward, nil);
 	uxaction("about-open", aboutforward, nil);
-	logf("menus: file/input-open, file/quit, help/help-open, help/about-open");
+	logf("menus: file/input-open, file/choose-open, file/quit, help/help-open, help/about-open");
 }
 
 /*

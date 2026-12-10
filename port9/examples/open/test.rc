@@ -192,6 +192,40 @@ for(i in `{seq 100}){
 if(~ $found 0)
 	fail 'the Input window stayed shown after OK'
 
+# Choose… is the script's too: a tree window with a table of the current
+# directory. The table is a native list with columns, so it scrolls itself.
+echo menu 'item=choose-open' >$mnt/debug/inject
+if(! waitfor $mnt/win/choose/state)
+	fail 'Choose… did not open a window'
+if(! waitfor $mnt/win/choose/files/rows)
+	fail 'the Choose window has no table'
+if(! waitfor $mnt/win/choose/ok/ctl)
+	fail 'the Choose window has no Open button'
+# pick the first row: its id is the file name, so selecting it sets value
+first=`{sed -n '1s/	.*//p' $mnt/win/choose/files/rows}
+if(~ $first '')
+	fail 'the Choose table has no rows'
+echo set files 'value='^$first >$mnt/win/choose/ctl
+echo click >$mnt/win/choose/ok/ctl
+found=0
+for(i in `{seq 100}){
+	if(grep -s '^open: choose: open '^$first^'$' $out/host.err)
+		found=1
+	if(~ $found 0)
+		sleep 0.05
+}
+if(~ $found 0)
+	fail 'Open did not report the selected name'
+found=0
+for(i in `{seq 100}){
+	if(grep -s '^hidden$' $mnt/win/choose/state)
+		found=1
+	if(~ $found 0)
+		sleep 0.05
+}
+if(~ $found 0)
+	fail 'the Choose window stayed shown after Open'
+
 echo click >$btn/ctl
 
 # the app exits when the script does; its /srv entry goes with it

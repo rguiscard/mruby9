@@ -143,6 +143,54 @@ def input(app)
   end
 end
 
+# The Choose window (File > Choose…): a tree window with a table of the
+# current directory. The table is a native list with columns, so it scrolls
+# itself. Directories first, then files, each with its size. No action yet:
+# Open and Cancel just hide the window.
+def choose(app)
+  w = app + "/win/choose"
+  begin
+    unless File.exist?(w + "/state")
+      # columns go in the document as a here-value: writing the columns file
+      # is buffered and applies at close, which left the table with one
+      # column. rows change each open, so they are written to their file.
+      doc = "tree win/choose <<END\n"
+      doc += "div main : v-flex size-full p=12 gap=10\n"
+      doc += "  table files tag=choose-files columns=<<COLS : flex-1 w-full\n"
+      doc += "name\tName\t260\n"
+      doc += "size\tSize\t90\n"
+      doc += "COLS\n"
+      doc += "  div row : h-flex justify-end gap=8\n"
+      doc += "    button cancel tag=choose-cancel label=Cancel\n"
+      doc += "    button ok tag=choose-ok label=Open\n"
+      doc += "END\n"
+      put(app + "/ctl", "window choose title='Choose' size=600,400\n")
+      put(app + "/ctl", doc)
+      say("choose: built " + w)
+    end
+    # the current directory, directories first, then by name.
+    # Dir.entries has no "." or ".." here (see RUBY.md).
+    dirs = []
+    files = []
+    Dir.entries(".").each do |name|
+      if File.directory?(name)
+        dirs << [name, "<dir>"]
+      else
+        files << [name, File.size(name).to_s + " B"]
+      end
+    end
+    # a row is its id, then one field per column (settable takes f[0] as
+    # the id and shows the rest), so the name appears twice: once as the
+    # row's id, once as the Name column's text.
+    rows = (dirs.sort + files.sort).map { |e| e[0] + "\t" + e[0] + "\t" + e[1] }.join("\n")
+    put(w + "/files/rows", rows + "\n")
+    put(w + "/state", "normal\n")
+    say("choose: shown, " + (dirs.length + files.length).to_s + " entries")
+  rescue => e
+    say("choose: failed: " + e.message)
+  end
+end
+
 say("click Quit to stop")
 # The app's stream, not just the window's: menu actions arrive with no
 # win=, and the About dialog's answer is emitted for its own dialog
@@ -179,6 +227,36 @@ loop do
       put(app + "/win/input/state", "hidden\n")
     rescue => e
       say("input: cancel failed: " + e.message)
+    end
+  end
+  # File > Choose…: the host forwards the menu action as an app event
+  if f[0] == "choose" && f[1] == "open"
+    say("choose event seen; opening the window")
+    choose(app)
+  end
+  # the table's selection, as the row ids chosen (the file names)
+  if f[0] == "select"
+    begin
+      say("choose: selected " + get(app + "/win/choose/files/value"))
+    rescue => e
+      say("choose: select failed: " + e.message)
+    end
+  end
+  # Open reports the chosen name; Cancel just hides the window
+  if f[0] == "click" && f[1] == "choose-ok"
+    begin
+      sel = get(app + "/win/choose/files/value")
+      say("choose: open " + (sel == "" ? "(nothing selected)" : sel))
+      put(app + "/win/choose/state", "hidden\n")
+    rescue => e
+      say("choose: open failed: " + e.message)
+    end
+  end
+  if f[0] == "click" && f[1] == "choose-cancel"
+    begin
+      put(app + "/win/choose/state", "hidden\n")
+    rescue => e
+      say("choose: cancel failed: " + e.message)
     end
   end
   # the host turns the About menu's action into an app event (about open)
