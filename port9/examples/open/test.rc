@@ -162,6 +162,36 @@ for(i in `{seq 100}){
 if(~ $found 0)
 	fail 'the Help window stayed shown after OK'
 
+# Input… is the script's: the host forwards the menu action, and open.rb
+# builds win/input as a tree window, so its controls are ordinary nodes.
+echo menu 'item=input-open' >$mnt/debug/inject
+if(! waitfor $mnt/win/input/state)
+	fail 'Input… did not open a window'
+if(! waitfor $mnt/win/input/text/value)
+	fail 'the Input window has no text field'
+if(! waitfor $mnt/win/input/ok/ctl)
+	fail 'the Input window has no OK button'
+echo 'set . ''value=hello world''' >$mnt/win/input/text/ctl
+echo click >$mnt/win/input/ok/ctl
+found=0
+for(i in `{seq 100}){
+	if(grep -s '^open: input: hello world$' $out/host.err)
+		found=1
+	if(~ $found 0)
+		sleep 0.05
+}
+if(~ $found 0)
+	fail 'OK did not report the field text'
+found=0
+for(i in `{seq 100}){
+	if(grep -s '^hidden$' $mnt/win/input/state)
+		found=1
+	if(~ $found 0)
+		sleep 0.05
+}
+if(~ $found 0)
+	fail 'the Input window stayed shown after OK'
+
 echo click >$btn/ctl
 
 # the app exits when the script does; its /srv entry goes with it

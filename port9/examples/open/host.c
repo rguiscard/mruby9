@@ -11,10 +11,11 @@
  *					RUNNER SCRIPT $ui, draw the tree
  *
  * The menus are made here, in C, because the bar is a C API: File has
- * Quit, Help has Help and About. Quit is handled here and ends the app.
- * Help's items are forwarded to the script as app events: Help builds
- * win/help, a plain window that rio titles; About builds an alert-dialog
- * in win/main/over, an overlay with no title bar.
+ * Input and Quit, Help has Help and About. Quit is handled here and ends
+ * the app. Input opens the host's own window (input.c). Help's items are
+ * forwarded to the script as app events: Help builds win/help, a plain
+ * window that rio titles; About builds an alert-dialog in win/main/over,
+ * an overlay with no title bar.
  *
  * WxH asks rio for that window size first, through /dev/wctl, so the app
  * is a small window rather than the terminal it was started from.
@@ -125,8 +126,27 @@ helpforward(Uxev *e, void *v)
 }
 
 /*
+ * File > Input…: the window is the script's (like Help's), a plain tree
+ * window with a field, OK and Cancel. A C-API window would be simpler, but
+ * uxwindow's first call in a host takes the name "main" (winname, tapi.c),
+ * colliding with the window the app already has; so it is built in the
+ * tree instead. This only forwards the menu action as an app event.
+ */
+static void
+inputhandler(Uxev *e, void *v)
+{
+	USED(v);
+	logf("inputhandler: type=%d action=%s", e->type, e->action != nil ? e->action : "-");
+	if(e->type != UXaction)
+		return;
+	lockmodel();
+	emit("input", "open", "-", "via=menu", "main", nil, 0, 0);
+	unlockmodel();
+}
+
+/*
  * The File and Help menus. Made here, in C, because the bar is a C API.
- * Quit is ours; Help's two items are forwarded to the script.
+ * Quit is ours; Input and Help's two items are forwarded to the script.
  *
  * Help has "Help" (a plain window, titled by rio) and "About" (an
  * alert-dialog overlay, no title bar). Their action IDs stay distinct
@@ -138,14 +158,16 @@ menus(void)
 	Uxmenu *m;
 
 	m = uxmenu("file", "File");
+	uxitem(m, "input-open", "Input…", nil);
 	uxitem(m, "quit", "Quit", "q");
 	m = uxmenu("help", "Help");
 	uxitem(m, "help-open", "Help", nil);
 	uxitem(m, "about-open", "About", nil);
 	uxaction("quit", quithandler, nil);
+	uxaction("input-open", inputhandler, nil);
 	uxaction("help-open", helpforward, nil);
 	uxaction("about-open", aboutforward, nil);
-	logf("menus: file/quit, help/help-open, help/about-open");
+	logf("menus: file/input-open, file/quit, help/help-open, help/about-open");
 }
 
 /*

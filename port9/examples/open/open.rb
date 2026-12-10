@@ -3,9 +3,10 @@
 #	./open			live: click the button, the app quits
 #
 # The window's menus are made in C, by the host: File > Quit ends the app
-# there; Help > Help and Help > About reach this script as app events.
-# About builds an overlay (no title bar); Help builds a plain window,
-# which rio gives a title bar.
+# there; File > Input… opens the host's own Input window, whose OK sends
+# the typed text back as an "input ok text='…'" app event; Help > Help and
+# Help > About also reach this script as app events. About builds an
+# overlay (no title bar); Help builds a plain window that rio titles.
 #
 # ARGV[0] is the mount point of the app's uitree. Nothing here is a
 # binding: a control is a directory under win/main, a property is a file
@@ -116,6 +117,32 @@ def help(app)
   end
 end
 
+# The Input window (File > Input…): a tree window, so rio titles it and its
+# controls are ordinary nodes the script can read and click. OK sends the
+# field's text back to the loop below; Cancel and the close box just hide it.
+def input(app)
+  w = app + "/win/input"
+  begin
+    unless File.exist?(w + "/state")
+      doc = "tree win/input <<END\n"
+      doc += "div main : v-flex size-full p=12 gap=10\n"
+      doc += "  input text tag=input-text : w-full\n"
+      doc += "  text hint text='The text you enter is written to /tmp/9ux/open.err.' : text-sm font-normal\n"
+      doc += "  div row : h-flex justify-end gap=8\n"
+      doc += "    button cancel tag=input-cancel label=Cancel\n"
+      doc += "    button ok tag=input-ok label=OK\n"
+      doc += "END\n"
+      put(app + "/ctl", "window input title='Input' size=360,160\n")
+      put(app + "/ctl", doc)
+      say("input: built " + w)
+    end
+    put(w + "/state", "normal\n")
+    say("input: shown")
+  rescue => e
+    say("input: failed: " + e.message)
+  end
+end
+
 say("click Quit to stop")
 # The app's stream, not just the window's: menu actions arrive with no
 # win=, and the About dialog's answer is emitted for its own dialog
@@ -132,6 +159,27 @@ loop do
   if f[0] == "click" && f[1] == "quit"
     put(app + "/ctl", "quit\n")
     break
+  end
+  # File > Input…: the host forwards the menu action as an app event
+  if f[0] == "input" && f[1] == "open"
+    say("input event seen; opening the window")
+    input(app)
+  end
+  # the Input window's OK: read the field and report it; Cancel just hides
+  if f[0] == "click" && f[1] == "input-ok"
+    begin
+      say("input: " + get(app + "/win/input/text/value"))
+      put(app + "/win/input/state", "hidden\n")
+    rescue => e
+      say("input: ok failed: " + e.message)
+    end
+  end
+  if f[0] == "click" && f[1] == "input-cancel"
+    begin
+      put(app + "/win/input/state", "hidden\n")
+    rescue => e
+      say("input: cancel failed: " + e.message)
+    end
   end
   # the host turns the About menu's action into an app event (about open)
   if f[0] == "about"
