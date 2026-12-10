@@ -1,0 +1,36 @@
+#!/bin/rc
+# examples/open -- a window with one button and File/About menus: libux
+# draws it, mruby drives it.
+#
+#	mk && ./open		the window, live
+#
+# host.c starts a uitree, mounts it for the client at /mnt/open, runs the
+# client (the mruby9 runner with open.rb) and draws the tree. open.rb puts
+# the window and the button in that tree and reads its events: a control
+# is a node under win/main, a command is a line written to a ctl file, and
+# a click is a line read from the events file. The File and About menus
+# and their handlers are in host.c.
+
+# a private namespace: the host mounts the tree at /mnt/open, and two
+# runs must not replace each other's mount
+rfork n
+
+p=`{pwd}
+host=$p/openhost
+if(! test -x $host){
+	echo 'open: run mk first' >[1=2]
+	exit 'no host'
+}
+if(! test -e $p/open.rb){
+	echo 'open: no open.rb' >[1=2]
+	exit 'no script'
+}
+rb=$p^/../../mruby9
+if(! test -x $rb)
+	rb=mruby9
+
+err=/tmp/9ux/open.err
+mkdir -p /tmp/9ux
+
+# openlog=1: host.c notes the menus and the About dialog on stderr, here
+openlog=1 exec $host $rb $p/open.rb 200x120 >[2] $err

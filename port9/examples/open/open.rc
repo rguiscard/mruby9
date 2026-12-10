@@ -1,0 +1,9 @@
+#!/bin/rc
+# Open: a libux window with one Quit button and File/About menus, drawn by
+# libux and driven by the mruby example in mruby9/port9/examples/open. The
+# example's host mounts the uitree and runs the script.
+#
+# Put this under /9ux/web/ so that /9ux/web/apps/Open (create one if none) can call it via 'exec rc /9ux/web/open.rc'
+# /9ux/web/apps/Open will show up as a icon in the Applications window.
+cd /9ux/mruby9/port9/examples/open
+exec ./openhost ../../mruby9 open.rb

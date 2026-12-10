@@ -1,0 +1,173 @@
+#!/bin/rc
+# Headless smoke test: the host serves the tree, open.rb puts the button
+# in it, and a click on the button quits the app. The menus are made in C,
+# so the test also opens and closes the About dialog from the tree.
+#
+#	mk test
+
+rfork ne
+
+out=/tmp/open-test.$pid
+mkdir -p $out
+
+rb=../../mruby9
+if(! test -x $rb){
+	echo 'SKIP open: no mruby9 runner (mk mruby9 in port9)'
+	exit ''
+}
+
+srvname=ux.$user.open
+srv=/srv/$srvname
+mnt=$out/app
+mkdir -p $mnt
+rm -f $srv
+hostpid=()
+
+fn cleanup {
+	# the app may have quit already: /proc/$hostpid is then gone, and
+	# rc reports a failed redirect before the command's stderr is set up
+	if(! ~ $#hostpid 0 && test -e /proc/$hostpid/ctl)
+		echo kill >/proc/$hostpid/ctl >[2]/dev/null
+	unmount $mnt >[2]/dev/null
+	rm -rf $out
+	rm -f $srv
+}
+
+fn fail {
+	echo 'FAIL open: '$* >[1=2]
+	if(test -e $out/host.err)
+		sed 's/^/	host: /' $out/host.err >[1=2]
+	cleanup
+	exit fail
+}
+
+fn sigexit {
+	cleanup
+}
+
+# rc has no break, so wait with a flag: the loop still runs 100 times,
+# but only sleeps until the file is there (or gone, in waitgone).
+fn waitfor {
+	found=0
+	for(i in `{seq 100}){
+		if(test -e $1)
+			found=1
+		if(~ $found 0)
+			sleep 0.05
+	}
+	~ $found 1
+}
+
+fn waitgone {
+	found=0
+	for(i in `{seq 100}){
+		if(! test -e $1)
+			found=1
+		if(~ $found 0)
+			sleep 0.05
+	}
+	~ $found 1
+}
+
+# uxpublic=1 also posts the tree at /srv, so the test can click it from
+# outside; the host runs open.rb itself either way.
+uxheadless=1 uxpublic=1 ./openhost $rb open.rb 200x120 >[2] $out/host.err &
+hostpid=$apid
+
+if(! waitfor $srv)
+	fail 'the app did not publish its tree'
+
+if(! mount -c $srv $mnt)
+	fail 'mount '$srv' failed'
+
+btn=$mnt/win/main/quit
+if(! waitfor $btn/ctl)
+	fail 'no button in the tree'
+
+# the menus made in C: File > Quit, Help > Help and About
+if(! waitfor $mnt/menu/file)
+	fail 'no File menu in the tree'
+if(! grep -s 'item quit label=Quit key=cmd-q' $mnt/menu/file)
+	fail 'File has no Quit item'
+if(! waitfor $mnt/menu/help)
+	fail 'no Help menu in the tree'
+if(! grep -s 'item help-open label=Help$' $mnt/menu/help)
+	fail 'Help has no Help item'
+if(! grep -s 'item about-open label=About$' $mnt/menu/help)
+	fail 'Help has no About item'
+
+# wait until the script has the events file open, then act: an event
+# only reaches a reader that is already subscribed
+found=0
+for(i in `{seq 100}){
+	if(grep -s listening $out/host.err)
+		found=1
+	if(~ $found 0)
+		sleep 0.05
+}
+if(~ $found 0)
+	fail 'the script never opened the events file'
+
+# About is the script's: the menu action reaches open.rb on the app's
+# events, and open.rb puts an alert-dialog in win/main/over. trender draws
+# it as a dialog window (win/dialog-N) with one OK button.
+echo menu 'item=about-open' >$mnt/debug/inject
+a=
+found=0
+for(i in `{seq 100}){
+	for(d in `{ls $mnt/win}){
+		if(~ $d dialog-*){
+			a=$mnt/win/$d
+			found=1
+		}
+	}
+	if(~ $found 0)
+		sleep 0.05
+}
+if(~ $found 0)
+	fail 'About did not open a dialog'
+if(! waitfor $a/ok/ctl)
+	fail 'the About dialog has no OK button'
+
+# OK answers it; the script closes the node (open=off) and trender drops
+# the dialog window
+echo click >$a/ok/ctl
+found=0
+for(i in `{seq 100}){
+	if(grep -s '^off$' $mnt/win/main/over/about/open)
+		found=1
+	if(~ $found 0)
+		sleep 0.05
+}
+if(~ $found 0)
+	fail 'the About node stayed open after OK'
+if(! waitgone $a)
+	fail 'the About dialog stayed after OK'
+
+# Help is the script's too, but as a plain window (not an overlay), so rio
+# gives it a title bar: win/help, not win/dialog-N.
+echo menu 'item=help-open' >$mnt/debug/inject
+if(! waitfor $mnt/win/help/state)
+	fail 'Help did not open a window'
+if(! waitfor $mnt/win/help/ok/ctl)
+	fail 'the Help window has no OK button'
+echo click >$mnt/win/help/ok/ctl
+found=0
+for(i in `{seq 100}){
+	if(grep -s '^hidden$' $mnt/win/help/state)
+		found=1
+	if(~ $found 0)
+		sleep 0.05
+}
+if(~ $found 0)
+	fail 'the Help window stayed shown after OK'
+
+echo click >$btn/ctl
+
+# the app exits when the script does; its /srv entry goes with it
+if(! waitgone $srv)
+	fail 'the app was still serving after the click'
+
+cleanup
+echo PASS open
+exit ''
