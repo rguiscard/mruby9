@@ -4,7 +4,12 @@ libux
 hello
 port9/hello
 port9/selftest
-port9/mruby
+mruby-3495b590/
+port9/7c/7c9
+port9/7c/cc/cc.a7
+port9/7c/cc/y.tab.c
+port9/7c/cc/y.tab.h
+port9/7c/tests/literals
 *.6
 *.7
 *.8
