@@ -682,6 +682,20 @@ lcgen(Node *n, Node *nn)
 		gopcode(OAS, &nod, Z, nn);
 		break;
 
+	case OSTRUCT:
+		/*
+		 * A compound literal is an object.  Materialise it in a stack
+		 * temporary and take the temporary's address.
+		 */
+		if(n->type == T) {
+			diag(n, "lcgen: constructor has no type");
+			break;
+		}
+		regsalloc(&nod, n);
+		sugen(n, &nod, n->type->width);
+		lcgen(&nod, nn);
+		break;
+
 	case OCOMMA:
 		cgen(n->left, n->left);
 		lcgen(n->right, nn);
@@ -885,7 +899,7 @@ void
 sugen(Node *n, Node *nn, long w)
 {
 	Prog *p1;
-	Node nod0, nod1, nod2, nod3, nod4, *l, *r;
+	Node nod0, nod1, nod2, nod3, nod4, nod5, nod6, nod7, *l, *r;
 	Type *t;
 	long pc1;
 	int i, m, c;
@@ -953,10 +967,19 @@ sugen(Node *n, Node *nn, long w)
 		/*
 		 * rewrite so lhs has no side effects
 		 */
+		if(n->type == T) {
+			diag(n, "sugen: constructor has no type");
+			break;
+		}
 		if(nn != Z && side(nn)) {
 			nod1 = *n;
 			nod1.type = typ(TIND, n->type);
-			regret(&nod2, &nod1);
+			/*
+			 * regalloc(), not regret(): this is a temporary pointer, and
+			 * for a struct argument we are running inside garg1(), where
+			 * R0 (REGRET) already holds the first argument.
+			 */
+			regalloc(&nod2, &nod1, Z);
 			lcgen(nn, &nod2);
 			regsalloc(&nod0, &nod1);
 			gopcode(OAS, &nod2, Z, &nod0);
@@ -983,6 +1006,43 @@ sugen(Node *n, Node *nn, long w)
 				cgen(l, nn);
 				continue;
 			}
+			if(t->etype == TARRAY)
+				continue;	/* no expression can initialize an array */
+			if(l->op == OSTRUCT) {
+				/*
+				 * A nested literal: materialise it in a temporary and
+				 * copy from there, so the member store never builds a
+				 * crafted address chain on top of another one.
+				 */
+				regsalloc(&nod6, l);
+				nod7 = nod6;
+				sugen(l, &nod6, l->type->width);
+				l = &nod7;
+			}
+			if(nn->op == OINDREG) {
+				/*
+				 * A struct argument lives at SP+xoffset.  Store the
+				 * member directly there: OADDR(OINDREG) is not usable,
+				 * naddr() turns that D_OREG into a D_CONST and the
+				 * register (SP) is lost.
+				 */
+				nod1 = *nn;
+				nod1.xoffset += t->offset;
+				nod1.type = t;
+
+				nod0 = znode;
+				nod0.op = OAS;
+				nod0.type = t;
+				nod0.left = &nod1;
+				nod0.right = l;
+
+				ccom(&nod0);
+				acom(&nod0);
+				xcom(&nod0);
+				nod0.addable = 0;
+				cgen(&nod0, Z);
+				continue;
+			}
 			/*
 			 * hand craft *(&nn + o) = l
 			 */
@@ -996,6 +1056,17 @@ sugen(Node *n, Node *nn, long w)
 			nod1.op = OIND;
 			nod1.type = t;
 			nod1.left = &nod2;
+
+			if(t->nbits) {
+				/*
+				 * a bitfield member: the store has to go through
+				 * bitstore(), which cgen() only does for OBIT.
+				 */
+				nod5 = nod1;
+				nod1.op = OBIT;
+				nod1.left = &nod5;
+				nod1.right = Z;
+			}
 
 			nod2 = znode;
 			nod2.op = OADD;

@@ -1,0 +1,88 @@
+</$objtype/mkfile
+
+# Patched 7c for the mruby9 port -- see README.md.
+#
+#   mk		build ./7c with the stock $CC (bootstrapping)
+#   mk clean
+#
+# The frontend is cc/, the arm64 backend is 7c/.  Object files stay next to
+# their sources so the relative includes in gc.h (../cc/cc.h, ../7c/7.out.h)
+# keep working.
+
+CCDIR=cc
+CDIR=7c
+TARG=7c9
+CCLIB=$CCDIR/cc.a$O
+
+CCOFILES=\
+	$CCDIR/y.tab.$O\
+	$CCDIR/lex.$O\
+	$CCDIR/mac.$O\
+	$CCDIR/dcl.$O\
+	$CCDIR/acid.$O\
+	$CCDIR/pickle.$O\
+	$CCDIR/bits.$O\
+	$CCDIR/com.$O\
+	$CCDIR/scon.$O\
+	$CCDIR/funct.$O\
+	$CCDIR/sub.$O\
+	$CCDIR/com64.$O\
+	$CCDIR/compat.$O\
+	$CCDIR/dpchk.$O\
+	$CCDIR/omachcap.$O\
+
+COFILES=\
+	$CDIR/cgen.$O\
+	$CDIR/enam.$O\
+	$CDIR/list.$O\
+	$CDIR/machcap.$O\
+	$CDIR/mul.$O\
+	$CDIR/peep.$O\
+	$CDIR/pgen.$O\
+	$CDIR/pswt.$O\
+	$CDIR/reg.$O\
+	$CDIR/sgen.$O\
+	$CDIR/swt.$O\
+	$CDIR/txt.$O\
+
+# The stock cc/cc.h carries `#pragma lib "../cc/cc.a$O"', which the linker
+# resolves against its working directory.  Link from 7c/ (as the stock build
+# does) so `../cc' is this directory's cc/ and not port9/cc.
+CONAMES=cgen.$O enam.$O list.$O machcap.$O mul.$O peep.$O pgen.$O\
+	pswt.$O reg.$O sgen.$O swt.$O txt.$O
+
+all:V: $TARG
+
+$TARG: $COFILES $CCLIB
+	cd $CDIR && $LD -o ../$TARG $CONAMES ../$CCLIB
+
+$CCLIB: $CCOFILES
+	cd $CCDIR && ar vu cc.a$O y.tab.$O lex.$O mac.$O dcl.$O acid.$O pickle.$O bits.$O com.$O scon.$O funct.$O sub.$O com64.$O compat.$O dpchk.$O omachcap.$O
+
+$CCDIR/y.tab.c: $CCDIR/cc.y
+	cd $CCDIR && yacc -d -o y.tab.c cc.y
+
+$CCDIR/y.tab.$O: $CCDIR/y.tab.c $CCDIR/cc.h
+	$CC $CFLAGS -I$CCDIR -o $target $CCDIR/y.tab.c
+
+$CCDIR/%.$O: $CCDIR/%.c $CCDIR/cc.h $CCDIR/compat.h
+	$CC $CFLAGS -I$CCDIR -o $target $CCDIR/$stem.c
+
+$CDIR/%.$O: $CDIR/%.c $CDIR/gc.h $CDIR/7.out.h $CCDIR/cc.h
+	$CC $CFLAGS -o $target $CDIR/$stem.c
+
+# pgen.c and pswt.c are generic front-end sources built against the
+# backend's gc.h, so they live in cc/ but are linked into 7c (as the stock
+# 7c/mkfile does through cc/mkfile.port).
+$CDIR/pgen.$O: $CCDIR/pgen.c $CDIR/gc.h $CDIR/7.out.h $CCDIR/cc.h
+	$CC $CFLAGS -I$CDIR -o $target $CCDIR/pgen.c
+
+$CDIR/pswt.$O: $CCDIR/pswt.c $CDIR/gc.h $CDIR/7.out.h $CCDIR/cc.h
+	$CC $CFLAGS -I$CDIR -o $target $CCDIR/pswt.c
+
+$CCDIR/lex.$O: $CCDIR/lex.c $CCDIR/lexbody $CCDIR/y.tab.c
+$CCDIR/mac.$O: $CCDIR/mac.c $CCDIR/macbody
+$CCDIR/compat.$O: $CCDIR/compat.c $CCDIR/compat
+
+clean:V:
+	rm -f $TARG $CCLIB $CCOFILES $COFILES $CCDIR/y.tab.c $CCDIR/y.tab.h

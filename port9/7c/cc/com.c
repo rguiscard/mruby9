@@ -1,5 +1,12 @@
 #include "cc.h"
 
+/*
+ * Maximum number of members a structure or union may have in a compound
+ * literal.  prism's pm_parser_t, the widest one, has about 60.
+ */
+#define	NMEMBER	256
+#define	NDEPTH	8
+
 typedef struct Com Com;
 struct Com
 {
@@ -862,53 +869,334 @@ tcomd(Node *n)
 	return 0;
 }
 
+/*
+ * The i'th member of a structure or union.
+ */
+static Type*
+xmember(Type *st, int i)
+{
+	Type *t;
+
+	for(t = st->link; t != T; t = t->down)
+		if(i-- == 0)
+			return t;
+	return T;
+}
+
+/*
+ * A zero value for a member type.  A structure or union becomes a nested
+ * compound literal of zeros (codegen stores it member by member), anything
+ * else a zero constant.  An array cannot be an expression, so its zero is a
+ * constant of the array type: tcomx() lets it through and codegen skips the
+ * store (the array is not initialized by any literal in this build).
+ */
+static Node*
+xzeronode(Type *t)
+{
+	Node *n, *l;
+	Type *t1;
+
+	if(t->etype == TSTRUCT || t->etype == TUNION) {
+		l = Z;
+		for(t1 = t->link; t1 != T; t1 = t1->down)
+			l = newlist(l, xzeronode(t1));
+		n = new(OSTRUCT, l, Z);
+		n->type = t;
+		return n;
+	}
+	n = new1(OCONST, Z, Z);
+	n->vconst = 0;
+	n->type = t;
+	return n;
+}
+
+/*
+ * One (path, value) pair from a constructor list.  A designator names a
+ * chain of members: `.a.b = v' has plen 2 and pidx {a, b}; a positional
+ * value has plen 1 and pidx {next member}.
+ */
+typedef struct Xent Xent;
+struct Xent {
+	int plen;
+	int pidx[NDEPTH];
+	Node *val;
+};
+
+/*
+ * Build the pre-tcom constructor list for a nested initializer of type st.
+ * The list is a left-leaning sequence of OELEM/value pairs (the form the
+ * parser produces), so tcomx() can invert and process it in turn.
+ */
+static Node*
+xbuild(Type *st, Xent *ents, int n)
+{
+	Node *l, *o, *v;
+	Type *mt;
+	Xent *sub;
+	int i, j, k, cnt;
+
+	if(st == T)
+		return Z;
+	l = Z;
+	for(k = 0; ; k++) {
+		mt = xmember(st, k);
+		if(mt == T)
+			break;
+		cnt = 0;
+		v = Z;
+		for(i = 0; i < n; i++) {
+			if(ents[i].pidx[0] != k)
+				continue;
+			if(ents[i].plen == 1)
+				v = ents[i].val;
+			else
+				cnt++;
+		}
+		if(cnt == 0 && v == Z)
+			continue;
+		o = new(OELEM, Z, Z);
+		o->sym = mt->sym;
+		if(cnt == 0) {
+			l = newlist(l, o);
+			l = newlist(l, v);
+			continue;
+		}
+		if(v != Z) {
+			diag(o, "structure element %s initialized twice", mt->sym->name);
+			return Z;
+		}
+		sub = alloc(cnt * sizeof(Xent));
+		for(i = 0, j = 0; i < n; i++) {
+			if(ents[i].pidx[0] != k)
+				continue;
+			sub[j] = ents[i];
+			sub[j].plen--;
+			memmove(sub[j].pidx, sub[j].pidx+1, sub[j].plen * sizeof(int));
+			j++;
+		}
+		v = new(OSTRUCT, xbuild(mt, sub, cnt), Z);
+		v->type = mt;
+		l = newlist(l, o);
+		l = newlist(l, v);
+	}
+	return l;
+}
+
+/*
+ * Flatten one constructor list.  l is already in the right-linked form that
+ * invert() produces: each OLIST has an element on the left and the rest of
+ * the list on the right, the last element is a bare node.
+ *
+ * A designated initializer arrives as OELEM(name) followed by its value, and
+ * a dotted designator as several OELEMs in a row.  Neither is an expression,
+ * so tcomo() cannot type them.  This parses the list into (path, value)
+ * entries, groups the entries by their first member (so `.in.x' and `.in.y'
+ * become one nested initializer for `.in'), and rebuilds one expression per
+ * member -- the shape codegen's OSTRUCT loop expects.  Members that are not
+ * mentioned get a zero node, which is C's semantics for a compound literal
+ * and keeps the list aligned with the members.
+ */
+static int
+xcomlist(Node *n, Type *st, Node *l)
+{
+	Type *t, *mt, *pt[NDEPTH];
+	Node *r, *v, *p, *vals[NMEMBER];
+	Xent *ents, *sub;
+	int pi[NDEPTH];
+	int i, j, k, ne, e, idx, pd, cnt, nf;
+
+	if(st == T) {
+		diag(n, "xcomlist: constructor has no type");
+		return 1;
+	}
+	e = 0;
+	nf = 0;
+	for(t = st->link; t != T; t = t->down) {
+		if(nf >= NMEMBER) {
+			diag(n, "too many structure members");
+			return 1;
+		}
+		nf++;
+	}
+
+	/* count the values so the entry array can be sized exactly */
+	ne = 0;
+	for(p = l; p != Z; ) {
+		if(p->op == OLIST) {
+			r = p->left;
+			p = p->right;
+		} else {
+			r = p;
+			p = Z;
+		}
+		if(r->op != OELEM)
+			ne++;
+	}
+	ents = alloc(ne * sizeof(Xent));
+
+	/* parse into (path, value) entries */
+	ne = 0;
+	pd = 0;
+	idx = 0;
+	for(p = l; p != Z; ) {
+		if(p->op == OLIST) {
+			r = p->left;
+			p = p->right;
+		} else {
+			r = p;
+			p = Z;
+		}
+		if(r->op == OELEM) {
+			mt = (pd == 0) ? st : xmember(pt[pd-1], pi[pd-1]);
+			for(i = 0, t = mt->link; t != T; i++, t = t->down)
+				if(t->sym == r->sym)
+					break;
+			if(t == T) {
+				diag(r, "structure element not found: %s", r->sym->name);
+				return 1;
+			}
+			if(pd >= NDEPTH) {
+				diag(r, "designated initializer too deep");
+				return 1;
+			}
+			pt[pd] = mt;
+			pi[pd] = i;
+			pd++;
+			continue;
+		}
+		ents[ne].val = r;
+		if(pd == 0) {
+			ents[ne].plen = 1;
+			ents[ne].pidx[0] = idx;
+			idx++;
+		} else {
+			ents[ne].plen = pd;
+			for(j = 0; j < pd; j++)
+				ents[ne].pidx[j] = pi[j];
+			idx = pi[0] + 1;
+			pd = 0;
+		}
+		ne++;
+	}
+	if(pd != 0) {
+		diag(n, "designated initializer has no value");
+		return 1;
+	}
+
+	/* plain values */
+	for(i = 0; i < nf; i++)
+		vals[i] = Z;
+	for(i = 0; i < ne; i++) {
+		if(ents[i].plen != 1)
+			continue;
+		k = ents[i].pidx[0];
+		if(k >= nf) {
+			diag(ents[i].val, "constructor list too long");
+			return 1;
+		}
+		if(vals[k] != Z) {
+			diag(ents[i].val, "duplicate initializer for structure element");
+			return 1;
+		}
+		r = ents[i].val;
+		if(r->op == OINIT) {
+			t = xmember(st, k);
+			if(t->etype != TSTRUCT && t->etype != TUNION) {
+				/* C allows `int x = { 1 };' -- unwrap it */
+				v = r->left;
+				if(v->op == OLIST) {
+					diag(r, "too many initializers");
+					return 1;
+				}
+				r = v;
+			} else {
+				v = new(OSTRUCT, r->left, Z);
+				v->type = t;
+				r = v;
+			}
+		}
+		vals[k] = r;
+	}
+
+	/* sub-objects: one nested initializer per top-level member */
+	for(k = 0; k < nf; k++) {
+		cnt = 0;
+		for(i = 0; i < ne; i++)
+			if(ents[i].plen > 1 && ents[i].pidx[0] == k)
+				cnt++;
+		if(cnt == 0)
+			continue;
+		if(vals[k] != Z) {
+			diag(ents[0].val, "structure element initialized twice");
+			return 1;
+		}
+		sub = alloc(cnt * sizeof(Xent));
+		for(i = 0, j = 0; i < ne; i++) {
+			if(ents[i].plen <= 1 || ents[i].pidx[0] != k)
+				continue;
+			sub[j] = ents[i];
+			sub[j].plen--;
+			memmove(sub[j].pidx, sub[j].pidx+1, sub[j].plen * sizeof(int));
+			j++;
+		}
+		mt = xmember(st, k);
+		v = new(OSTRUCT, xbuild(mt, sub, cnt), Z);
+		v->type = mt;
+		vals[k] = v;
+	}
+
+	/* one element per member, in member order; the last one is bare */
+	l = Z;
+	for(i = nf - 1; i >= 0; i--) {
+		t = xmember(st, i);
+		r = vals[i];
+		if(r == Z)
+			r = xzeronode(t);
+		/*
+		 * Zero nodes are type-checked too: a zero structure/union is a
+		 * nested compound literal, and codegen must see its list in the
+		 * same inverted, one-element-per-member form as any other value.
+		 */
+		if(t->etype != TARRAY) {
+			if(tcom(r))
+				e++;
+			typeext(t, r);
+			if(tcompat(n, t, r->type, tasign))
+				e++;
+			constas(n, t, r->type);
+			if(!e && !sametype(t, r->type)) {
+				r = new1(OCAST, r, Z);
+				r->type = t;
+			}
+		}
+		if(l == Z)
+			l = r;
+		else
+			l = new(OLIST, r, l);
+	}
+	n->left = l;
+	return e;
+}
+
+
 int
 tcomx(Node *n)
 {
-	Type *t;
-	Node *l, *r, **ar, **al;
-	int e;
-
-	e = 0;
-	if(n->type->etype != TSTRUCT) {
+	if(n->type == T) {
+		diag(n, "tcomx: constructor has no type");
+		return 1;
+	}
+	if(n->type->etype != TSTRUCT && n->type->etype != TUNION) {
 		diag(n, "constructor must be a structure");
 		return 1;
 	}
-	l = invert(n->left);
-	n->left = l;
-	al = &n->left;
-	for(t = n->type->link; t != T; t = t->down) {
-		if(l == Z) {
-			diag(n, "constructor list too short");
-			return 1;
-		}
-		if(l->op == OLIST) {
-			r = l->left;
-			ar = &l->left;
-			al = &l->right;
-			l = l->right;
-		} else {
-			r = l;
-			ar = al;
-			l = Z;
-		}
-		if(tcom(r))
-			e++;
-		typeext(t, r);
-		if(tcompat(n, t, r->type, tasign))
-			e++;
-		constas(n, t, r->type);
-		if(!e && !sametype(t, r->type)) {
-			r = new1(OCAST, r, Z);
-			r->type = t;
-			*ar = r;
-		}
-	}
-	if(l != Z) {
-		diag(n, "constructor list too long");
-		return 1;
-	}
-	return e;
+	/*
+	 * A compound literal is an object (C99 6.5.2.5p5), so `&(T){...}'
+	 * is legal.  tcomo() zeroes addable at entry; restore it so that
+	 * tlvalue() accepts the literal in an OADDR.
+	 */
+	n->addable = 1;
+	return xcomlist(n, n->type, invert(n->left));
 }
 
 int

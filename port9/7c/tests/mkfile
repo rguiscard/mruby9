@@ -1,0 +1,20 @@
+</$objtype/mkfile
+
+# Build the compound-literal test with the patched 7c.
+#
+#	cd port9/7c && mk		# builds ../7c/7c9
+#	cd port9/7c/tests && mk && ./literals
+
+TARG=literals
+OFILES=literals.$O
+
+all:V: $TARG
+
+$TARG: $OFILES
+	$LD -o $TARG $OFILES
+
+literals.$O: literals.c
+	../7c9 $CFLAGS -o $target literals.c
+
+clean:V:
+	rm -f $TARG $OFILES
