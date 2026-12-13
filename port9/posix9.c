@@ -2,8 +2,12 @@
  * port9/posix9.c -- POSIX directory calls that native 9front libc lacks,
  * implemented over 9front's own primitives.
  *
- * This exists so that a POSIX-flavoured mrbgem HAL (hal-posix-dir) compiles
- * unchanged.  It is deliberately narrow: only what directory code uses.
+ * History: these were written so that mruby-dir's POSIX HAL (hal-posix-dir)
+ * compiled unchanged.  4.1.1 dropped that gem and Dir is now implemented
+ * natively in dir9.c, so the opendir/readdir/mkdir/... part below is no
+ * longer used by the port.  It is kept because it is small and documents the
+ * 9front equivalents (dirread returns a malloc'd batch, etc.); the stat
+ * shims at the bottom are still used by io9.c's File.stat.
  *
  *	opendir/readdir/closedir/rewinddir   over open + dirread + seek
  *	mkdir/rmdir                          over create(DMDIR) / remove

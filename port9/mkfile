@@ -64,7 +64,7 @@ CC=7c/7c9
 # so recipes use plain $var, which rc expands from the environment mk exports.
 
 TARG=hello
-CORE=mruby.$O rodata.$O math9.$O compat.$O io9.$O time9.$O posix9.$O json9.$O
+CORE=mruby.$O rodata.$O math9.$O compat.$O io9.$O dir9.$O time9.$O posix9.$O json9.$O
 OFILES=$CORE hello.$O
 SELFTEST=selftest
 SELFTESTOFILES=$CORE selftest.$O
@@ -139,6 +139,9 @@ json9.$O: json9.c mruby.h $HFILES mkfile
 
 io9.$O: io9.c mruby.h $HFILES mkfile
 	$CC $CFLAGS $XCFLAGS -o $target io9.c
+
+dir9.$O: dir9.c mruby.h $HFILES mkfile
+	$CC $CFLAGS $XCFLAGS -o $target dir9.c
 
 compat.$O: compat.c mruby.h $HFILES mkfile
 	$CC $CFLAGS $XCFLAGS -o $target compat.c

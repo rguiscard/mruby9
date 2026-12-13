@@ -5,7 +5,13 @@
  * the C99 functions mruby's core numeric code and mruby-math gem reference
  * but that libc does not export:
  *
- *     cbrt copysign erf erfc expm1 fmax fmin log1p log2 round trunc
+ *     asinh acosh atanh cbrt copysign erf erfc expm1 fmax fmin log1p log2
+ *     round trunc
+ *
+ * Two C89 functions that libc does export are overridden here because the
+ * 9front versions are not correctly rounded for common inputs: hypot(3,4)
+ * comes out as 5.000000000000001 instead of 5.0, and pow(x, 1/3) makes
+ * cbrt(27) come out as 3.0000000000000004.  See cbrt()/hypot() below.
  *
  * Accuracy: log2/log1p/expm1 are double-precision for the ranges that
  * matter; erf uses Abramowitz & Stegun 7.1.26 (|error| < 1.5e-7) and erfc
@@ -32,13 +38,61 @@ log2(double x)
 	return (double)(e - 1) + log(2.0*m)/LN2;
 }
 
+/*
+ * cbrt: pow(x, 1/3) is off by up to an ulp because 1/3 is not representable,
+ * so perfect cubes come out wrong: cbrt(27) is 3.0000000000000004.  One
+ * Newton step on r^3 - a = 0 puts it back on the correctly rounded value:
+ *
+ *	r -= (r*r*r - a) / (3*r*r)
+ *
+ * For a == 0 the step would divide by zero, and Inf/NaN must pass through
+ * with their sign, so those are handled first.
+ */
 double
 cbrt(double x)
 {
-	double a;
+	double a, r;
 
-	a = pow(fabs(x), 1.0/3.0);
-	return signbit(x) ? -a : a;
+	a = fabs(x);
+	if(isInf(a, 1) || isNaN(a) || a == 0.0)
+		return x;
+	r = pow(a, 1.0/3.0);
+	r -= (r*r*r - a)/(3.0*r*r);
+	return signbit(x) ? -r : r;
+}
+
+/*
+ * hypot: libc's Moler-Morrison iteration converges to within an ulp but is
+ * not correctly rounded: hypot(3,4) is 5.000000000000001, not 5.0, which
+ * also shows up as Complex(3,4).abs.  The scaled form below is exact for
+ * the common small cases and overflows only when the true result does:
+ *
+ *	hypot(x,y) = a*sqrt(1 + (b/a)^2),  a = max(|x|,|y|)
+ *
+ * This definition overrides libc.a's member: 9front builds one function per
+ * file (libc/port/hypot.c), and the port objects are linked before the
+ * archives, so the archive member is never pulled.
+ */
+double
+hypot(double x, double y)
+{
+	double a, b, t;
+
+	a = fabs(x);
+	b = fabs(y);
+	if(a < b) {
+		t = a;
+		a = b;
+		b = t;
+	}
+	if(isInf(a, 1) || isInf(b, 1))
+		return Inf(1);
+	if(isNaN(a) || isNaN(b))
+		return NaN();
+	if(a == 0.0)
+		return 0.0;
+	t = b/a;
+	return a*sqrt(1.0 + t*t);
 }
 
 double

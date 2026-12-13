@@ -40,6 +40,14 @@ char*	mrb9_errmsg(void);
 void	mrb9_io_init(mrb_state *mrb);
 
 /*
+ * Dir layer (dir9.c).  mruby 4.1.1 no longer ships mruby-dir, so this
+ * supplies Dir over 9front's open/dirread/dirstat/create/remove/getwd/chdir.
+ * Call after mrb9_io_init() so that a read on a closed directory raises
+ * IOError; without it, RuntimeError is used instead.
+ */
+void	mrb9_dir_init(mrb_state *mrb);
+
+/*
  * POSIX time layer + Kernel#sleep (time9.c).  Provides time_t, struct tm,
  * localtime_r/gmtime_r, mktime, timegm, difftime, gettimeofday,
  * clock_gettime and nanosleep on top of 9front's Tm API, and defines

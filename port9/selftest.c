@@ -179,6 +179,7 @@ main(void)
 	/* no-op unless mruby-errno is linked; see port9/include/port9.h */
 	mrb9_errno_init(mrb);
 	mrb9_io_init(mrb);
+	mrb9_dir_init(mrb);
 	mrb9_time_init(mrb);
 	mrb9_json_init(mrb);
 
@@ -431,9 +432,10 @@ main(void)
 		" File.delete(\"/tmp/port9.s5\"); r",
 		"[5, true, false, \"file\", false, true, true, true, \"String\"]");
 
-	section("dir (mruby-dir)");
+	section("dir (dir9.c)");
 	/*
-	 * These exercise mruby-dir, whose HAL is satisfied by port9/posix9.c.
+	 * These exercise the port's Dir (dir9.c), written directly over 9front's
+	 * open/dirread/dirstat/create/remove/getwd/chdir.
 	 * Directory order is server-defined, so everything is sorted or counted,
 	 * never compared positionally.
 	 *

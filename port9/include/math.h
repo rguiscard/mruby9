@@ -29,7 +29,7 @@ extern double fabs(double);
 extern double floor(double);
 extern double fmod(double, double);
 extern double frexp(double, int*);
-extern double hypot(double, double);
+extern double hypot(double, double);	/* overridden by math9.c: libc's is not correctly rounded */
 extern double ldexp(double, int);
 extern double log(double);
 extern double log10(double);
