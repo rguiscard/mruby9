@@ -12,6 +12,7 @@
 #include <errno.h>
 #include <unistd.h>
 #include <string.h>
+#include <locale.h>
 #include "mruby.h"
 #include "port9.h"
 
@@ -28,6 +29,19 @@ exit(int status)
 	if(status == 0)
 		exits(0);
 	exits("exit");
+}
+
+/*
+ * 9front has no locales.  prism reads only decimal_point, when it normalises
+ * a float literal (prism.c), so a fixed "." is enough; the rest of struct
+ * lconv stays NULL.
+ */
+struct lconv *
+localeconv(void)
+{
+	static struct lconv lc = { "." };
+
+	return &lc;
 }
 
 int

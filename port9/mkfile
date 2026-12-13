@@ -1,5 +1,9 @@
 </$objtype/mkfile
 
+# The patched 7c from port9/7c: it accepts C99 compound literals with
+# designated and nested initializers, which the 4.1.1 amalgamation uses.
+CC=7c/7c9
+
 # mruby on 9front -- prototype build.
 #
 # mruby.c and mruby.h live in this directory (unmodified amalgam); hello.c and
@@ -48,13 +52,11 @@
 #                                 selects switch dispatch for non-GCC
 #                                 compilers (mruby.c:28031).
 #
-# NOTE: MRB_BIGINT_POOL_SIZE=0 is required.  The pool path (any non-zero
-# value; 512 is the default) needs a compound literal with designated
-# initialisers in MPZ_CTX_INIT, and kencc's tcom() has no OELEM case
-# (cmd/cc/com.c:81, "unknown op in type complex: ELEM").  Setting it to 0
-# drops the bigint forward declarations, because they sit inside the #else
-# branch, so include/mruby9.h re-declares the five affected functions for the
-# mruby.c compile only (MRB9CFLAGS).
+# NOTE: MRB_BIGINT_POOL_SIZE=0 selects the heap-only bigint path (the pool
+# path puts a 4 KB object on the stack for every bigint operation).  It is no
+# longer required for kencc: 4.1.1's MPZ_CTX_INIT is a positional initializer
+# and the mpz_* forward declarations are outside the pool conditional.
+# include/mruby9.h is obsolete and no longer included.
 #
 # SYNTAX NOTE: mk parses the left-hand side of rules and expands ${...} there,
 # but recipe lines are handed verbatim to rc (see cmd/mk/plan9.c: pipecmd()
@@ -85,19 +87,17 @@ CFLAGS=-FV
 
 XCFLAGS=-p -Iinclude -I. -B -DMRB_64BIT -DMRB_BIGINT_POOL_SIZE=0 -DMRB_LINK_TIME_RO_DATA_P -DMRB_USE_CUSTOM_RO_DATA_P -DMRB_USE_VM_SWITCH_DISPATCH
 
-# mruby.c only: the bigint forward declarations from include/mruby9.h.
-MRB9CFLAGS=-DMRB9_BIGINT_FWD
-
-# Everything the objects are built from.  The shims and this mkfile are listed
-# as prerequisites so that changing a flag or a header forces a rebuild --
-# mk has no idea that CFLAGS changed, which is how a stale -T build survived.
-HFILES=include/assert.h include/ctype.h include/errno.h include/float.h\
-	include/inttypes.h include/libc.h include/limits.h include/math.h\
-	include/mruby9.h include/port9.h include/setjmp.h include/stdarg.h\
-	include/stddef.h include/stdint.h include/stdio.h include/stdlib.h\
-	include/dirent.h include/sys/stat.h include/sys/time.h include/time.h\
-	include/string.h\
-	include/u.h include/unistd.h include/sys/types.h
+# Everything the objects are built from.  The shims, this mkfile and the
+# compiler itself are prerequisites so that changing a flag, a header or 7c9
+# forces a rebuild -- mk has no idea that CFLAGS or the compiler changed,
+# which is how a stale build survived twice.
+HFILES=include/assert.h include/ctype.h include/errno.h include/fcntl.h\
+	include/float.h include/inttypes.h include/libc.h include/limits.h\
+	include/locale.h include/math.h include/port9.h include/setjmp.h\
+	include/stdarg.h include/stdbool.h include/stddef.h include/stdint.h\
+	include/stdio.h include/stdlib.h include/dirent.h include/sys/stat.h\
+	include/sys/time.h include/time.h include/string.h\
+	include/u.h include/unistd.h include/sys/types.h $CC
 
 # Autolib pragmas do reach the loader; naming the libraries here as well is
 # belt-and-braces (7l's addlib() de-duplicates by path).
@@ -117,7 +117,7 @@ $SELFTEST: $SELFTESTOFILES
 # $prereq is not used in the compile recipes: the header must not be handed
 # to 7c as an input file.
 mruby.$O: mruby.c mruby.h $HFILES mkfile
-	$CC $CFLAGS $XCFLAGS $MRB9CFLAGS -o $target mruby.c
+	$CC $CFLAGS $XCFLAGS -o $target mruby.c
 
 hello.$O: hello.c mruby.h $HFILES mkfile
 	$CC $CFLAGS $XCFLAGS -o $target hello.c

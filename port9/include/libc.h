@@ -57,7 +57,29 @@
 #define mrb_static_assert(...) extern int _mrb_static_assert_noop
 #endif
 
-/* bigint forward-declaration workaround; see mruby9.h */
-#include <mruby9.h>
+/*
+ * prism's PM_STATIC_ASSERT is
+ *
+ *	#if defined(_Static_assert)
+ *	  _Static_assert(cond, msg)
+ *	#else
+ *	  typedef char ...[ (cond) ? 1 : -1 ]
+ *
+ * and kencc cannot fold the `?:' in an array size either (same problem as
+ * mrb_static_assert above).  Defining the keyword as a no-op makes the first
+ * branch win, which is valid at file scope and inside a function body.
+ */
+#ifndef _Static_assert
+#define _Static_assert(...) extern int _mrb_static_assert_noop
+#endif
+
+/*
+ * __has_builtin is a GCC/clang extension.  9front's cpp does not know it and
+ * would report a syntax error in #if, so answer 0.  4.1.1's bigint has two
+ * unguarded `#if defined(__GNUC__) || __has_builtin(...)' tests.
+ */
+#ifndef __has_builtin
+#define __has_builtin(x) 0
+#endif
 
 #endif
